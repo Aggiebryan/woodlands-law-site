@@ -8,6 +8,9 @@ export default {
   async fetch(request: Request, env: Env) {
     const url = new URL(request.url);
     try {
+      const legacyPath = url.pathname.replace(/\/$/, "");
+      const redirects: Record<string, string> = { "/team/gwendolyn-simpson": "/team/gwendolyn-rees/", "/service/civil-litigation": "/practice-areas/civil-litigation/" };
+      if (redirects[legacyPath]) return Response.redirect(new URL(redirects[legacyPath] + url.search, url.origin).toString(), 301);
       if (url.pathname === '/api/blog/events' || url.pathname === '/api/blog/admin/events') return await handleEventsApi(request, env);
       if (url.pathname.startsWith('/api/blog/')) return await handleApi(request, env);
       if (url.pathname.startsWith('/admin')) {

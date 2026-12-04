@@ -3,7 +3,7 @@ export const CONSULTATION_FEES = "Our 15-minute telephone consultation costs $15
 export const REPRESENTATION_TERMS = "Submitting an intake form is free. A consultation does not guarantee that we will accept your case. Representation and fee arrangements require a separate written agreement.";
 
 const ConsultationFees = () => (
-  <section aria-label="Consultation fees and representation" className="mb-8 rounded-lg border border-law-gold/40 bg-white p-6 text-left text-gray-700">
+  <section id="consultation-fees" aria-label="Consultation fees and representation" className="mb-8 rounded-lg border border-law-gold/40 bg-white p-6 text-left text-gray-700">
     <h2 className="mb-3 text-xl font-serif text-law-purple">Consultation Fees</h2>
     <p className="mb-3 leading-relaxed">{CONSULTATION_FEES}</p>
     <p className="leading-relaxed">{REPRESENTATION_TERMS}</p>

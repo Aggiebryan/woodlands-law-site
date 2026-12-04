@@ -2,7 +2,7 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import TrustsPage from "./pages/TrustsPage";
 import OurTeamPage from "./pages/OurTeamPage";
@@ -86,6 +86,8 @@ const AppShell = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/our-team" element={<OurTeamPage />} />
+          <Route path="/team/gwendolyn-simpson" element={<Navigate to="/team/gwendolyn-rees" replace />} />
+          <Route path="/service/civil-litigation" element={<Navigate to="/practice-areas/civil-litigation" replace />} />
           <Route path="/team/:id" element={<AttorneyProfilePage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/service/:id" element={<ServiceDetailPage />} />

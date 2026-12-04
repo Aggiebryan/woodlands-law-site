@@ -128,7 +128,7 @@ const EstatePlanningPage = () => {
       
       <CallToAction 
         title="Ready to Secure Your Family's Future?"
-        description="Schedule a consultation with one of our experienced estate planning attorneys to create a personalized plan that protects what matters most to you."
+        description="Request a consultation with one of our experienced estate planning attorneys to create a personalized plan that protects what matters most to you."
         primaryButtonText="Schedule Your Estate Planning Consultation"
         primaryButtonLink="#"
         primaryButtonOnClick={handleOpenForm}

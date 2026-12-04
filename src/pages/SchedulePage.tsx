@@ -25,12 +25,13 @@ const SchedulePage = () => {
         (window as any).dataLayer.push({
           event: 'consultation_booked',
           booking_type: 'consultation',
+          matter_type: intakeData?.matterType || 'unspecified',
         });
       }
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, []);
+  }, [intakeData]);
 
   const handleIntakeSuccess = (data: any) => {
     setIntakeData(data);
@@ -47,25 +48,27 @@ const SchedulePage = () => {
   }
 
   return (
-    <div className="brand-schedule min-h-screen pt-20 pb-16">
+    <div className="brand-schedule consultation-refresh min-h-screen pt-20 pb-16">
       <Helmet>
-        <title>Schedule a Consultation | Woodlands Law</title>
-        <meta name="description" content="Ready to discuss your legal matter? Schedule a consultation with our Texas attorneys today. We serve clients in The Woodlands, Conroe, Houston, and surrounding areas." />
+        <title>Request a Consultation | Woodlands Law</title>
+        <meta name="description" content="Ready to discuss your legal matter? Request a consultation with our Texas attorneys today. We serve clients in The Woodlands, Conroe, Houston, and surrounding areas." />
       </Helmet>
 
       {/* Page Header */}
       <PageHeader
-        title={intakeComplete ? "Schedule Your Appointment" : "New Client Intake"}
+        title={intakeComplete ? "Schedule Your Appointment" : "Request a Consultation"}
         description={
           intakeComplete
             ? "Your intake has been received. Please select a time below to complete your appointment."
-            : "Complete the form below to begin your confidential case evaluation. All submissions are reviewed by our attorneys within one business day."
+            : "Tell us about your matter, submit the form at no charge, then view available consultation appointments."
         }
       />
 
+      {!intakeComplete && <div className="container mx-auto px-4 max-w-3xl pt-4"><p className="text-sm">Phone: $150 / 15 minutes · Extended consultation: $350 / 60 minutes. <a href="#consultation-fees" className="underline">View fee terms</a></p><a href="tel:+18326260116" className="inline-block mt-2 font-semibold text-law-purple underline">Prefer to call? +1 (832) 626-0116</a></div>}
+
       {!intakeComplete ? (
         /* Intake Form */
-        <section className="py-12 bg-muted/30">
+        <section className="py-5 bg-muted/30">
           <div className="container mx-auto px-4 max-w-6xl">
             <IntakeForm onSubmitSuccess={handleIntakeSuccess} />
           </div>

@@ -5,10 +5,10 @@ const lawFirmSchema = {
   "@type": "LegalService",
   "name": "Woodlands Law",
   "url": "https://woodlands.law",
-  "logo": "https://woodlands.law/images/307c4d37-d87e-4a89-8107-73533778d172.png",
+  "logo": "https://woodlands.law/images/woodlands-law-horizontal.svg",
   "image": "https://woodlands.law/images/846098cf-1b95-4252-ad7d-ecf6b1180d90.png",
   "description": "Woodlands Law provides civil litigation, insurance disputes, DTPA claims, personal injury, and estate planning representation in Montgomery County and Harris County, Texas.",
-  "telephone": "+1-832-510-2625",
+  "telephone": "+1-832-626-0116",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "2002 Timberloch Place, Suite 200",

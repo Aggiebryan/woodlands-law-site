@@ -154,12 +154,12 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <ConsultationFees />
+
       {/* Progress Steps */}
-      <div className="flex items-center justify-center mb-10 px-4">
+      <div className="flex items-center justify-center mb-4 px-1">
         {steps.map((s, i) => (
           <div key={s.num} className="flex items-center">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-1 sm:gap-2.5">
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium border-[1.5px] transition-all ${
                   step === s.num
@@ -172,14 +172,14 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 {step > s.num ? <Check className="w-3.5 h-3.5" /> : s.num}
               </div>
               <span
-                className={`text-[11px] font-medium uppercase tracking-wider whitespace-nowrap ${
+                className={`text-sm font-medium whitespace-nowrap ${
                   step === s.num ? "text-foreground" : "text-muted-foreground"
                 }`}
               >
                 {s.label}
               </span>
             </div>
-            {i < steps.length - 1 && <div className="w-12 h-px bg-muted-foreground/20 mx-3" />}
+            {i < steps.length - 1 && <div className="w-2 sm:w-12 h-px bg-muted-foreground/20 mx-1 sm:mx-3" />}
           </div>
         ))}
       </div>
@@ -188,9 +188,9 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
         <form onSubmit={form.handleSubmit(onSubmit)}>
           {/* STEP 1: Contact Info */}
           {step === 1 && (
-            <div className="bg-background border border-border rounded p-8 md:p-10 animate-in fade-in slide-in-from-bottom-2">
+            <div className="bg-background border border-border rounded p-5 md:p-8 animate-in fade-in slide-in-from-bottom-2">
               <h2 className="font-serif text-[22px] text-foreground mb-1">Contact Information</h2>
-              <p className="text-sm text-muted-foreground font-light mb-8 leading-relaxed">
+              <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                 We need a few details to identify you and follow up about your matter.
               </p>
 
@@ -200,7 +200,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="firstName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         First Name <span className="text-law-gold">*</span>
                       </FormLabel>
                       <FormControl>
@@ -215,7 +215,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="lastName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Last Name <span className="text-law-gold">*</span>
                       </FormLabel>
                       <FormControl>
@@ -233,7 +233,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Phone Number <span className="text-law-gold">*</span>
                       </FormLabel>
                       <FormControl>
@@ -248,7 +248,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Email Address
                       </FormLabel>
                       <FormControl>
@@ -265,7 +265,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 name="preferredContact"
                 render={({ field }) => (
                   <FormItem className="mb-5">
-                    <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                       Preferred Contact Method
                     </FormLabel>
                     <FormControl>
@@ -295,7 +295,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="language"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Language Preference
                       </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -318,7 +318,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="referralSource"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         How Did You Hear About Us?
                       </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -353,9 +353,9 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
 
           {/* STEP 2: Matter Details */}
           {step === 2 && (
-            <div className="bg-background border border-border rounded p-8 md:p-10 animate-in fade-in slide-in-from-bottom-2">
+            <div className="bg-background border border-border rounded p-5 md:p-8 animate-in fade-in slide-in-from-bottom-2">
               <h2 className="font-serif text-[22px] text-foreground mb-1">Matter Details</h2>
-              <p className="text-sm text-muted-foreground font-light mb-8 leading-relaxed">
+              <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                 Tell us about your legal matter. More detail helps us evaluate your case faster.
               </p>
 
@@ -365,7 +365,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="matterType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Type of Matter <span className="text-law-gold">*</span>
                       </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -393,7 +393,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="county"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         County
                       </FormLabel>
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -422,7 +422,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="incidentDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Date of Incident / Issue
                       </FormLabel>
                       <FormControl>
@@ -436,7 +436,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   name="companyName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                         Business / Company Involved
                       </FormLabel>
                       <FormControl>
@@ -452,13 +452,13 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 name="opposingParties"
                 render={({ field }) => (
                   <FormItem className="mb-5">
-                    <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                       Opposing Party / Defendant
                     </FormLabel>
                     <FormControl>
                       <Input placeholder="Name of person, business, or insurer" {...field} />
                     </FormControl>
-                    <FormDescription className="text-[11px]">Used for preliminary conflict checking.</FormDescription>
+                    <FormDescription className="text-sm">Used for preliminary conflict checking.</FormDescription>
                   </FormItem>
                 )}
               />
@@ -470,7 +470,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 name="summaryOfIssue"
                 render={({ field }) => (
                   <FormItem className="mb-5">
-                    <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                       Summary of Your Matter <span className="text-law-gold">*</span>
                     </FormLabel>
                     <FormControl>
@@ -490,7 +490,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 name="damagesDescription"
                 render={({ field }) => (
                   <FormItem className="mb-5">
-                    <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                       Damages / Losses
                     </FormLabel>
                     <FormControl>
@@ -511,7 +511,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 name="urgencyLevel"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium">
+                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
                       Urgency Level <span className="text-law-gold">*</span>
                     </FormLabel>
                     <FormControl>
@@ -552,7 +552,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
 
           {/* STEP 3: Review */}
           {step === 3 && (
-            <div className="bg-background border border-border rounded p-8 md:p-10 animate-in fade-in slide-in-from-bottom-2">
+            <div className="bg-background border border-border rounded p-5 md:p-8 animate-in fade-in slide-in-from-bottom-2">
               <h2 className="font-serif text-[22px] text-foreground mb-1">Review &amp; Submit</h2>
               <p className="text-sm text-muted-foreground font-light mb-6 leading-relaxed">
                 Please confirm the information below before submitting.
@@ -590,7 +590,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                   ["Damages", values.damagesDescription || "—"],
                 ].map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[160px_1fr] gap-2 py-2 border-b border-border">
-                    <span className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium pt-0.5">
+                    <span className="text-sm uppercase tracking-wider text-muted-foreground font-medium pt-0.5">
                       {label}
                     </span>
                     <span className="text-foreground break-words">{value}</span>
@@ -616,6 +616,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
           )}
         </form>
       </Form>
+      <ConsultationFees />
     </div>
   );
 };

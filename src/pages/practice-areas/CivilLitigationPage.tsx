@@ -108,11 +108,11 @@ const CivilLitigationPage = () => {
         <meta name="description" content="Our civil litigation lawyers handle contract disputes, business torts, partnership conflicts, and commercial claims in Montgomery and Harris County, Texas." />
       </Helmet>
       <PracticeAreaHero
-        title="Strategic Civil Litigation Attorneys"
-        subtitle="Results-Focused Advocacy for Complex Legal Disputes in Texas"
-        description="Our civil litigation team brings strategic, results-focused representation to businesses and individuals facing high-stakes legal challenges. Whether you're dealing with contract disputes, partnership conflicts, or complex commercial matters, we provide the sophisticated counsel needed to protect your interests effectively."
+        title="Civil Litigation Attorneys in The Woodlands"
+        subtitle="Contract, business, construction, and other civil disputes"
+        description="A contract dispute, a business conflict, or a lawsuit requires a clear response. We represent plaintiffs and defendants in Montgomery and Harris counties. Bring the agreement, correspondence, and any court papers to your consultation."
         image="/images/00199770-5714-4215-8a45-1c186a049246.png"
-        ctaText="Schedule a Case Strategy Session"
+        ctaText="Request a Consultation"
         onCtaClick={handleOpenForm}
       />
       
@@ -131,7 +131,7 @@ const CivilLitigationPage = () => {
       <CallToAction 
         title="Ready to Discuss Your Civil Dispute?"
         description="Our litigation attorneys can evaluate your case, explain your options, and help develop a strategic approach tailored to your specific objectives."
-        primaryButtonText="Schedule a Case Strategy Session"
+        primaryButtonText="Request a Consultation"
         primaryButtonOnClick={handleOpenForm}
         secondaryButtonText="Explore Our Services"
         secondaryButtonLink="/services"

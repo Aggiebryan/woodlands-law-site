@@ -178,7 +178,7 @@ export default function AnswerFirstDtpaPageTemplate({
               to="/schedule"
               className="btn-gold-metallic py-3 px-8 rounded inline-block"
             >
-              Schedule a Consultation
+              Request a Consultation
             </Link>
           </section>
         </div>

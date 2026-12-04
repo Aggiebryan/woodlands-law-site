@@ -115,7 +115,7 @@ const TrustsPage = () => {
               </h3>
               
               <p className="text-white/80 mb-6">
-                Schedule a consultation with one of our experienced trust attorneys to discuss your specific needs.
+                Request a consultation with one of our experienced trust attorneys to discuss your specific needs.
               </p>
               
               <Link 

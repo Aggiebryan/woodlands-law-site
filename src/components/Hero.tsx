@@ -1,70 +1,23 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
-const Hero = () => {
-  const images = [
-    "/images/846098cf-1b95-4252-ad7d-ecf6b1180d90.png", // gwenwithclient.webp
-    "/images/577d394a-a6e5-4fa4-bb3f-92f9ab114264.png", // woodlands1a.webp
-    "/images/00199770-5714-4215-8a45-1c186a049246.png", // bryanatdesk.webp
-    "/images/e3c160e5-506d-47fc-93c3-51f48fa0f980.png", // woodlands1b.webp
-  ];
-
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 10000); // 10 seconds
-
-    return () => clearInterval(interval);
-  }, [images.length]);
-
-  return (
-    <div className="brand-hero relative bg-transparent min-h-[90vh] flex items-center">
-      {/* Images */}
-      {images.map((image, index) => (
-        <div
-          key={index}
-          className={`absolute inset-0 z-0 bg-cover bg-center transition-opacity duration-1000 ${
-            index === currentImageIndex ? "opacity-100" : "opacity-0"
-          }`}
-          style={{
-            backgroundImage: `url('${image}')`,
-          }}
-        />
-      ))}
-
-      {/* Dark overlay */}
-      <div className="absolute inset-0 brand-hero-overlay z-0"></div>
-
-      <div className="container mx-auto px-4 py-16 relative z-10">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl text-white font-serif font-normal mb-6">
-            Building Trust Through <br />
-            <span className="text-law-gold">Legal Excellence</span>
-          </h1>
-
-          <p className="text-white/80 text-lg md:text-xl mb-10 max-w-2xl">
-            Comprehensive advocacy for complex disputes and future planning—personalized service devoted to securing
-            justice and preserving your legacy.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link to="/schedule" className="btn-gold-metallic py-3 px-8 rounded inline-block text-center">
-              Schedule a Consultation
-            </Link>
-
-            <Link
-              to="/services"
-              className="btn-purple-metallic py-3 px-8 rounded inline-block text-center"
-            >
-              Our Services
-            </Link>
-          </div>
+const Hero = () => (
+  <section className="home-hero">
+    <div className="container mx-auto px-4 grid lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-16 items-center">
+      <div className="py-6 lg:py-12">
+        <p className="eyebrow text-[#D6BA8F]">Woodlands Law · The Woodlands, Texas</p>
+        <h1 className="text-4xl sm:text-5xl xl:text-6xl text-white mb-6">Civil litigation attorneys in The Woodlands</h1>
+        <p className="text-lg sm:text-xl text-white/90 max-w-xl mb-7">We represent individuals and businesses in contract, insurance, consumer, and other civil disputes in Montgomery and Harris counties.</p>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link to="/schedule" className="btn-gold-metallic px-6 py-3">Request a Consultation</Link>
+          <a href="#practice-areas" className="home-secondary px-6 py-3">Explore Practice Areas</a>
         </div>
+        <p className="text-sm text-white/80 mt-4">There is no charge to submit an inquiry. Consultation fees depend on the matter.</p>
+        <a href="tel:+18326260116" className="inline-block mt-5 text-white underline underline-offset-4">Call +1 (832) 626-0116</a>
+      </div>
+      <div className="hero-attorneys grid grid-cols-2 gap-3 sm:gap-5" aria-label="Your attorneys">
+        <Link to="/team/gwendolyn-rees" className="hero-portrait"><img src="/gwen600800flag.webp" alt="Gwendolyn A. Rees, managing attorney" width="600" height="800" /><span><strong>Gwendolyn A. Rees</strong><small>Managing Attorney</small></span></Link>
+        <Link to="/team/bryan-holman" className="hero-portrait"><img src="/bryanflag600800.webp" alt="Bryan C. Holman, attorney" width="600" height="800" /><span><strong>Bryan C. Holman</strong><small>Attorney</small></span></Link>
       </div>
     </div>
-  );
-};
-
+  </section>
+);
 export default Hero;

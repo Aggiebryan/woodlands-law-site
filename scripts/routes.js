@@ -17,7 +17,7 @@ const staticRoutes = [
   '/legal-tools/texas-civil-time-limits',
 
   // Attorney profiles
-  '/team/gwendolyn-simpson',
+  '/team/gwendolyn-rees',
   '/team/bryan-holman',
   '/team/courtney-fields',
   '/team/julie-dunlap',
@@ -25,7 +25,6 @@ const staticRoutes = [
   // Service detail pages
   '/service/insurance-litigation',
   '/service/personal-injury',
-  '/service/civil-litigation',
   '/service/deceptive-trade-practices-act',
   '/service/business-planning',
   '/service/estate-planning',

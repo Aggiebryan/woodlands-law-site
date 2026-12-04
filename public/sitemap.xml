@@ -11,7 +11,7 @@
   <url><loc>https://woodlands.law/trusts</loc><priority>0.7</priority><changefreq>monthly</changefreq></url>
 
   <!-- Attorney Profiles -->
-  <url><loc>https://woodlands.law/team/gwendolyn-simpson</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://woodlands.law/team/gwendolyn-rees</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/team/bryan-holman</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/team/courtney-fields</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/team/julie-dunlap</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
@@ -27,7 +27,6 @@
   <!-- Service Detail Pages -->
   <url><loc>https://woodlands.law/service/insurance-litigation</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/service/personal-injury</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
-  <url><loc>https://woodlands.law/service/civil-litigation</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/service/deceptive-trade-practices-act</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/service/business-planning</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/service/estate-planning</loc><priority>0.8</priority><changefreq>monthly</changefreq></url>

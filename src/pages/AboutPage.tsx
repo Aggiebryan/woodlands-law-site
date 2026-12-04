@@ -39,7 +39,7 @@ const AboutPage = () => {
               </p>
             </div>
             <div>
-              <img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&w=2532&auto=format" alt="Woodlands Law Office" className="rounded-lg shadow-lg w-full h-auto object-cover" />
+              <div className="grid grid-cols-2 gap-4"><img src="/gwen600800flag.webp" alt="Gwendolyn A. Rees, managing attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /><img src="/bryanflag600800.webp" alt="Bryan C. Holman, attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /></div>
             </div>
           </div>
           
@@ -173,7 +173,7 @@ const AboutPage = () => {
               Whether you are facing a legal dispute, planning for your family's future, or protecting your business, Woodlands Law is ready to serve as your trusted legal partner. Contact us today to schedule a consultation.
             </p>
             <Link to="/contact" className="bg-law-purple hover:bg-law-purple-light text-white font-medium py-3 px-8 rounded transition-colors inline-block">
-              Schedule a Consultation
+              Request a Consultation
             </Link>
           </div>
           
@@ -219,7 +219,7 @@ const AboutPage = () => {
                 </div>
                 
                 <Link to="/schedule" className="btn-gold-metallic py-3 px-6 rounded block text-center w-full">
-                  Schedule a Consultation
+                  Request a Consultation
                 </Link>
               </div>
             </div>

@@ -1,6 +1,10 @@
 # Handle WordPress API and admin requests
 <IfModule mod_rewrite.c>
   RewriteEngine On
+
+  # Canonical attorney and civil-litigation URLs
+  RewriteRule ^team/gwendolyn-simpson/?$ /team/gwendolyn-rees/ [R=301,L]
+  RewriteRule ^service/civil-litigation/?$ /practice-areas/civil-litigation/ [R=301,L]
   
   # Send WordPress API requests to WordPress
   RewriteRule ^blog/wp-json(/.*)?$ /blog/index.php [L]

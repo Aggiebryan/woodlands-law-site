@@ -23,7 +23,7 @@ const SitemapPage = () => {
         { name: "Services", url: "/services" },
         { name: "News & Events", url: "/news-events" },
         { name: "About Us", url: "/about" },
-        { name: "Schedule a Consultation", url: "/schedule" },
+        { name: "Request a Consultation", url: "/schedule" },
       ]
     },
     {

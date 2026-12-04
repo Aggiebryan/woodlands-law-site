@@ -19,7 +19,8 @@ interface AttorneyInfo {
 }
 
 const AttorneyProfilePage = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id: requestedId } = useParams<{ id: string }>();
+  const id = requestedId === "gwendolyn-simpson" ? "gwendolyn-rees" : requestedId;
   const [showIntakeDialog, setShowIntakeDialog] = useState(false);
 
   useEffect(() => {
@@ -27,18 +28,18 @@ const AttorneyProfilePage = () => {
   }, []);
 
   const attorneys: Record<string, AttorneyInfo> = {
-    "gwendolyn-simpson": {
-      id: "gwendolyn-simpson",
-      name: "Gwendolyn Rees",
+    "gwendolyn-rees": {
+      id: "gwendolyn-rees",
+      name: "Gwendolyn A. Rees",
       title: "Managing Attorney",
       image: "/gwen600800flag.webp",
-      metaTitle: "Gwendolyn Rees — Managing Attorney | Woodlands Law",
-      metaDescription: "Gwendolyn Rees is a Baylor Law graduate and managing attorney with decades of experience in civil litigation, probate, and personal injury in Montgomery County, TX.",
+      metaTitle: "Gwendolyn A. Rees | Managing Attorney | Woodlands Law",
+      metaDescription: "Gwendolyn A. Rees is a Baylor Law graduate and managing attorney with decades of experience in civil litigation, probate, and personal injury in Montgomery County, TX.",
       calLink: "gwensimpson",
       calNamespace: "gwendolyn-simpson",
       bio: <>
           <p className="mb-4 text-justify">
-            Gwendolyn Rees is a native Houstonian and a graduate of Baylor Law School. Experienced in the legal field since 1998, and licensed in 2007, Ms. Rees founded a general practice civil firm and has been assisting clients with legal matters involving civil litigation, transactions, probate, and personal injury ever since. In addition to her private practice, Ms. Rees was the staff attorney to the Honorable Kathleen Hamilton in the 359th Judicial District Court in Montgomery County, Texas.
+            Gwendolyn A. Rees is a native Houstonian and a graduate of Baylor Law School. Experienced in the legal field since 1998, and licensed in 2007, Ms. Rees founded a general practice civil firm and has been assisting clients with legal matters involving civil litigation, transactions, probate, and personal injury ever since. In addition to her private practice, Ms. Rees was the staff attorney to the Honorable Kathleen Hamilton in the 359th Judicial District Court in Montgomery County, Texas.
           </p>
           <p className="mb-4 text-justify">
             In 2012, she was voted in by the Board of Judges to sit as a Master/Referee for the 359th District Court. In 2015, Ms. Rees was tapped by Montgomery County to assist in the development and administration of Montgomery County's Veterans' Treatment Court. Additionally, Ms. Rees developed curriculum that was approved by the American Bar Association. She taught legal courses in both traditional and virtual formats to students nationwide as an adjunct professor for the Center for Advanced Legal Studies.
@@ -62,7 +63,7 @@ const AttorneyProfilePage = () => {
       name: "Bryan C. Holman",
       title: "Associate Attorney",
       image: "/bryanflag600800.webp",
-      metaTitle: "Bryan Holman — Associate Attorney | Woodlands Law",
+      metaTitle: "Bryan Holman | Associate Attorney | Woodlands Law",
       metaDescription: "Bryan Holman is a Texas attorney and South Texas College of Law graduate with unique experience as a former insurance adjuster and entrepreneur serving clients in The Woodlands.",
       calLink: "bryanholman",
       calNamespace: "bryan-holman",
@@ -91,7 +92,7 @@ const AttorneyProfilePage = () => {
       name: "Courtney Fields",
       title: "Legal Assistant",
       image: "/Courtneyblack background.webp",
-      metaTitle: "Courtney Fields — Legal Assistant | Woodlands Law",
+      metaTitle: "Courtney Fields | Legal Assistant | Woodlands Law",
       metaDescription: "Courtney Fields is a skilled legal assistant at Woodlands Law, managing case documentation, client communication, and office coordination.",
       bio: <>
           <p className="mb-4 text-justify">
@@ -117,7 +118,7 @@ const AttorneyProfilePage = () => {
       name: "Julie Dunlap",
       title: "Office Manager",
       image: "/images/22e7fa10-9dd9-40c8-afa7-eee7672da620.png",
-      metaTitle: "Julie Dunlap — Office Manager | Woodlands Law",
+      metaTitle: "Julie Dunlap | Office Manager | Woodlands Law",
       metaDescription: "Julie Dunlap is the office manager at Woodlands Law, bringing experience as a Certified Real Estate Appraiser and small business owner to our team.",
       bio: <>
           <p className="mb-4 text-justify">
@@ -158,7 +159,8 @@ const AttorneyProfilePage = () => {
 
   return <div className="pt-20">
       <Helmet>
-        <title>{attorney.metaTitle || `${attorney.name} — ${attorney.title} | Woodlands Law`}</title>
+        <link rel="canonical" href={`https://woodlands.law/team/${id}/`} />
+        <title>{attorney.metaTitle || `${attorney.name} | ${attorney.title} | Woodlands Law`}</title>
         <meta name="description" content={attorney.metaDescription || `Learn about ${attorney.name}, ${attorney.title} at Woodlands Law.`} />
       </Helmet>
       <div className="relative bg-law-purple py-16">
@@ -205,11 +207,11 @@ const AttorneyProfilePage = () => {
                   onClick={() => setShowIntakeDialog(true)}
                   className="btn-gold-metallic py-3 px-6 rounded inline-block w-full text-center"
                 >
-                  Schedule a Consultation{attorney.id === 'bryan-holman' ? ' with Bryan' : ''}
+                  Request a Consultation{attorney.id === 'bryan-holman' ? ' with Bryan' : ''}
                 </button>
               ) : (
                 <Link to="/schedule" className="btn-gold-metallic py-3 px-6 rounded inline-block w-full text-center">
-                  Schedule a Consultation
+                  Request a Consultation
                 </Link>
               )}
             </div>

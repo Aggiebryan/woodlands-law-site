@@ -128,7 +128,7 @@ const BusinessPlanningPage = () => {
       
       <CallToAction 
         title="Ready to Strengthen Your Business Legally?"
-        description="Schedule a consultation with our business planning attorneys to identify and address potential legal issues before they impact your operations or growth."
+        description="Request a consultation with our business planning attorneys to identify and address potential legal issues before they impact your operations or growth."
         primaryButtonText="Schedule a Business Strategy Session"
         primaryButtonOnClick={handleOpenForm}
         secondaryButtonText="Download Business Formation Guide"

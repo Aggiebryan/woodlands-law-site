@@ -158,8 +158,8 @@ const ServicesPage = () => {
       {/* Call to Action */}
       <ServicesCTA 
         title="Ready to Discuss Your Legal Needs?"
-        description="Schedule a consultation with one of our experienced attorneys to discuss your specific legal needs and how we can help protect your interests."
-        buttonText="Schedule a Consultation"
+        description="Request a consultation with one of our experienced attorneys to discuss your specific legal needs and how we can help protect your interests."
+        buttonText="Request a Consultation"
         buttonLink="/schedule"
       />
     </div>

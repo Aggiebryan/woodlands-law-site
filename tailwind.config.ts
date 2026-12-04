@@ -80,8 +80,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["Georgia", "Times New Roman", "serif"],
-        sans: ["Poppins", "Arial", "sans-serif"],
+        serif: ["Source Serif 4", "Georgia", "serif"],
+        sans: ["Source Sans 3", "Arial", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

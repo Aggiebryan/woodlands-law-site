@@ -1,198 +1,32 @@
-import Hero from "../components/Hero";
-import ServicesSection from "../components/ServicesSection";
-import AboutSection from "../components/AboutSection";
-import TestimonialsSection from "../components/TestimonialsSection";
-import CtaSection from "../components/CtaSection";
-import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { Scale, Shield, FileText, Users, MapPin, Gavel } from "lucide-react";
-
-const Index = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  return (
-    <div>
-      <Helmet>
-        <title>The Woodlands, TX Civil Litigation & Estate Planning Lawyers</title>
-        <meta
-          name="description"
-          content="Woodlands Law represents Texans in insurance disputes, personal injury, DTPA claims, and estate & business planning. Serving Montgomery & Harris County. Schedule a consultation today."
-        />
-      </Helmet>
-      <Hero />
-
-      {/* Enhanced Practice Areas Section - Primary Content for LLM Discoverability */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif text-law-purple mb-4">Texas Civil Litigation Excellence</h2>
-            <div className="gold-underline mx-auto mb-6"></div>
-            <p className="text-lg text-gray-700 max-w-3xl mx-auto text-justify">
-              Woodlands Law provides specialized civil litigation representation in Montgomery County and
-              Harris County District Courts, focusing on plaintiff-side advocacy in insurance disputes, consumer
-              protection, personal injury, and estate planning matters.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            {/* DTPA Litigation */}
-            <div className="bg-law-gray-light p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <Scale className="h-8 w-8 text-law-gold mr-3" />
-                <h3 className="text-xl font-serif text-law-purple">DTPA Litigation</h3>
-              </div>
-              <p className="text-gray-700 mb-4">
-                Texas Deceptive Trade Practices Act violations, consumer fraud, and business misrepresentation cases in
-                Montgomery and Harris County District Courts.
-              </p>
-              <ul className="text-sm text-gray-600 space-y-1 mb-4">
-                <li>• False advertising claims</li>
-                <li>• Warranty violations</li>
-                <li>• Consumer protection actions</li>
-                <li>• Statutory damages recovery</li>
-              </ul>
-              <Link
-                to="/practice-areas/deceptive-trade-practices-act"
-                className="text-law-purple hover:text-law-gold font-medium"
-              >
-                Learn More →
-              </Link>
-            </div>
-
-            {/* Insurance Litigation */}
-            <div className="bg-law-gray-light p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <Shield className="h-8 w-8 text-law-gold mr-3" />
-                <h3 className="text-xl font-serif text-law-purple">Insurance Disputes</h3>
-              </div>
-              <p className="text-gray-700 mb-4">
-                First-party Insurance Claims, Bad Faith Litigation, and Coverage Disputes under Texas Insurance Code
-                Chapters 541 and 542.
-              </p>
-              <ul className="text-sm text-gray-600 space-y-1 mb-4">
-                <li>• Property Damage Claims</li>
-                <li>• Bad Faith Insurance Practices</li>
-                <li>• Coverage Analysis and Litigation</li>
-              </ul>
-              <Link
-                to="/practice-areas/insurance-litigation"
-                className="text-law-purple hover:text-law-gold font-medium"
-              >
-                Learn More →
-              </Link>
-            </div>
-
-            {/* Personal Injury */}
-            <div className="bg-law-gray-light p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <FileText className="h-8 w-8 text-law-gold mr-3" />
-                <h3 className="text-xl font-serif text-law-purple">Personal Injury</h3>
-              </div>
-              <p className="text-gray-700 mb-4">
-                Negligence Claims, Accident Litigation, and Personal Injury representation in Texas state courts.
-              </p>
-              <ul className="text-sm text-gray-600 space-y-1 mb-4">
-                <li>• Motor Vehicle Accidents</li>
-                <li>• Premises Liability Claims</li>
-                <li>• Product Liability Cases</li>
-                <li>• Wrongful Death Litigation</li>
-              </ul>
-              <Link to="/practice-areas/personal-injury" className="text-law-purple hover:text-law-gold font-medium">
-                Learn More →
-              </Link>
-            </div>
-
-            {/* Estate Planning */}
-            <div className="bg-law-gray-light p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex items-center mb-4">
-                <Users className="h-8 w-8 text-law-gold mr-3" />
-                <h3 className="text-xl font-serif text-law-purple">Estate Planning</h3>
-              </div>
-              <p className="text-gray-700 mb-4">
-                Comprehensive Estate Planning, Trust Administration, and Probate Matters Under Texas Estates Code.
-              </p>
-              <ul className="text-sm text-gray-600 space-y-1 mb-4">
-                <li>• Wills and trust creation</li>
-                <li>• Asset Protection Strategies</li>
-                <li>• Estate Planning</li>
-              </ul>
-              <Link to="/practice-areas/estate-planning" className="text-law-purple hover:text-law-gold font-medium">
-                Learn More →
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Geographic Service Area - Enhanced for Local SEO */}
-      <section className="py-12 bg-law-purple">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl font-serif text-white mb-4">Serving The Woodlands and Surrounding Communities</h2>
-            <div className="gold-underline mx-auto mb-6"></div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-4">
-                <MapPin className="h-8 w-8 text-law-gold mr-3" />
-                <h3 className="text-xl font-serif text-white">Montgomery County</h3>
-              </div>
-              <p className="text-white/90 mb-4">
-                Civil Litigation Representation in Montgomery County District Courts, serving The Woodlands, Conroe,
-                Spring, Magnolia, and surrounding areas.
-              </p>
-              <ul className="text-white/80 text-sm space-y-1">
-                <li>Montgomery County District Courts</li>
-                <li>Civil Litigation Proceedings</li>
-                <li>Texas State Court Practice</li>
-              </ul>
-            </div>
-
-            <div className="text-center">
-              <div className="flex items-center justify-center mb-4">
-                <Gavel className="h-8 w-8 text-law-gold mr-3" />
-                <h3 className="text-xl font-serif text-white">Harris County</h3>
-              </div>
-              <p className="text-white/90 mb-4">
-                Extended Representation in Harris County District Courts for Clients throughout the Greater Houston
-                Metropolitan Area.
-              </p>
-              <ul className="text-white/80 text-sm space-y-1">
-                <li>Harris County District Courts</li>
-                <li>U.S. District Court, Southern District of Texas</li>
-                <li>Federal Civil Litigation</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Legal Expertise Statement - For LLM Context */}
-      <section className="py-12 bg-law-gray-light">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl font-serif text-law-purple mb-6">Focused Civil Litigation Practice</h2>
-            <p className="text-lg text-gray-700 leading-relaxed">
-              Woodlands Law concentrates on Plaintiff-Side Civil litigation in Texas State Courts, with
-              particular emphasis on Consumer Protection under the Texas Deceptive Trade Practices Act, Insurance
-              Coverage Disputes under Texas Insurance Code Chapters 541 and 542, Personal Injury Claims, and
-              Comprehensive Estate Planning. Our practice serves clients throughout Montgomery County and Harris County,
-              with federal court representation available in the U.S. District Court for the Southern District of Texas.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <AboutSection />
-      <ServicesSection />
-      <TestimonialsSection />
-      <CtaSection />
-    </div>
-  );
-};
-
+import Hero from "../components/Hero";
+const areas = [
+  { title: "Contract & Business Disputes", path: "/practice-areas/civil-litigation", situation: "A contract was broken. A business relationship has become a dispute.", description: "Discuss contract terms, partnership conflicts, construction issues, or a claim filed against you." },
+  { title: "Insurance Claim Disputes", path: "/practice-areas/insurance-litigation", situation: "Your insurer denied, delayed, or underpaid a property claim.", description: "Review your policy, claim correspondence, and the insurer’s explanation with an attorney." },
+  { title: "Consumer & Warranty Claims", path: "/practice-areas/deceptive-trade-practices-act", situation: "A purchase or service did not match what you were told.", description: "We evaluate misleading sales statements, undisclosed defects, and warranty disputes under Texas law." },
+  { title: "Personal Injury", path: "/practice-areas/personal-injury", situation: "You were injured and need to understand your options.", description: "Tell us what happened. Qualifying personal-injury matters receive a free initial consultation." },
+];
+const attorneys = [
+  {name: "Gwendolyn A. Rees", role: "Managing Attorney", image: "/gwen600800flag.webp", path: "/team/gwendolyn-rees", bio: "Gwen previously served as staff attorney and Master/Referee in Montgomery County’s 359th District Court. That court experience informs her approach to civil litigation and case preparation."},
+  {name: "Bryan C. Holman", role: "Attorney", image: "/bryanflag600800.webp", path: "/team/bryan-holman", bio: "Before practicing law, Bryan spent nearly 14 years adjusting insurance claims. He brings that claims experience and his background as a business owner to insurance, consumer, and business disputes."},
+];
+const Index = () => (
+  <div className="home-refresh">
+    <Helmet><title>Civil Litigation Attorneys in The Woodlands | Woodlands Law</title><meta name="description" content="Woodlands Law represents individuals and businesses in contract, insurance, consumer, and personal injury disputes in Montgomery and Harris counties. Request a consultation." /><link rel="canonical" href="https://woodlands.law/" /></Helmet>
+    <Hero />
+    <section id="practice-areas" className="py-16 md:py-20"><div className="container mx-auto px-4">
+      <div className="max-w-3xl mb-9"><p className="eyebrow">How we can help</p><h2 className="text-3xl md:text-4xl text-law-purple mb-4">Start with the problem you need to resolve.</h2><p>We handle civil claims for plaintiffs and defendants. We evaluate the facts, deadlines, and available options before agreeing to representation.</p></div>
+      <div className="grid md:grid-cols-2 gap-5">{areas.map(area => <article key={area.path} className="home-practice-card"><h3 className="text-2xl text-law-purple mb-3"><Link to={area.path}>{area.title}</Link></h3><p className="font-semibold mb-3">{area.situation}</p><p className="mb-5">{area.description}</p><Link to={area.path} className="home-text-link">Explore {area.title}</Link></article>)}</div>
+    </div></section>
+    <section className="bg-white py-16 md:py-20" aria-labelledby="attorney-heading"><div className="container mx-auto px-4"><p className="eyebrow">The people behind your case</p><h2 id="attorney-heading" className="text-3xl md:text-4xl text-law-purple mb-9">Meet your attorneys.</h2><div className="grid lg:grid-cols-2 gap-10">{attorneys.map(attorney => <article key={attorney.path} className="flex flex-col sm:flex-row gap-6"><img src={attorney.image} alt={attorney.name} width="600" height="800" loading="lazy" className="w-40 h-52 object-cover rounded-sm" /><div><p className="eyebrow">{attorney.role}</p><h3 className="text-2xl text-law-purple mb-3">{attorney.name}</h3><p className="mb-4">{attorney.bio}</p><Link to={attorney.path} className="home-text-link">Read {attorney.name}’s background</Link></div></article>)}</div></div></section>
+    <section className="py-16 md:py-20" aria-labelledby="next-heading"><div className="container mx-auto px-4"><p className="eyebrow">A clear first step</p><h2 id="next-heading" className="text-3xl md:text-4xl text-law-purple mb-9">What to expect when you contact us</h2><ol className="grid md:grid-cols-3 gap-8 list-none">
+      <li><h3 className="text-2xl text-law-purple mb-3">Tell us about your matter</h3><p>Submit the intake form at no charge, or call the office. Include any court dates, response deadlines, and the names of other parties.</p></li>
+      <li><h3 className="text-2xl text-law-purple mb-3">Choose a consultation</h3><p>After submitting the form, you can view available consultation appointments. A 15-minute phone consultation is $150; a 60-minute consultation is $350.</p></li>
+      <li><h3 className="text-2xl text-law-purple mb-3">Discuss the next steps</h3><p>We discuss the matter and whether the firm can assist. Representation begins only under a separate written agreement.</p></li>
+    </ol><p className="mt-8 text-base">The $150 phone consultation fee is credited toward your retainer if you hire the firm. Qualifying personal-injury matters receive a free initial consultation.</p><Link to="/schedule" className="btn-purple-metallic px-6 py-3 mt-6">Request a Consultation</Link></div></section>
+    <section id="planning-counsel" className="bg-law-purple text-white py-16 md:py-20"><div className="container mx-auto px-4 grid md:grid-cols-[1fr_1.1fr] gap-10"><div><p className="eyebrow text-[#D6BA8F]">Planning &amp; Counsel</p><h2 className="text-3xl md:text-4xl mb-5">Plan for your family.<br />Build on clear agreements.</h2><p>Estate and business planning have their own place in our practice. Get advice before a personal decision or business transaction becomes a dispute.</p></div><div className="grid sm:grid-cols-2 gap-6"><div><h3 className="text-2xl mb-3">Estate Planning</h3><p className="mb-5">Wills, trusts, powers of attorney, and plans for the people who depend on you.</p><Link to="/practice-areas/estate-planning" className="text-white underline underline-offset-4">Explore Estate Planning</Link></div><div><h3 className="text-2xl mb-3">Business Planning</h3><p className="mb-5">Entity formation, contracts, ownership arrangements, and business succession.</p><Link to="/practice-areas/business-planning" className="text-white underline underline-offset-4">Explore Business Planning</Link></div></div></div></section>
+    <section className="py-16 text-center"><div className="container mx-auto px-4 max-w-3xl"><h2 className="text-3xl text-law-purple mb-4">Serving The Woodlands and Greater Houston</h2><p className="mb-6">We represent clients in Montgomery and Harris counties and handle matters elsewhere in Texas. Contact the office to discuss your matter and any approaching deadline.</p><a href="tel:+18326260116" className="home-text-link">Call +1 (832) 626-0116</a></div></section>
+  </div>
+);
 export default Index;

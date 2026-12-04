@@ -22,7 +22,7 @@ const PracticeAreaHero = ({
   onCtaClick,
   ctaButtonProps,
 }: PracticeAreaHeroProps) => {
-  const tint = /estate|business|trust/i.test(title) ? "rgba(49,78,69,.88)" : "rgba(16,42,53,.88)";
+  const tint = "rgba(66,50,66,.94)";
   return (
     <section
       className="relative bg-cover bg-center py-24 md:py-32"
@@ -61,6 +61,10 @@ const PracticeAreaHero = ({
               {ctaText}
             </Link>
           )}
+          <div className="mt-8 border-t border-white/30 pt-5 text-white/90 text-base">
+            <p className="mb-2">Bring relevant contracts, claim letters, notices, and any court papers. Tell us about approaching deadlines when you contact the office.</p>
+            <p><Link to="/our-team" className="underline underline-offset-4">Meet our attorneys</Link><span className="mx-3" aria-hidden="true">·</span><a href="tel:+18326260116" className="underline underline-offset-4">Call +1 (832) 626-0116</a></p>
+          </div>
         </div>
       </div>
     </section>
