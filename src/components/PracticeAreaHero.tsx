@@ -22,16 +22,17 @@ const PracticeAreaHero = ({
   onCtaClick,
   ctaButtonProps,
 }: PracticeAreaHeroProps) => {
-  const tint = "rgba(66,50,66,.94)";
+  const tint = "rgba(36,29,40,.92)";
   return (
     <section
-      className="relative bg-cover bg-center py-24 md:py-32"
+      className="wl-practice-hero relative bg-cover bg-center"
       style={{
-        backgroundImage: `linear-gradient(${tint}, ${tint}), url(${image})`,
+        backgroundImage: `linear-gradient(102deg, ${tint} 11%, rgba(36,29,40,.84) 55%, rgba(36,29,40,.49)), url(${image})`,
       }}
     >
       <div className="container mx-auto px-4">
         <div className="max-w-3xl">
+          <Link className="wl-label" to="/services">Practice Areas</Link>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-white mb-3">{title}</h1>
 
           <h2 className="text-xl md:text-2xl text-white/80 mb-6">{subtitle}</h2>

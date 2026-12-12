@@ -3,6 +3,12 @@ import fs from 'node:fs';
 const staticRoutes = [
   '/',
   '/our-team',
+  '/contact',
+  '/resources',
+  '/resources/business-formation-guide',
+  '/resources/estate-planning-guide',
+  '/practice-areas/deceptive-trade-practices-act/guide',
+  '/practice-areas/deceptive-trade-practices-act/violations-guide',
   '/services',
   '/about',
   '/trusts',

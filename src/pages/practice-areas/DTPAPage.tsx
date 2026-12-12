@@ -771,7 +771,7 @@ const DTPAPage = () => {
               to="/practice-areas/deceptive-trade-practices-act/guide"
               className="bg-white hover:bg-gray-100 text-law-purple font-medium py-3 px-8 rounded transition-colors inline-block"
             >
-              Download Consumer Rights Guide
+              View Consumer Rights Guide
             </Link>
           </div>
         </div>

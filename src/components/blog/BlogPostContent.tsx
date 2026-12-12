@@ -45,7 +45,9 @@ const BlogPostContent = ({ post, formatDate }: BlogPostContentProps) => {
           prose-ul:my-6 prose-ul:list-disc prose-ul:pl-8
           prose-ol:my-6 prose-ol:list-decimal prose-ol:pl-8
           prose-li:mb-3 prose-li:pl-2"
-        dangerouslySetInnerHTML={{ __html: post.content?.rendered || '' }}
+        dangerouslySetInnerHTML={{ __html: (post.content?.rendered || '')
+          .replace(/(<\/?h)1(?=[\s>])/gi, (_, prefix) => prefix + '2')
+          .replace(/href="https:\/\/woodlands\.law\/(estate-planning|personal-injury)\/?"/g, 'href="/practice-areas/$1"') }}
       />
       
       {/* Category tags */}

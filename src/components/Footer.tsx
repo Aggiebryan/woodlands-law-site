@@ -13,18 +13,18 @@ const Footer = () => {
               <img src="/images/woodlands-law-stacked.svg" alt="Woodlands Law" width={2000} height={2200} className="h-40 w-auto max-w-full object-contain" />
             </Link>
             <div className="flex space-x-4 mt-4 mb-4">
-              <a href="https://www.facebook.com/woodlandslaw/" className="text-white hover:text-law-gold transition-colors">
+              <a aria-label="facebook" href="https://www.facebook.com/woodlandslaw/" className="text-white hover:text-law-gold transition-colors">
                 <Facebook size={20} />
               </a>
-              <a href="https://x.com/woodlands_law/" className="text-white hover:text-law-gold transition-colors">
+              <a aria-label="x" href="https://x.com/woodlands_law/" className="text-white hover:text-law-gold transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-x">
                   <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
                 </svg>
               </a>
-              <a href="https://www.instagram.com/woodlandslaw/" className="text-white hover:text-law-gold transition-colors">
+              <a aria-label="instagram" href="https://www.instagram.com/woodlandslaw/" className="text-white hover:text-law-gold transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="https://linkedin.com/company/woodlandslaw" className="text-white hover:text-law-gold transition-colors">
+              <a aria-label="linkedin" href="https://linkedin.com/company/woodlandslaw" className="text-white hover:text-law-gold transition-colors">
                 <Linkedin size={20} />
               </a>
             </div>
@@ -41,8 +41,10 @@ const Footer = () => {
               <li><Link to="/our-team" className="text-sm opacity-80 hover:opacity-100 hover:text-law-gold transition-colors">Our Team</Link></li>
               <li><Link to="/services" className="text-sm opacity-80 hover:opacity-100 hover:text-law-gold transition-colors">Services</Link></li>
               <li><Link to="/news-events" className="text-sm opacity-80 hover:opacity-100 hover:text-law-gold transition-colors">News & Events</Link></li>
+              <li><Link to="/resources" className="text-sm hover:underline">Legal Resources</Link></li>
+              <li><Link to="/schedule" className="text-sm hover:underline">Request a Consultation</Link></li>
               <li><Link to="/about" className="text-sm opacity-80 hover:opacity-100 hover:text-law-gold transition-colors">About Us</Link></li>
-              <li><Link to="/schedule" className="text-sm opacity-80 hover:opacity-100 hover:text-law-gold transition-colors">Contact</Link></li>
+              <li><Link to="/contact" className="text-sm opacity-80 hover:opacity-100 hover:text-law-gold transition-colors">Contact</Link></li>
             </ul>
           </div>
 

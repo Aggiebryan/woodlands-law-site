@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import ServicesPageHeader from "../components/ServicesPageHeader";
-import ServicesOverview from "../components/ServicesOverview";
+import { PracticeDirectory } from "@/components/PracticeDirectory";
 import ServicesDetails from "../components/ServicesDetails";
 import ServicesCTA from "../components/ServicesCTA";
 
@@ -10,45 +10,6 @@ const ServicesPage = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  const services = [
-    {
-      title: "Insurance Litigation",
-      icon: "⚖️",
-      description: "Expert representation in complex insurance claims disputes and bad faith litigation.",
-      link: "/practice-areas/insurance-litigation"
-    },
-    {
-      title: "Personal Injury",
-      icon: "🏥",
-      description: "Dedicated advocacy for victims of negligence and serious injuries.",
-      link: "/practice-areas/personal-injury"
-    },
-    {
-      title: "Civil Litigation",
-      icon: "📜",
-      description: "Strategic representation in business disputes, contract issues, and civil claims.",
-      link: "/practice-areas/civil-litigation"
-    },
-    {
-      title: "Deceptive Trade Practices Act",
-      icon: "🔍",
-      description: "Protection from unfair, deceptive, and fraudulent business practices.",
-      link: "/practice-areas/deceptive-trade-practices-act"
-    },
-    {
-      title: "Business Planning",
-      icon: "🏢",
-      description: "Comprehensive legal solutions for business formation, growth, and succession.",
-      link: "/practice-areas/business-planning"
-    },
-    {
-      title: "Estate Planning",
-      icon: "📝",
-      description: "Personalized estate plans to protect your legacy and provide for your loved ones.",
-      link: "/practice-areas/estate-planning"
-    }
-  ];
 
   const serviceDetails = [
     {
@@ -145,12 +106,12 @@ const ServicesPage = () => {
       </Helmet>
       {/* Page Header */}
       <ServicesPageHeader 
-        title="Our Services"
-        description="Woodlands Law delivers experienced representation for life's most important legal challenges—from protecting your business and financial future to standing up for your rights in litigation."
+        title="Practice Areas"
+        description="We represent individuals and businesses in civil disputes and advise Texas families and business owners on planning decisions."
       />
 
       {/* Services Overview */}
-      <ServicesOverview services={services} />
+      <div className="wl-wrap"><PracticeDirectory expanded /></div>
 
       {/* Service Details */}
       <ServicesDetails serviceDetails={serviceDetails} />

@@ -1,4 +1,5 @@
 import './index.css';
+import './redesign.css';
 
 const rootEl = document.getElementById('root')!;
 

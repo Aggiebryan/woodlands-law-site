@@ -28,7 +28,7 @@ const OurTeamPage = () => {
       {/* Attorney Profiles */}
       <section className="py-16">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 wl-team">
             {/* Attorney 1 */}
             <div className="flex flex-col">
               <div className="rounded-lg overflow-hidden mb-4 aspect-[3/4] bg-gray-200">
@@ -50,7 +50,7 @@ const OurTeamPage = () => {
                 <img src="/bryanflag600800.webp" alt="Bryan C. Holman" className="w-full h-full object-cover" />
               </div>
               <h3 className="text-2xl font-serif text-law-purple mb-1">Bryan C. Holman</h3>
-              <p className="text-law-gold font-medium mb-2">Associate Attorney</p>
+              <p className="text-law-gold font-medium mb-2">Attorney</p>
               <p className="text-gray-600 mb-4 text-justify">
                 Bryan Holman brings extensive experience as a former insurance adjuster and entrepreneur, offering unique insights into insurance claims, business law, and litigation.
               </p>

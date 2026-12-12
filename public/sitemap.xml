@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Core Pages -->
+  <url><loc>https://woodlands.law/resources/business-formation-guide/</loc></url>
+  <url><loc>https://woodlands.law/resources/estate-planning-guide/</loc></url>
+  <url><loc>https://woodlands.law/practice-areas/deceptive-trade-practices-act/guide/</loc></url>
+  <url><loc>https://woodlands.law/practice-areas/deceptive-trade-practices-act/violations-guide/</loc></url>
+  <url><loc>https://woodlands.law/contact/</loc></url>
+  <url><loc>https://woodlands.law/resources/</loc></url>
   <url><loc>https://woodlands.law/</loc><priority>1.0</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://woodlands.law/our-team</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://woodlands.law/services</loc><priority>0.9</priority><changefreq>monthly</changefreq></url>
