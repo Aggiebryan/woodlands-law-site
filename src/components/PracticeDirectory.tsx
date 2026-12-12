@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export const practices = [
@@ -47,14 +48,20 @@ export function PracticeDirectory() {
   return (
     <div className="wl-cases">
       {practices.map(({ slug, name, image, position, description }) => (
-        <article key={slug} id={slug === "estate-planning" ? "planning-counsel" : undefined}>
+        <Link
+          key={slug}
+          id={slug === "estate-planning" ? "planning-counsel" : undefined}
+          to={`/practice-areas/${slug}`}
+          aria-label={`Learn more about ${name}`}
+          aria-describedby={`practice-${slug}`}
+        >
           <img src={image} style={{ objectPosition: position }} alt="" width="510" height="248" loading="lazy" />
-          <h3>{name}</h3>
-          <p>{description}</p>
-          <Link className="wl-link" to={`/practice-areas/${slug}`} aria-label={`Learn more about ${name}`}>
-            Learn More
-          </Link>
-        </article>
+          <h3>{name}<ArrowRight size={19} aria-hidden="true" /></h3>
+          <p>
+            <span id={`practice-${slug}`}>{description}</span>
+            <span className="wl-case-more">Learn More</span>
+          </p>
+        </Link>
       ))}
     </div>
   );
