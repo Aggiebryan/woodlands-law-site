@@ -1,3 +1,4 @@
+import { streetAddress } from "@/data/office";
 
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
@@ -67,7 +68,7 @@ const Footer = () => {
             <div className="space-y-3">
               <p className="flex items-start text-sm">
                 <MapPin className="mr-2 h-5 w-5 text-law-gold flex-shrink-0" />
-                <span className="opacity-80">2219 Sawdust Rd., Suite 803<br />The Woodlands, TX 77380</span>
+                <span className="opacity-80">{streetAddress}<br />The Woodlands, TX 77380</span>
               </p>
               <p className="flex items-center text-sm">
                 <Phone className="mr-2 h-5 w-5 text-law-gold flex-shrink-0" />

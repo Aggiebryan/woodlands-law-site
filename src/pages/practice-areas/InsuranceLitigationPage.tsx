@@ -113,20 +113,12 @@ const InsuranceLitigationPage = () => {
           {`
             {
               "@context": "https://schema.org",
-              "@type": "LegalService",
+              "@type": "Service",
+              "provider": { "@id": "https://woodlands.law/#firm" },
               "name": "Woodlands Law - Insurance Litigation",
               "description": "Texas insurance litigation attorneys fighting for policyholders' rights against insurance companies in The Woodlands and Houston area.",
               "areaServed": ["The Woodlands", "Houston", "Montgomery County", "Harris County", "Texas"],
-              "serviceType": "Insurance Litigation",
-              "telephone": "+1-281-771-0611",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "21 Waterway Avenue, Suite 300",
-                "addressLocality": "The Woodlands",
-                "addressRegion": "TX",
-                "postalCode": "77380",
-                "addressCountry": "US"
-              }
+              "serviceType": "Insurance Litigation"
             }
           `}
         </script>

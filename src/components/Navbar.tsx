@@ -55,7 +55,7 @@ export default function Navbar() {
       onKeyDown={e => { if (open && e.key === "Escape") { setOpen(false); toggle.current?.focus(); } }}>
       <a className="wl-skip" href="#main-content">Skip to content</a>
       <Link to="/" className="wl-mark" aria-label="Woodlands Law home" onClick={() => { setOpen(false); window.scrollTo(0, 0); }}>
-        <img src="/2027/tree.webp" width="600" height="600" alt="" />
+        <img src="/2027/woodlands-law-metallic.webp" width="1200" height="300" alt="Woodlands Law" />
       </Link>
       <nav aria-label="Primary" className="wl-nav">
         <NavLink to="/services">Practice Areas</NavLink>

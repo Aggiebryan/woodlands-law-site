@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import AttorneyCarousel from "@/components/AttorneyCarousel";
+import AttorneyGrid from "@/components/AttorneyGrid";
 
 const OurTeamPage = () => {
   useEffect(() => {
@@ -18,17 +18,17 @@ const OurTeamPage = () => {
       <div className="relative bg-law-purple py-16">
         <div className="container mx-auto px-4">
           <h1 className="text-4xl md:text-5xl text-white font-serif font-semibold mb-2">
-            Our Team
+            Attorneys &amp; Staff
           </h1>
           <div className="gold-underline"></div>
         </div>
       </div>
 
-      <AttorneyCarousel />
+      <AttorneyGrid />
       <section className="wl-panel" aria-labelledby="staff-heading">
         <div className="wl-wrap">
           <h2 id="staff-heading">Legal Staff</h2>
-          <div className="wl-profiles">
+          <div className="wl-profiles wl-staff">
             <article>
               <img src="/Courtneyblack background.webp" alt="Courtney Fields" loading="lazy" width="600" height="800" />
               <div>
@@ -55,12 +55,10 @@ const OurTeamPage = () => {
       <section className="bg-law-gray-light py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-serif text-law-purple mb-4">
-            Experienced Legal Representation
+            Meet With an Attorney
           </h2>
           <p className="max-w-2xl mx-auto text-gray-600 mb-8">
-            Our attorneys bring decades of combined experience across multiple practice areas, 
-            offering the skill and sophistication of larger firms with the personalized attention 
-            and accessibility of a local practice.
+            Tell us briefly what you need help with so we can direct your inquiry to the right attorney.
           </p>
           <Link to="/schedule" className="bg-law-purple hover:bg-law-purple-light text-white font-medium py-3 px-8 rounded transition-colors inline-block">
             Request a Consultation

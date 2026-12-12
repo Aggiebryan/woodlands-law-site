@@ -81,20 +81,12 @@ const PersonalInjuryPage = () => {
           {`
             {
               "@context": "https://schema.org",
-              "@type": "LegalService",
+              "@type": "Service",
+              "provider": { "@id": "https://woodlands.law/#firm" },
               "name": "Woodlands Law - Personal Injury",
               "description": "Personal injury attorneys providing dedicated representation for accident victims in The Woodlands and Houston area.",
               "areaServed": ["The Woodlands", "Houston", "Montgomery County", "Harris County", "Texas"],
-              "serviceType": "Personal Injury Law",
-              "telephone": "+1-281-771-0611",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "21 Waterway Avenue, Suite 300",
-                "addressLocality": "The Woodlands",
-                "addressRegion": "TX",
-                "postalCode": "77380",
-                "addressCountry": "US"
-              }
+              "serviceType": "Personal Injury Law"
             }
           `}
         </script>

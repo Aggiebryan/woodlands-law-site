@@ -34,7 +34,7 @@
   transition:background-color .4s;
 }
 .wl-header.wl-clear { background:linear-gradient(180deg,rgba(20,14,19,.49),rgba(20,14,19,.27)) }
-.wl-mark { width:calc(var(--bar)*.8); filter:drop-shadow(0 1px 3px #241d284d) }
+.wl-mark { width:min(calc(var(--bar)*3.6),31vw); filter:drop-shadow(0 1px 3px #241d284d) }
 .wl-skip { position:absolute; top:0; left:1rem; background:var(--dark); padding:1rem; transform:translateY(-125%) }
 .wl-skip:focus { transform:none; z-index:1 }
 .wl-nav,.wl-nav button { display:flex; align-items:center; gap:clamp(1.5rem,3.25vw,5rem) }
@@ -121,32 +121,46 @@
 .wl-link:hover { color:#805c24 }
 
 #attorneys,#consumer-guides { background:#fffefa }
-.wl-profiles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5vw }
-.wl-profiles article { display:grid; grid-template-columns:43% 1fr; gap:2vw; align-items:center }
-.wl-profiles img { aspect-ratio:3/4; object-fit:cover; object-position:50% 22%; width:100%; border-radius:3px }
-.wl-role { margin:0 0 1rem; font-size:.8125rem }
-/* Keep scrolling local to the attorneys. The staff grid stays static. */
-.wl-attorney-header { display:flex; align-items:end; justify-content:space-between; gap:1.5rem }
-.wl-attorney-controls { display:flex; align-items:center; gap:.7rem; flex:none }
-.wl-attorney-controls span { margin-right:.55rem; font-variant-numeric:tabular-nums; font-size:.875rem; color:var(--plum) }
-.wl-attorney-controls button {
-  display:grid; place-items:center; width:46px; height:46px; color:var(--plum);
-  border:1px solid var(--antique); border-radius:50%; transition:background-color .2s,color .2s;
-}
-.wl-attorney-controls button:enabled:hover { color:white; background:var(--plum); border-color:var(--plum) }
-.wl-attorney-controls button:disabled { opacity:.4; cursor:default }
-#attorneys :focus-visible { outline:2px solid var(--plum); outline-offset:3px }
-.wl-attorney-track {
-  --gap:clamp(2rem,4vw,5rem);
-  grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - var(--gap))/2); gap:var(--gap);
-  overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding-block:6px;
-}
-.wl-attorney-track::-webkit-scrollbar { display:none }
-#attorneys .wl-attorney-track article { min-width:0; scroll-snap-align:start; animation:none }
-.wl-attorney-track .wl-link:focus-visible { outline-offset:-1px }
-@media (prefers-reduced-motion:no-preference) {
-  .wl-attorney-track { scroll-behavior:smooth }
-}
+.wl-section-heading { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:1rem 2rem }
+.wl-role { margin:0 0 .8rem; font-size:.8125rem }
+.wl-profiles,.wl-articles { grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(1.5rem,3vw,4rem) }
+.wl-profiles article { position:relative; display:flex; flex-direction:column; gap:1.65rem; min-width:0; animation:none }
+.wl-profiles article > div { display:flex; flex-direction:column; flex:1; align-items:start }
+.wl-profiles img { aspect-ratio:1/1; object-fit:cover; object-position:50% 22%; width:100%; height:auto }
+.wl-home .wl-profiles h3::after { display:none }
+.wl-home .wl-profiles h3 { margin-bottom:.65rem }
+.wl-profiles .wl-link::after,.wl-articles a::after { position:absolute; content:""; inset:0 }
+.wl-profiles article:hover .wl-link { color:#805c24 }
+.wl-profiles :focus-visible,.wl-articles :focus-visible,.wl-prepare :focus-visible { outline:2px solid var(--plum); outline-offset:4px }
+.wl-staff { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.wl-staff article { flex-direction:row; align-items:start }
+.wl-staff img { width:42%; aspect-ratio:3/4 }
+
+/* Homepage features */
+.wl-approach { display:grid; grid-template-columns:44% 1fr; background:var(--plum); color:var(--paper) }
+.wl-approach img { width:100%; height:100%; min-height:0; object-fit:cover; object-position:40% 50%; align-self:stretch; aspect-ratio:1/1 }
+.wl-approach > div { padding:clamp(4rem,6vw,8rem) 6vw; align-self:center; max-width:58rem }
+.wl-approach .wl-label,.wl-approach .wl-link { color:#f6da8b }
+.wl-approach .wl-link:hover { color:white }
+.wl-approach h2,.wl-site .wl-prepare h2 { font-size:clamp(2.6rem,4.5vw,5.6rem); text-wrap:balance; line-height:1.04 }
+.wl-approach p:not(.wl-label),.wl-prepare h2 + p { margin:1.4rem 0; max-width:52ch }
+.wl-articles { display:grid; margin-top:clamp(2.5rem,4vw,5rem) }
+.wl-articles article { position:relative; border-top:1px solid var(--antique); padding-top:1.8rem }
+.wl-articles .wl-role { margin-bottom:1.4rem; color:var(--plum) }
+.wl-articles h3 { color:var(--wine); font-size:clamp(1.8rem,2.45vw,3.1rem); margin:0 0 1.3rem; text-wrap:pretty }
+.wl-articles a { display:block; padding-right:1.8rem }
+.wl-articles svg { position:absolute; right:0; top:1.65rem; stroke-width:1.4; color:#84611e; transition:transform .2s }
+.wl-articles a:is(:hover,:focus-visible) svg { transform:translate(3px,-3px) }
+.wl-articles a:hover { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.15em }
+.wl-prepare { background:#fffefa }
+.wl-prepare .wl-wrap { display:grid; grid-template-columns: .9fr 1.1fr; gap:6vw; align-items:start }
+.wl-prepare details { border-top:1px solid var(--rule) }
+.wl-prepare details:last-child { border-bottom:1px solid var(--rule) }
+.wl-prepare summary { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; padding:1.4rem 0; color:var(--plum); cursor:pointer; font:clamp(1.55rem,2.1vw,2.5rem)/1.2 var(--display) }
+.wl-prepare summary::-webkit-details-marker { display:none }
+.wl-prepare summary svg { flex:none; stroke-width:1.35; color:#84611e }
+.wl-prepare details[open] svg { transform:rotate(45deg) }
+.wl-prepare details a { margin:1rem 0 1.6rem }
 .wl-contact { position:relative; isolation:isolate; overflow:hidden; background:var(--paper) }
 .wl-contact::before { content:""; position:absolute; inset:0 0 0 auto; width:45%; z-index:-1; background:url("/2027/office-exterior.webp") 32% 70%/cover no-repeat; mask-image:linear-gradient(90deg,transparent,black 22%) }
 .wl-site .wl-contact :is(h1,h2) { font-size:clamp(2.4rem,4.55vw,5.5rem) }
@@ -190,18 +204,23 @@
 .wl-search input { padding:.85rem 1rem; background:white; border:1px solid #91857c; width:min(100%,28rem) }
 .wl-search span { font-size:.875rem }
 
-@media(max-width:1200px) {
-  .wl-attorney-track { grid-auto-columns:100% }
-  .wl-profiles:not(.wl-attorney-track) article { grid-template-columns:1fr; align-content:start; gap:1.75rem }
-  .wl-profiles img { width:min(100%,390px); justify-self:center }
+@media(max-width:1100px) {
+  .wl-staff article { flex-direction:column; align-items:stretch }
+  .wl-staff img { width:100%; aspect-ratio:1/1 }
+  .wl-articles { grid-template-columns:1fr }
+  .wl-articles h3 { margin-bottom:.7rem }
+  .wl-articles .wl-role { margin-bottom:.75rem }
 }
 @media(max-width:900px) {
+  .wl-nav > a { display:none }
+  .wl-nav button span { display:inline }
+  .wl-mark { width:min(58vw,254px) }
+  .wl-prepare .wl-wrap { grid-template-columns:1fr; gap:2.6rem }
+  .wl-approach { grid-template-columns:38% 1fr }
   .wl-contact::before { width:42% }
 }
 @media(max-width:740px) {
   .wl-site { --bar:70px }
-  .wl-nav > a { display:none }
-  .wl-nav button span { display:inline }
   #wl-menu .wl-wrap,.wl-guides,.wl-collections { grid-template-columns:1fr }
   .wl-title { padding-top:0 }
   .wl-title p { font-size:.8125rem; letter-spacing:.19em }
@@ -209,14 +228,17 @@
   .wl-title em { font-size:clamp(1.8rem,6.35vw,2.25rem); margin-top:1.25rem }
   .wl-hero::before { background:linear-gradient(180deg,#16121b37,#17121d77 52%,#1e182137) }
   .wl-profiles p:not(.wl-role) { margin-bottom:1rem }
-  .wl-attorney-header { display:block }
-  .wl-attorney-controls { margin-top:1.4rem }
-  .wl-attorney-controls span { margin-right:auto }
-  .wl-attorney-track { margin-top:1.25rem }
-  .wl-profiles:not(.wl-attorney-track) { grid-template-columns:1fr; gap:3rem }
-  .wl-profiles article { grid-template-columns:1fr; gap:1.5rem; align-content:start }
-  .wl-profiles img { width:100%; aspect-ratio:1.1; max-height:400px }
-  .wl-attorney-track article { grid-template-rows:auto 1fr; align-items:start }
+  .wl-profiles { grid-template-columns:1fr; gap:2.5rem }
+  .wl-profiles img { max-height:410px }
+  .wl-home .wl-profiles { gap:1.4rem; margin-top:2rem }
+  .wl-home .wl-profiles article { flex-direction:row; align-items:center; gap:4vw }
+  .wl-home .wl-profiles img { width:32%; aspect-ratio:3/4; max-width:9rem }
+  .wl-home .wl-profiles h3 { font-size:clamp(1.4rem,5.9vw,2rem); margin:0 }
+  .wl-home .wl-profiles .wl-role { font-size:.6875rem; letter-spacing:.07em; margin-bottom:.35rem }
+  .wl-home .wl-profiles .wl-link { font-size:.75rem; padding-bottom:.25rem }
+  .wl-approach { grid-template-columns:1fr }
+  .wl-approach img { height:62vw; object-position:50% 52% }
+  .wl-approach > div { padding-block:3rem }
   .wl-contact { padding-bottom:0; display:flex; flex-direction:column }
   .wl-contact::before { position:static; order:2; width:100%; height:82vw; margin-top:.5rem; background-position:right 73%; mask-image:linear-gradient(transparent,black 30%) }
   .wl-site .wl-contact :is(h1,h2) { font-size:clamp(2rem,7.4vw,3rem) }
@@ -236,9 +258,7 @@
 .wl-checklist input { margin-top:.4rem; width:1.2rem; height:1.2rem; flex:none; accent-color:var(--plum) }
 .wl-checklist strong { display:block; color:var(--wine); margin-bottom:.25rem }
 @media print {
-  .wl-attorney-controls { display:none }
-  .wl-attorney-track { display:block; overflow:visible }
-  .wl-attorney-track article { break-inside:avoid; margin-bottom:2rem }
+  .wl-profiles article { break-inside:avoid }
   .wl-header,.brand-footer,.wl-checklist .flex { display:none }
   .wl-site { background:white; font-size:11pt }
   .wl-interior #main-content,.wl-site .wl-checklist { padding:0; width:100%; max-width:none }

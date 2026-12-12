@@ -1,78 +1,62 @@
 import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router-dom";
+import { attorneys } from "./AttorneyGrid";
+import { practices } from "./PracticeDirectory";
+import { streetAddress } from "@/data/office";
 
-const lawFirmSchema = {
+const origin = "https://woodlands.law";
+export const description = "Woodlands Law attorneys in The Woodlands, Texas, handle insurance claims, consumer and contract disputes, personal injury, estate planning and business formation.";
+const firm = {
   "@context": "https://schema.org",
   "@type": "LegalService",
-  "name": "Woodlands Law",
-  "url": "https://woodlands.law",
-  "logo": "https://woodlands.law/images/woodlands-law-horizontal.svg",
-  "image": "https://woodlands.law/images/846098cf-1b95-4252-ad7d-ecf6b1180d90.png",
-  "description": "Woodlands Law provides civil litigation, insurance disputes, DTPA claims, personal injury, and estate planning representation in Montgomery County and Harris County, Texas.",
-  "telephone": "+1-832-626-0116",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "2002 Timberloch Place, Suite 200",
-    "addressLocality": "The Woodlands",
-    "addressRegion": "TX",
-    "postalCode": "77380",
-    "addressCountry": "US"
+  "@id": origin + "/#firm",
+  name: "Woodlands Law",
+  url: origin + "/",
+  description,
+  slogan: "Rooted in Justice",
+  logo: origin + "/2027/woodlands-law-metallic.webp",
+  image: origin + "/2027/office-exterior.webp",
+  telephone: "+18326260116",
+  email: "admin@woodlands.law",
+  address: {
+    "@type": "PostalAddress", streetAddress, addressLocality: "The Woodlands",
+    addressRegion: "TX", postalCode: "77380", addressCountry: "US",
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 30.1588,
-    "longitude": -95.4613
-  },
-  "areaServed": [
-    {
-      "@type": "AdministrativeArea",
-      "name": "Montgomery County, Texas"
-    },
-    {
-      "@type": "AdministrativeArea",
-      "name": "Harris County, Texas"
-    }
-  ],
-  "priceRange": "$$",
-  "openingHoursSpecification": {
+  areaServed: ["The Woodlands", "Greater Houston", "Montgomery County", "Harris County", "Texas"],
+  openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "opens": "08:30",
-    "closes": "17:00"
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "08:30", closes: "17:00",
   },
-  "sameAs": [],
-  "knowsAbout": [
-    "Civil Litigation",
-    "Insurance Disputes",
-    "Texas Deceptive Trade Practices Act",
-    "Personal Injury",
-    "Estate Planning",
-    "Business Planning",
-    "Bad Faith Insurance Claims",
-    "Consumer Protection"
-  ]
 };
 
-const websiteSchema = {
+const homepageFirm = {
+  ...firm,
+  employee: attorneys.map(({ name, role, path, image }) => ({
+    "@type": "Person", name, jobTitle: role, url: origin + path, image: origin + image,
+  })),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog", name: "Practice Areas",
+    itemListElement: practices.map(({ name, slug }) => ({
+      "@type": "Offer", itemOffered: { "@type": "Service", name, url: origin + "/practice-areas/" + slug },
+    })),
+  },
+};
+
+const website = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Woodlands Law",
-  "url": "https://woodlands.law",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://woodlands.law/sitemap?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
+  name: firm.name,
+  url: firm.url,
+  publisher: { "@id": firm["@id"] },
 };
 
 export default function StructuredData() {
+  const home = useLocation().pathname === "/";
   return (
     <Helmet>
-      <script type="application/ld+json">
-        {JSON.stringify(lawFirmSchema)}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify(websiteSchema)}
-      </script>
+      <script type="application/ld+json">{JSON.stringify(home ? homepageFirm : firm)}</script>
+      <script type="application/ld+json">{JSON.stringify(website)}</script>
     </Helmet>
   );
 }

@@ -1,3 +1,4 @@
+import { officeQuery, streetAddress } from "@/data/office";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -9,8 +10,8 @@ export default function ContactPanel({ standalone = false }: { standalone?: bool
         <p className="wl-label">Contact</p>
         <Heading id="contact-heading">Serving The Woodlands<br />and Greater Houston</Heading>
         <address>
-          <a href="https://www.google.com/maps/search/?api=1&query=2219+Sawdust+Rd+Suite+803+The+Woodlands+TX+77380" target="_blank" rel="noopener noreferrer">
-            <MapPin aria-hidden="true" />2219 Sawdust Rd., Suite 803<br />The Woodlands, TX 77380
+          <a href={`https://www.google.com/maps/search/?api=1&query=${officeQuery}`} target="_blank" rel="noopener noreferrer">
+            <MapPin aria-hidden="true" />{streetAddress}<br />The Woodlands, TX 77380
           </a>
           <a href="tel:+18326260116"><Phone aria-hidden="true" />(832) 626-0116</a>
           <a href="mailto:admin@woodlands.law"><Mail aria-hidden="true" />admin@woodlands.law</a>

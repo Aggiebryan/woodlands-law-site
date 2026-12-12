@@ -1,3 +1,4 @@
+import { streetAddress } from "@/data/office";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Check, Clock, MapPin, Phone } from "lucide-react";
@@ -194,7 +195,7 @@ const AboutPage = () => {
                       <MapPin className="h-5 w-5 text-law-gold mr-3 mt-1" />
                       <div>
                         <p className="font-medium">Office Address</p>
-                        <p className="text-gray-600">2219 Sawdust Rd., Suite 803</p>
+                        <p className="text-gray-600">{streetAddress}</p>
                         <p className="text-gray-600">The Woodlands, TX 77380</p>
                       </div>
                     </div>
