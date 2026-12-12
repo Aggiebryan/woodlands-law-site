@@ -1,41 +1,61 @@
 import { Link } from "react-router-dom";
 
 export const practices = [
-  { slug: "civil-litigation", name: "Contract & Business Disputes", label: "Civil Litigation", image: "contracts",
-    description: "When a deal breaks down, we review the agreement, the work each side performed and the losses in dispute." },
-  { slug: "insurance-litigation", name: "Insurance Claim Disputes", label: "Insurance Litigation", image: "insurance",
-    description: "We represent policyholders when an insurer delays, denies or underpays a property claim." },
-  { slug: "estate-planning", name: "Estate Planning", image: "estate",
-    description: "We prepare wills, trusts and powers of attorney for Texas families." },
-  { slug: "deceptive-trade-practices-act", name: "Consumer Protection", label: "Consumer Protection & DTPA",
-    description: "We review disputes over purchases, warranties and services." },
-  { slug: "personal-injury", name: "Personal Injury",
-    description: "We represent people injured in crashes and other accidents." },
-  { slug: "business-planning", name: "Business Planning",
-    description: "We help owners form companies and put their agreements in writing." },
+  {
+    slug: "deceptive-trade-practices-act",
+    name: "Consumer Protection",
+    label: "Consumer Protection & DTPA",
+    image: "/blog-media/85d8e086ca8d2af3bfc8.webp",
+    position: "center 88%",
+    description: "We help consumers challenge misleading sales claims and broken warranties.",
+  },
+  {
+    slug: "insurance-litigation",
+    name: "Insurance Claim Disputes",
+    label: "Insurance Litigation",
+    image: "/2027/insurance.webp",
+    description: "We represent policyholders when an insurer delays, denies or underpays a property claim.",
+  },
+  {
+    slug: "personal-injury",
+    name: "Personal Injury",
+    image: "/blog-media/3eb95fd571a31d7b6556.webp",
+    description: "We represent people injured in car crashes and other accidents.",
+  },
+  {
+    slug: "civil-litigation",
+    name: "Contract & Business Disputes",
+    label: "Civil Litigation",
+    image: "/2027/contracts.webp",
+    description: "We handle disputes over unpaid invoices, unfinished work and broken agreements.",
+  },
+  {
+    slug: "estate-planning",
+    name: "Estate Planning",
+    image: "/2027/estate.webp",
+    description: "We prepare wills, trusts and powers of attorney for Texas families.",
+  },
+  {
+    slug: "business-planning",
+    name: "Business Planning",
+    image: "/blog-media/dad7f43e5caac05a0368.webp",
+    description: "We form companies and draft agreements that define each owner’s rights and duties.",
+  },
 ];
 
-export function PracticeDirectory({ expanded = false }: { expanded?: boolean }) {
+export function PracticeDirectory() {
   return (
-    <div className="wl-directory">
-      <div className="wl-cases">
-        {practices.slice(0, 3).map(({ slug, name, image, description }) => (
-          <article key={slug}>
-            <img src={`/2027/${image}.webp`} alt="" width="510" height="248" loading="lazy" />
-            <h3>{name}</h3>
-            <p>{description}</p>
-            <Link className="wl-link" to={`/practice-areas/${slug}`} aria-label={`Learn more about ${name}`}>Learn more</Link>
-          </article>
-        ))}
-      </div>
-      <div className="wl-other" id="planning-counsel">
-        {practices.slice(3).map(({ slug, name, description }) => (
-          <Link key={slug} to={`/practice-areas/${slug}`}>
-            <span>{name}<span aria-hidden="true">+</span></span>
-            {expanded && <p>{description}</p>}
+    <div className="wl-cases">
+      {practices.map(({ slug, name, image, position, description }) => (
+        <article key={slug} id={slug === "estate-planning" ? "planning-counsel" : undefined}>
+          <img src={image} style={{ objectPosition: position }} alt="" width="510" height="248" loading="lazy" />
+          <h3>{name}</h3>
+          <p>{description}</p>
+          <Link className="wl-link" to={`/practice-areas/${slug}`} aria-label={`Learn more about ${name}`}>
+            Learn More
           </Link>
-        ))}
-      </div>
+        </article>
+      ))}
     </div>
   );
 }

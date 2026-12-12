@@ -111,7 +111,7 @@ const ServicesPage = () => {
       />
 
       {/* Services Overview */}
-      <div className="wl-wrap"><PracticeDirectory expanded /></div>
+      <div className="wl-wrap"><PracticeDirectory /></div>
 
       {/* Service Details */}
       <ServicesDetails serviceDetails={serviceDetails} />
