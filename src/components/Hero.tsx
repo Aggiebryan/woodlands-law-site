@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="wl-title">
         <p>The Woodlands, Texas</p>
         <h1 id="firm">Woodlands Law</h1>
-        <em>A place to turn to.</em>
+        <em>Rooted in Justice</em>
       </div>
       <a className="wl-scroll" aria-label="Scroll to practice areas" href="#practice-areas">Scroll</a>
     </section>
