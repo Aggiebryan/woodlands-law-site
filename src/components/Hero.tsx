@@ -20,7 +20,7 @@ export default function Hero() {
 
   return (
     <section className="wl-hero" aria-labelledby="firm">
-      <img ref={photo} className="wl-photo" src="/2027/courtyard.webp" alt="" width="1672" height="941" />
+      <img ref={photo} className="wl-photo" src="/2027/waterway-twilight.webp" alt="" width="1920" height="1080" />
       <div className="wl-title">
         <p>The Woodlands, Texas</p>
         <h1 id="firm">Woodlands Law</h1>

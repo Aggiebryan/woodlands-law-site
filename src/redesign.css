@@ -51,13 +51,13 @@
 .wl-site .brand-footer { background:var(--wine); font-family:var(--copy) }
 .wl-site .brand-footer h4 { font-size:1.65rem }
 
-/* Courtyard */
+/* Waterway hero */
 .wl-hero {
   height:100vh; height:100svh; min-height:490px; position:relative; isolation:isolate; display:grid; place-items:center;
   overflow:hidden; color:white; background:var(--dark); text-align:center;
 }
 .wl-hero .wl-photo,.wl-hero::before { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
-.wl-photo { object-fit:cover; object-position:50% 55%; filter:saturate(.63); animation:wl-arrive 2s cubic-bezier(.22,.66,.29,1) both }
+.wl-photo { object-fit:cover; object-position:51% 70%; filter:saturate(.63); animation:wl-arrive 2s cubic-bezier(.22,.66,.29,1) both }
 .wl-hero::before { content:""; z-index:-1; background:linear-gradient(180deg,#1a142228 5%,#16151d48 32%,#14111962 54%,#1d182233 82%,#16121c66) }
 .wl-title { width:100%; padding-top:2.8vh; text-shadow:0 3px 17px #14121c6b }
 .wl-title p { letter-spacing:.22em; font-size:clamp(.875rem,1.12vw,1.4rem); animation:wl-rise .85s both }
@@ -163,7 +163,6 @@
   .wl-nav > a { display:none }
   .wl-nav button span { display:inline }
   #wl-menu .wl-wrap,.wl-guides,.wl-collections { grid-template-columns:1fr }
-  .wl-photo { object-position:58% center }
   .wl-title { padding-top:0 }
   .wl-title p { font-size:.8125rem; letter-spacing:.19em }
   .wl-title h1 { font-size:13.15vw; line-height:.98; max-width:96vw; margin:auto }
