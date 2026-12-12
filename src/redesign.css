@@ -86,7 +86,7 @@
   scroll-margin-top:calc(var(--bar) + 1rem);
 }
 .wl-cases a:focus-visible { outline:2px solid var(--plum); outline-offset:4px }
-.wl-cases img { grid-area:1/1; width:100%; height:100%; object-fit:cover; position:absolute; inset:0; z-index:-1 }
+.wl-cases img { grid-area:1/1/2/2; width:100%; height:100%; object-fit:cover; position:absolute; inset:0; z-index:-1 }
 .wl-site .wl-cases h3 {
   grid-area:1/1; place-self:end; display:flex; align-items:center; gap:.85rem;
   max-width:100%; min-height:3.25rem; padding:.75rem 1rem .75rem 2.65rem;
