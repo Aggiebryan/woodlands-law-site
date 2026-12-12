@@ -32,7 +32,7 @@ const AttorneyProfilePage = () => {
       id: "gwendolyn-rees",
       name: "Gwendolyn A. Rees",
       title: "Managing Attorney",
-      image: "/gwen600800flag.webp",
+      image: "/2027/gwendolyn-rees-portrait.webp",
       metaTitle: "Gwendolyn A. Rees | Managing Attorney | Woodlands Law",
       metaDescription: "Gwendolyn A. Rees is a Baylor Law graduate and managing attorney with decades of experience in civil litigation, probate, and personal injury in Montgomery County, TX.",
       calLink: "gwensimpson",
@@ -62,7 +62,7 @@ const AttorneyProfilePage = () => {
       id: "bryan-holman",
       name: "Bryan C. Holman",
       title: "Associate Attorney",
-      image: "/bryanflag600800.webp",
+      image: "/2027/bryan-holman-portrait.webp",
       metaTitle: "Bryan Holman | Associate Attorney | Woodlands Law",
       metaDescription: "Bryan Holman is a Texas attorney and South Texas College of Law graduate with unique experience as a former insurance adjuster and entrepreneur serving clients in The Woodlands.",
       calLink: "bryanholman",
@@ -91,7 +91,7 @@ const AttorneyProfilePage = () => {
       id: "bonny-creed",
       name: "Bonny Creed",
       title: "Attorney",
-      image: "/2027/bonny-creed.webp",
+      image: "/2027/bonny-creed-portrait.webp",
       bio: <>
         <p>Bonny Creed is an attorney with Woodlands Law in The Woodlands, Texas.</p>
         <p>To reach Bonny, call the firm at <a href="tel:+18326260116">(832) 626-0116</a>.</p>

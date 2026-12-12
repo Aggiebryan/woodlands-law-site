@@ -40,7 +40,7 @@ const AboutPage = () => {
               </p>
             </div>
             <div>
-              <div className="grid grid-cols-2 gap-4"><img src="/gwen600800flag.webp" alt="Gwendolyn A. Rees, managing attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /><img src="/bryanflag600800.webp" alt="Bryan C. Holman, attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /></div>
+              <div className="grid grid-cols-2 gap-4"><img src="/2027/gwendolyn-rees-portrait.webp" alt="Gwendolyn A. Rees, managing attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /><img src="/2027/bryan-holman-portrait.webp" alt="Bryan C. Holman, attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /></div>
             </div>
           </div>
           

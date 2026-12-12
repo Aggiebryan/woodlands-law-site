@@ -2,15 +2,15 @@ import { Link } from "react-router-dom";
 
 export const attorneys = [
   {
-    name: "Gwendolyn A. Rees", role: "Managing Attorney", image: "/gwen600800flag.webp", path: "/team/gwendolyn-rees",
+    name: "Gwendolyn A. Rees", role: "Managing Attorney", image: "/2027/gwendolyn-rees-portrait.webp", path: "/team/gwendolyn-rees",
     bio: "Gwen represents clients in civil litigation and transactions. She previously served as staff attorney and Master/Referee in the 359th District Court in Montgomery County.",
   },
   {
-    name: "Bryan C. Holman", role: "Attorney", image: "/bryanflag600800.webp", path: "/team/bryan-holman",
+    name: "Bryan C. Holman", role: "Attorney", image: "/2027/bryan-holman-portrait.webp", path: "/team/bryan-holman",
     bio: "Bryan spent nearly 14 years adjusting insurance claims before practicing law. He represents clients in insurance, consumer and business disputes.",
   },
   {
-    name: "Bonny Creed", role: "Attorney", image: "/2027/bonny-creed.webp", path: "/team/bonny-creed",
+    name: "Bonny Creed", role: "Attorney", image: "/2027/bonny-creed-portrait.webp", path: "/team/bonny-creed",
     bio: "Bonny is an attorney with Woodlands Law in The Woodlands, Texas.",
   },
 ];
