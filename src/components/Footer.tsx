@@ -84,23 +84,20 @@ const Footer = () => {
 
         {/* Additional Links and Copyright */}
         <div className="border-t border-white/10 mt-10 pt-6">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-sm opacity-70 mb-4 md:mb-0">
+          <div className="flex flex-col xl:flex-row justify-between items-center gap-4 text-center">
+            <p className="text-sm opacity-70">
               &copy; {currentYear} Woodlands Law. All rights reserved.
             </p>
-            <div className="flex space-x-4">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-3">
               <Link to="/attorney-advertising" className="text-sm opacity-70 hover:opacity-100 hover:text-law-gold transition-colors">
                 Attorney Advertising Notice
               </Link>
-              <span className="opacity-70">|</span>
               <Link to="/privacy-policy" className="text-sm opacity-70 hover:opacity-100 hover:text-law-gold transition-colors">
                 Privacy Policy
               </Link>
-              <span className="opacity-70">|</span>
               <Link to="/terms-of-service" className="text-sm opacity-70 hover:opacity-100 hover:text-law-gold transition-colors">
                 Terms of Service
               </Link>
-              <span className="opacity-70">|</span>
               <Link 
                 to="/sitemap" 
                 className="text-sm opacity-70 hover:opacity-100 hover:text-law-gold transition-colors"
