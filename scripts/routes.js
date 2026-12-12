@@ -25,6 +25,7 @@ const staticRoutes = [
   // Attorney profiles
   '/team/gwendolyn-rees',
   '/team/bryan-holman',
+  '/team/bonny-creed',
   '/team/courtney-fields',
   '/team/julie-dunlap',
 

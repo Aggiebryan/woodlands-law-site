@@ -100,8 +100,28 @@
 .wl-profiles article { display:grid; grid-template-columns:43% 1fr; gap:2vw; align-items:center }
 .wl-profiles img { aspect-ratio:3/4; object-fit:cover; object-position:50% 22%; width:100%; border-radius:3px }
 .wl-role { margin:0 0 1rem; font-size:.8125rem }
-.wl-team h3 { font-size:clamp(1.65rem,2.1vw,2.5rem) }
-.wl-team .text-law-gold { color:#715628 }
+/* Keep scrolling local to the attorneys. The staff grid stays static. */
+.wl-attorney-header { display:flex; align-items:end; justify-content:space-between; gap:1.5rem }
+.wl-attorney-controls { display:flex; align-items:center; gap:.7rem; flex:none }
+.wl-attorney-controls span { margin-right:.55rem; font-variant-numeric:tabular-nums; font-size:.875rem; color:var(--plum) }
+.wl-attorney-controls button {
+  display:grid; place-items:center; width:46px; height:46px; color:var(--plum);
+  border:1px solid var(--antique); border-radius:50%; transition:background-color .2s,color .2s;
+}
+.wl-attorney-controls button:enabled:hover { color:white; background:var(--plum); border-color:var(--plum) }
+.wl-attorney-controls button:disabled { opacity:.4; cursor:default }
+#attorneys :focus-visible { outline:2px solid var(--plum); outline-offset:3px }
+.wl-attorney-track {
+  --gap:clamp(2rem,4vw,5rem);
+  grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:calc((100% - var(--gap))/2); gap:var(--gap);
+  overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; padding-block:6px;
+}
+.wl-attorney-track::-webkit-scrollbar { display:none }
+#attorneys .wl-attorney-track article { min-width:0; scroll-snap-align:start; animation:none }
+.wl-attorney-track .wl-link:focus-visible { outline-offset:-1px }
+@media (prefers-reduced-motion:no-preference) {
+  .wl-attorney-track { scroll-behavior:smooth }
+}
 .wl-contact { position:relative; isolation:isolate; overflow:hidden; background:var(--paper) }
 .wl-contact::before { content:""; position:absolute; inset:0 0 0 auto; width:45%; z-index:-1; background:url("/2027/woodlands.webp") center/cover no-repeat; mask-image:linear-gradient(90deg,transparent,black 28%) }
 .wl-site .wl-contact :is(h1,h2) { font-size:clamp(2.4rem,4.55vw,5.5rem) }
@@ -146,8 +166,9 @@
 .wl-search span { font-size:.875rem }
 
 @media(max-width:1200px) {
-  .wl-profiles article { grid-template-columns:1fr; align-content:start; gap:1.75rem }
-  .wl-profiles img { width:min(100%,390px); aspect-ratio:1.07 }
+  .wl-attorney-track { grid-auto-columns:100% }
+  .wl-profiles:not(.wl-attorney-track) article { grid-template-columns:1fr; align-content:start; gap:1.75rem }
+  .wl-profiles img { width:min(100%,390px); justify-self:center }
 }
 @media(max-width:900px) {
   .wl-cases { grid-template-columns:1fr; gap:2.75rem }
@@ -169,8 +190,14 @@
   .wl-cases article { display:flex }
   .wl-cases img { margin-bottom:1.45rem }
   .wl-cases p,.wl-profiles p:not(.wl-role) { margin-bottom:1rem }
-  .wl-profiles { grid-template-columns:1fr; gap:3rem }
-  .wl-profiles img { width:100%; aspect-ratio:1.1 }
+  .wl-attorney-header { display:block }
+  .wl-attorney-controls { margin-top:1.4rem }
+  .wl-attorney-controls span { margin-right:auto }
+  .wl-attorney-track { margin-top:1.25rem }
+  .wl-profiles:not(.wl-attorney-track) { grid-template-columns:1fr; gap:3rem }
+  .wl-profiles article { grid-template-columns:1fr; gap:1.5rem; align-content:start }
+  .wl-profiles img { width:100%; aspect-ratio:1.1; max-height:400px }
+  .wl-attorney-track article { grid-template-rows:auto 1fr; align-items:start }
   .wl-contact { padding-bottom:0; display:flex; flex-direction:column }
   .wl-contact::before { position:static; order:2; width:100%; height:82vw; margin-top:.5rem; background-position:right 73%; mask-image:linear-gradient(transparent,black 30%) }
   .wl-site .wl-contact :is(h1,h2) { font-size:clamp(2rem,7.4vw,3rem) }
@@ -190,6 +217,9 @@
 .wl-checklist input { margin-top:.4rem; width:1.2rem; height:1.2rem; flex:none; accent-color:var(--plum) }
 .wl-checklist strong { display:block; color:var(--wine); margin-bottom:.25rem }
 @media print {
+  .wl-attorney-controls { display:none }
+  .wl-attorney-track { display:block; overflow:visible }
+  .wl-attorney-track article { break-inside:avoid; margin-bottom:2rem }
   .wl-header,.brand-footer,.wl-checklist .flex { display:none }
   .wl-site { background:white; font-size:11pt }
   .wl-interior #main-content,.wl-site .wl-checklist { padding:0; width:100%; max-width:none }
