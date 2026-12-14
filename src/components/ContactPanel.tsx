@@ -8,7 +8,7 @@ export default function ContactPanel({ standalone = false }: { standalone?: bool
     <section id="contact" className="wl-panel wl-contact" aria-labelledby="contact-heading">
       <div className="wl-wrap">
         <p className="wl-label">Contact</p>
-        <Heading id="contact-heading">Serving The Woodlands<br />and Greater Houston</Heading>
+        <Heading id="contact-heading">Serving The Woodlands and greater Houston</Heading>
         <address>
           <a href={`https://www.google.com/maps/search/?api=1&query=${officeQuery}`} target="_blank" rel="noopener noreferrer">
             <MapPin aria-hidden="true" />{streetAddress}<br />The Woodlands, TX 77380

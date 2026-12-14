@@ -58,9 +58,10 @@ export default function Navbar() {
         <img src="/2027/woodlands-law-metallic.webp" width="1200" height="300" alt="Woodlands Law" />
       </Link>
       <nav aria-label="Primary" className="wl-nav">
-        <NavLink to="/services">Practice Areas</NavLink>
+        <NavLink to="/services">Practice areas</NavLink>
         <NavLink to="/our-team">Attorneys</NavLink>
         <NavLink to="/contact">Contact</NavLink>
+        <Link className="wl-nav-cta" to="/schedule">Request a consultation</Link>
         <button type="button" ref={toggle} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
           aria-controls="wl-menu" onClick={() => setOpen(!open)}>
           <span>{open ? "Close" : "Menu"}</span>{open ? <X /> : <Menu />}

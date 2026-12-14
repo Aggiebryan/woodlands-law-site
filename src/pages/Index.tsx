@@ -64,9 +64,11 @@ export default function Index() {
       <Hero />
       <section id="practice-areas" className="wl-panel" aria-labelledby="practice-heading">
         <div id="practice" className="wl-wrap">
-          <p className="wl-label">Practice Areas</p>
-          <h2 id="practice-heading">How We Can Help</h2>
-          <p className="wl-intro">Our attorneys in The Woodlands represent individuals, families and businesses in civil disputes throughout Texas. We also help clients form businesses and plan their estates.</p>
+          <p className="wl-label">Practice areas</p>
+          <div className="wl-head">
+            <h2 id="practice-heading">How we can help</h2>
+            <p className="wl-intro">Our attorneys in The Woodlands represent individuals, families and businesses in civil disputes throughout Texas. We also help clients form businesses and plan their estates.</p>
+          </div>
           <PracticeDirectory />
         </div>
       </section>
@@ -74,9 +76,10 @@ export default function Index() {
       <section className="wl-approach" aria-labelledby="approach-heading">
         <img src="/2027/woodlands.webp" width="782" height="914" alt="" loading="lazy" />
         <div>
-          <p className="wl-label">Our Approach</p>
-          <h2 id="approach-heading">How We Evaluate a Dispute</h2>
-          <p>What happened, and what would resolve it for you? Those are the first questions we ask. Then we look at the records that tell the story.</p>
+          <p className="wl-label">Our approach</p>
+          <h2 id="approach-heading">How we evaluate a dispute</h2>
+          <blockquote>What happened, and what would resolve it for you?</blockquote>
+          <p>Those are the first questions we ask. Then we look at the records that tell the story.</p>
           <p>For a homeowner facing a denied insurance claim, we compare the insurer’s explanation with the policy, damage photographs and repair estimates. For a business owner trying to collect an unpaid invoice, we look at the contract, changes to the work and proof of delivery.</p>
           <p>We discuss what the evidence supports, where the gaps are and what each option could cost.</p>
           <Link to="/about" className="wl-link">About Woodlands Law</Link>
@@ -84,10 +87,10 @@ export default function Index() {
       </section>
       <section className="wl-panel wl-reading" aria-labelledby="reading-heading">
         <div className="wl-wrap">
-          <p className="wl-label">From the Firm</p>
+          <p className="wl-label">From the firm</p>
           <div className="wl-section-heading">
-            <h2 id="reading-heading">Legal Insights</h2>
-            <Link className="wl-link" to="/news-events">All articles &amp; events</Link>
+            <h2 id="reading-heading">Legal insights</h2>
+            <Link className="wl-link" to="/news-events">All articles and events</Link>
           </div>
           <div className="wl-articles">
             {articles.map(({ topic, title, slug, summary }) => (
@@ -103,8 +106,8 @@ export default function Index() {
       <section className="wl-panel wl-prepare" aria-labelledby="prepare-heading">
         <div className="wl-wrap">
           <div>
-            <p className="wl-label">Your First Meeting</p>
-            <h2 id="prepare-heading">What to Bring to a Consultation</h2>
+            <p className="wl-label">Your first meeting</p>
+            <h2 id="prepare-heading">What to bring to a consultation</h2>
             <p>Start with a short timeline and the questions you want answered. If you have a court date or a deadline in a letter, mention it when you call.</p>
             <Link className="wl-link" to="/resources">Explore legal resources</Link>
           </div>
