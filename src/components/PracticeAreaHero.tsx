@@ -22,29 +22,50 @@ const PracticeAreaHero = ({
   onCtaClick,
   ctaButtonProps,
 }: PracticeAreaHeroProps) => {
-  const cta = "btn-gold-metallic inline-flex";
+  const tint = "rgba(36,29,40,.92)";
   return (
     <section
       className="wl-practice-hero relative bg-cover bg-center"
       style={{
-        backgroundImage: `linear-gradient(90deg, rgba(28,22,30,.94) 0%, rgba(28,22,30,.86) 50%, rgba(28,22,30,.55)), url(${image})`,
+        backgroundImage: `linear-gradient(102deg, ${tint} 11%, rgba(36,29,40,.84) 55%, rgba(36,29,40,.49)), url(${image})`,
       }}
     >
-      <div className="wl-wrap">
-        <Link className="wl-label" to="/services">Practice areas</Link>
-        <h1 className="text-white">{title}</h1>
-        <h2>{subtitle}</h2>
-        <div className="wl-hero-text">{description}</div>
-        <div className="mt-10">
+      <div className="container mx-auto px-4">
+        <div className="max-w-3xl">
+          <Link className="wl-label" to="/services">Practice Areas</Link>
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-medium text-white mb-3">{title}</h1>
+
+          <h2 className="text-xl md:text-2xl text-white/80 mb-6">{subtitle}</h2>
+
+          <div className="text-white/80 text-lg leading-relaxed mb-8 text-justify space-y-4">{description}</div>
+
           {onCtaClick ? (
-            <button type="button" onClick={onCtaClick} className={cta} {...ctaButtonProps}>{ctaText}</button>
+            <button
+              onClick={onCtaClick}
+              className="btn-gold-metallic py-3 px-8 rounded inline-block"
+              {...ctaButtonProps}
+            >
+              {ctaText}
+            </button>
+          ) : ctaLink ? (
+            <Link
+              to={ctaLink}
+              className="btn-gold-metallic py-3 px-8 rounded inline-block"
+            >
+              {ctaText}
+            </Link>
           ) : (
-            <Link to={ctaLink ?? "/schedule"} className={cta}>{ctaText}</Link>
+            <Link
+              to="/schedule"
+              className="btn-gold-metallic py-3 px-8 rounded inline-block"
+            >
+              {ctaText}
+            </Link>
           )}
-        </div>
-        <div className="wl-hero-meta">
-          <p className="mb-2">Bring relevant contracts, claim letters, notices and any court papers. Tell us about approaching deadlines when you contact the office.</p>
-          <p><Link to="/our-team">Meet our attorneys</Link><span className="mx-3" aria-hidden="true">·</span><a href="tel:+18326260116">Call (832) 626-0116</a></p>
+          <div className="mt-8 border-t border-white/30 pt-5 text-white/90 text-base">
+            <p className="mb-2">Bring relevant contracts, claim letters, notices, and any court papers. Tell us about approaching deadlines when you contact the office.</p>
+            <p><Link to="/our-team" className="underline underline-offset-4">Meet our attorneys</Link><span className="mx-3" aria-hidden="true">·</span><a href="tel:+18326260116" className="underline underline-offset-4">Call +1 (832) 626-0116</a></p>
+          </div>
         </div>
       </div>
     </section>

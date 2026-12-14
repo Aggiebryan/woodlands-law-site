@@ -28,15 +28,16 @@ const PersonalInjuryPage = () => {
   ];
 
   const whyChooseUs = [
-    "A free initial consultation for qualifying personal-injury matters",
-    "Fee arrangements explained in writing before representation begins",
-    "Direct access to your attorney throughout your case",
-    "We represent injured people in Montgomery and Harris counties and throughout Texas",
-    "Investigation starts with the crash report, photographs and medical records",
+    "Dedicated personal injury attorneys with proven results in Texas courts",
+    "Personalized attention to your specific case needs and circumstances",
+    "Fee arrangements explained before representation begins",
+    "Extensive experience with complex injury claims in Montgomery and Harris counties",
+    "Direct access to your attorney throughout your case, not just paralegals",
+    "Thorough investigation and strong case preparation from day one"
   ];
 
   const process = {
-    title: "Our personal injury process",
+    title: "Our Personal Injury Process",
     steps: [
       "Free Initial Consultation for Qualifying Personal-Injury Matters",
       "Investigation and Evidence Collection",
@@ -92,16 +93,16 @@ const PersonalInjuryPage = () => {
       </Helmet>
       
       <PracticeAreaHero
-        title="Personal injury attorneys in The Woodlands"
-        subtitle="For people hurt in crashes and other accidents caused by someone else"
-        description="If someone else’s carelessness injured you, the other side’s insurer will begin its own investigation. We gather the crash report, the photographs and your medical records so your side of the story is documented too."
+        title="Dedicated Personal Injury Representation in The Woodlands and Throughout Texas"
+        subtitle="Fighting For Maximum Compensation For Injury Victims"
+        description="When you've been injured due to someone else's negligence, you need an experienced legal team to fight for the compensation you deserve. Our personal injury attorneys have the knowledge, resources, and determination to hold responsible parties accountable."
         image="/images/c63dc061-b55b-4ecb-a111-23cc282089a8.png"
         ctaText="Request a Personal-Injury Evaluation"
         onCtaClick={() => setShowIntakeDialog(true)}
       />
       
       <PracticeAreaContent
-        overview="At Woodlands Law, our personal injury attorneys help accident victims pursue compensation for injuries caused by negligence or wrongful acts. We understand the physical, emotional, and financial toll that serious injuries can take on victims and their families. Our team works to pursue fair compensation for their injuries, medical expenses, lost wages, pain and suffering, and diminished quality of life."
+        overview="At Woodlands Law, our personal injury attorneys are committed to helping accident victims recover maximum compensation for injuries caused by negligence or wrongful acts. We understand the physical, emotional, and financial toll that serious injuries can take on victims and their families. Our team works to pursue fair compensation for their injuries, medical expenses, lost wages, pain and suffering, and diminished quality of life. With decades of combined experience in Texas courtrooms, we have the knowledge and resources to take on even the most complex injury cases."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}

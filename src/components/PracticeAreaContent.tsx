@@ -1,6 +1,8 @@
 import ConsultationFees from "@/components/schedule/ConsultationFees";
+
+import { CheckCircle } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 
 interface CaseType {
   title: string;
@@ -25,65 +27,109 @@ const PracticeAreaContent = ({
   afterOverview
 }: PracticeAreaContentProps) => {
   return (
-    <div className="wl-practice">
-      <div className="wl-wrap">
+    <div className="py-16">
+      <div className="container mx-auto px-4">
         <ConsultationFees />
-
-        <section className="wl-overview" aria-labelledby="overview-heading">
-          <h2 id="overview-heading">Overview</h2>
-          <div>{overview}</div>
+        {/* Overview */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-serif text-law-purple mb-6">Overview</h2>
+          <div className="gold-underline mb-8"></div>
+          <div className="text-gray-600 space-y-4">{overview}</div>
         </section>
 
+        {/* Custom content after overview */}
         {afterOverview}
 
-        <section aria-labelledby="cases-heading">
-          <h2 id="cases-heading">Cases we handle</h2>
-          <ul className="wl-ruled">
-            {caseTypes.map(({ title, description }) => (
-              <li key={title}>
-                <h3>{title}</h3>
-                {description && <p>{description}</p>}
-              </li>
+
+        {/* Cases We Handle */}
+        <section className="mb-16">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-serif text-law-purple mb-4">Cases We Handle</h2>
+            <div className="gold-underline mx-auto mb-6"></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {caseTypes.map((caseType, index) => (
+              <Card key={index} className="hover:shadow-lg transition-shadow border-t-2 border-law-gold">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-serif text-law-purple mb-3">{caseType.title}</h3>
+                  {caseType.description && (
+                    <p className="text-gray-600 text-sm">{caseType.description}</p>
+                  )}
+                </CardContent>
+              </Card>
             ))}
-          </ul>
+          </div>
         </section>
 
-        <section aria-labelledby="how-heading">
-          <h2 id="how-heading">How we handle these cases</h2>
-          <ul className="wl-points">
-            {whyChooseUs.map(point => <li key={point}>{point}</li>)}
-          </ul>
+        {/* Why Choose Us */}
+        <section className="mb-16 bg-gray-50 p-8 rounded-lg">
+          <h2 className="text-3xl font-serif text-law-purple mb-6">Why Choose Woodlands Law</h2>
+          <div className="gold-underline mb-8"></div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {whyChooseUs.map((reason, index) => (
+              <div key={index} className="flex items-start">
+                <CheckCircle className="h-5 w-5 text-law-gold mr-3 flex-shrink-0 mt-1" />
+                <p className="text-gray-700">{reason}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
+        {/* Our Process */}
         {process && (
-          <section aria-labelledby="process-heading">
-            <h2 id="process-heading">{process.title}</h2>
-            <ol className="wl-steps">
-              {process.steps.map(step => <li key={step}>{step}</li>)}
-            </ol>
-          </section>
-        )}
+          <section className="mb-16">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-serif text-law-purple mb-4">{process.title}</h2>
+              <div className="gold-underline mx-auto mb-6"></div>
+            </div>
 
-        {faq && faq.length > 0 && (
-          <section aria-labelledby="faq-heading">
-            <h2 id="faq-heading">Frequently asked questions</h2>
-            <div className="wl-faq">
-              {faq.map(({ question, answer }) => (
-                <div key={question}>
-                  <h3>{question}</h3>
-                  <p>{answer}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {process.steps.map((step, index) => (
+                <div key={index} className="text-center p-6 border rounded-lg relative">
+                  <div className="bg-law-gold text-white w-10 h-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span className="font-medium">{index + 1}</span>
+                  </div>
+                  <p className="text-gray-700">{step}</p>
                 </div>
               ))}
             </div>
           </section>
         )}
 
-        <section className="wl-practice-cta" aria-labelledby="practice-cta-heading">
-          <div>
-            <h2 id="practice-cta-heading">Talk with an attorney about your matter</h2>
-            <p>Tell us what happened and bring the documents you have. We will tell you what we see and what your options could cost.</p>
-          </div>
-          <Link to="/schedule" className="wl-button">Request a consultation<ArrowRight aria-hidden="true" /></Link>
+        {/* FAQ */}
+        {faq && faq.length > 0 && (
+          <section className="mb-16">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-serif text-law-purple mb-4">Frequently Asked Questions</h2>
+              <div className="gold-underline mx-auto mb-6"></div>
+            </div>
+
+            <div className="space-y-6">
+              {faq.map((item, index) => (
+                <div key={index} className="border-b border-gray-200 pb-6 last:border-0">
+                  <h3 className="text-xl font-serif text-law-purple mb-3">{item.question}</h3>
+                  <p className="text-gray-600">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Call to Action */}
+        <section className="bg-law-purple p-8 rounded-lg text-center">
+          <h2 className="text-3xl font-serif text-white mb-4">Ready to Discuss Your Case?</h2>
+          <p className="text-white/80 mb-6 max-w-2xl mx-auto">
+            Request a consultation with one of our experienced attorneys to discuss your specific legal needs
+            and how we can help protect your interests.
+          </p>
+          <Link
+            to="/schedule"
+            className="btn-gold-metallic py-3 px-8 rounded inline-block"
+          >
+            Schedule Your Consultation Today
+          </Link>
         </section>
       </div>
     </div>

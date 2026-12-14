@@ -1,7 +1,3 @@
-import '@fontsource/libre-caslon-display/400.css';
-import '@fontsource/libre-caslon-text/400.css';
-import '@fontsource/libre-caslon-text/400-italic.css';
-import '@fontsource-variable/instrument-sans';
 import './index.css';
 import './redesign.css';
 
