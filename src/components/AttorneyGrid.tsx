@@ -21,8 +21,8 @@ export default function AttorneyGrid({ home = false }: { home?: boolean }) {
       <div className="wl-wrap">
         {home && <p className="wl-label">Attorneys</p>}
         <div className="wl-section-heading">
-          <h2 id="attorney-heading">{home ? "Your Legal Team" : "Attorneys"}</h2>
-          {home && <Link className="wl-link" to="/our-team">All attorneys &amp; staff</Link>}
+          <h2 id="attorney-heading">{home ? "Your legal team" : "Attorneys"}</h2>
+          {home && <Link className="wl-link" to="/our-team">All attorneys and staff</Link>}
         </div>
         <div id="attorney-list" className="wl-profiles">
           {attorneys.map(({ name, role, image, path, bio }) => (
