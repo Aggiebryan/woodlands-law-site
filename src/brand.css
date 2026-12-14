@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600&display=swap");
 /* Woodlands Law: approved palette and portable website typography. */
 @font-face { font-family: Poppins; src: url('/fonts/Poppins-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
 @font-face { font-family: Poppins; src: url('/fonts/Poppins-SemiBold.ttf') format('truetype'); font-weight: 500 600; font-display: swap; }
@@ -14,14 +15,14 @@
   --radius: .25rem;
 }
 html { scroll-padding-top: 7rem; }
-body { font-family: "Instrument Sans Variable", system-ui, sans-serif; line-height: 1.7; color: #242124; }
-h1,h2,h3,h4,h5,h6 { font-family: "Libre Caslon Display", Georgia, serif; font-weight: 400; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
+body { font-family: "Source Sans 3", Arial, sans-serif; line-height: 1.7; color: #242124; }
+h1,h2,h3,h4,h5,h6 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 400; line-height: 1.2; letter-spacing: -.025em; text-wrap: balance; }
 p { text-wrap: pretty; }
 a,button,input,textarea,select { -webkit-tap-highlight-color: transparent; }
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,[role=combobox]:focus-visible { outline: 3px solid #B9963A; outline-offset: 4px; }
 .btn-gold-metallic,.btn-purple-metallic {
   display: inline-flex; align-items: center; justify-content: center;
-  min-height: 48px; border-radius: 3px; font-family: "Instrument Sans Variable", system-ui, sans-serif;
+  min-height: 48px; border-radius: 3px; font-family: "Source Sans 3", Arial, sans-serif;
   font-weight: 600; font-size: .875rem; line-height: 1.4; text-decoration: none;
   transition: background-color .2s, box-shadow .2s; text-shadow: none;
 }
@@ -31,7 +32,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .btn-purple-metallic:hover { background: #241D28; color: #F5F5DC; }
 .site-header { border-bottom: 1px solid #B9963A80; box-shadow: 0 3px 16px #241D2820; }
 .site-header .btn-gold-metallic { min-height: 44px; white-space: nowrap; }
-.site-header [data-radix-navigation-menu] { font-family: "Instrument Sans Variable",system-ui,sans-serif; }
+.site-header [data-radix-navigation-menu] { font-family: "Source Sans 3",Arial,sans-serif; }
 .brand-hero { background: #241D28; }
 .brand-hero-overlay { background: linear-gradient(90deg, #241D28e8 0%, #423242ad 60%, #241D2866); }
 .brand-hero h1 { font-size: clamp(2.6rem,4.6vw,4.4rem); line-height: 1.1; }
@@ -85,7 +86,7 @@ body { font-size: 1.0625rem; background: #FAF7F2; color: #26232A; }
 .home-practice-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .home-text-link { font-weight: 600; color: #423242; text-decoration: underline; text-underline-offset: 4px; }
 .home-text-link:hover { color: #72553A; }
-.btn-purple-metallic,.btn-gold-metallic { font-family: "Instrument Sans Variable",system-ui,sans-serif; font-size: 1rem; }
+.btn-purple-metallic,.btn-gold-metallic { font-family: 'Source Sans 3',Arial,sans-serif; font-size: 1rem; }
 .bg-white .btn-purple-metallic { background: #423242; color: white; }
 .consultation-refresh .brand-page-header { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .consultation-refresh .brand-page-header h1 { font-size: clamp(2rem,3vw,2.75rem); margin-bottom: .5rem; }

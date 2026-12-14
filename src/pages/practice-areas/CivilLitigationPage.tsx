@@ -57,15 +57,16 @@ const CivilLitigationPage = () => {
   ];
 
   const whyChooseUs = [
-    "We represent plaintiffs and defendants in Montgomery and Harris counties",
-    "Gwendolyn Rees previously served as staff attorney and Master/Referee in the 359th District Court",
-    "We start with the contract, the changes to the work and the proof of delivery",
-    "Fee arrangements explained in a written agreement before representation begins",
-    "We prepare each case for trial and weigh every settlement offer against that preparation",
+    "Strategic, results-focused civil litigation approach tailored to your specific objectives",
+    "Extensive courtroom experience across diverse industries and case types",
+    "Transparent, predictable fee structures with clear communication throughout your case",
+    "Strong negotiation skills that frequently resolve cases favorably without trial",
+    "Trial-ready preparation that positions you for the strongest possible outcome",
+    "Business-minded attorneys who understand your commercial and financial objectives"
   ];
 
   const process = {
-    title: "Our civil litigation process",
+    title: "Our Strategic Civil Litigation Process",
     steps: [
       "Comprehensive Case Evaluation & Strategy Development",
       "Strategic Pre-litigation Negotiations",
@@ -108,7 +109,7 @@ const CivilLitigationPage = () => {
       </Helmet>
       <PracticeAreaHero
         title="Civil Litigation Attorneys in The Woodlands"
-        subtitle="Contract, business, construction and other civil disputes"
+        subtitle="Contract, business, construction, and other civil disputes"
         description="A contract dispute, a business conflict, or a lawsuit requires a clear response. We represent plaintiffs and defendants in Montgomery and Harris counties. Bring the agreement, correspondence, and any court papers to your consultation."
         image="/images/00199770-5714-4215-8a45-1c186a049246.png"
         ctaText="Request a Consultation"
@@ -116,7 +117,7 @@ const CivilLitigationPage = () => {
       />
       
       <PracticeAreaContent
-        overview="Woodlands Law represents clients in a wide range of civil disputes, from straightforward contract issues to complex commercial litigation. Our civil litigation attorneys combine thorough legal knowledge with practical business sense to develop strategies that align with your objectives and efficiently resolve disputes. We appreciate that litigation is often a last resort and work diligently to find the most expedient, cost-effective path to resolution while always preparing thoroughly should your case need to go to trial."
+        overview="Woodlands Law represents clients in a wide range of civil disputes, from straightforward contract issues to complex commercial litigation. Our civil litigation attorneys combine thorough legal knowledge with practical business sense to develop strategies that align with your objectives and efficiently resolve disputes. We appreciate that litigation is often a last resort and work diligently to find the most expedient, cost-effective path to resolution while always preparing thoroughly should your case need to go to trial. Our team has significant experience in both Texas state courts and federal courts throughout the region."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}

@@ -57,20 +57,22 @@ const InsuranceLitigationPage = () => {
     },
     {
       title: "Negotiation and Litigation",
-      description: "Representation from the first demand letter through trial when needed",
+      description: "Aggressive advocacy from initial demand through trial if necessary",
     },
   ];
 
   const whyChooseUs = [
-    "Bryan Holman adjusted insurance claims for nearly 14 years before he practiced law",
-    "We read the policy, the denial letter and the insurer’s estimate side by side",
-    "Claims under Chapters 541 and 542 of the Texas Insurance Code",
-    "We prepare each claim as though it may be tried",
-    "Your strategy is built around your policy, your property and your deadlines",
+    "Specialized experience with Texas insurance law and regulations",
+    "Track record of successful claims against major insurance companies",
+    "Understanding of complex policy language and coverage issues",
+    "Skilled negotiators with insurance adjusters and legal teams",
+    "Trial-ready approach that incentivizes fair settlement offers",
+    "Experience with Texas Insurance Code Chapters 541 and 542 claims",
+    "Personalized strategy for each client's unique situation",
   ];
 
   const process = {
-    title: "Our insurance litigation process",
+    title: "Our Insurance Litigation Process",
     steps: [
       "Policy Review & Case Evaluation",
       "Claim Documentation",
@@ -124,15 +126,15 @@ const InsuranceLitigationPage = () => {
 
       <PracticeAreaHero
         title="Texas Insurance Litigation Attorneys"
-        subtitle="For policyholders whose claims were denied, delayed or underpaid"
-        description="An insurer’s denial letter is not the last word. We compare the insurer’s explanation with your policy, your photographs and your repair estimates, then tell you what the record supports and what it would take to pursue it."
+        subtitle="Fighting for Policyholders' Rights in The Woodlands"
+        description="When insurance companies deny, delay, or underpay legitimate claims, our litigation team steps in to fight for the coverage you're entitled to receive. We have the expertise to level the playing field against powerful insurance companies."
         image="/out-2.webp"
-        ctaText="Request a claim review"
+        ctaText="Reserve Your Personalized Claim Evaluation"
         onCtaClick={() => setShowIntakeDialog(true)}
       />
 
       <PracticeAreaContent
-        overview="Woodlands Law represents policyholders in disputes with insurance companies throughout Texas. We help clients pursue what they are owed under their policies when an insurer wrongfully denies, delays or underpays a claim. We understand the complex language of insurance policies and the tactics insurers use to minimize payments, and we use this knowledge to advocate effectively for our clients."
+        overview="Woodlands Law specializes in representing policyholders in disputes with insurance companies throughout Texas. Our insurance litigation attorneys have extensive experience helping clients recover what they're owed under their policies when insurance companies act in bad faith or wrongfully deny claims. We understand the complex language of insurance policies and the tactics insurers use to minimize payments, and we use this knowledge to advocate effectively for our clients."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}

@@ -58,15 +58,18 @@ const DTPAPage = () => {
   ];
 
   const whyChooseUs = [
-    "We represent consumers misled in a sale, a service contract or a warranty",
-    "We send the written pre-suit notice the DTPA generally requires before a lawsuit is filed",
-    "A consumer who prevails under the DTPA can recover court costs and reasonable attorney’s fees",
-    "We look for related claims under the Texas Insurance Code and other tie-in statutes",
-    "We compare what the seller promised with what the paperwork says",
+    "Specialized knowledge of Texas DTPA laws and regulations",
+    "Experience representing both consumers and businesses",
+    "Ability to recover statutory damages and attorney fees",
+    "Track record of successful DTPA claims and defenses",
+    "Focus on efficient resolution while maximizing recovery",
+    "Clear communication throughout complex legal processes",
+    "Deep understanding of DTPA tie-in statutes and related laws",
+    "Strategic approach to pre-suit notices and negotiations",
   ];
 
   const process = {
-    title: "Our DTPA case process",
+    title: "Our DTPA Case Process",
     steps: [
       "Initial Case Evaluation & Merit Assessment",
       "Evidence Collection & Documentation",
@@ -132,7 +135,7 @@ const DTPAPage = () => {
 
       <PracticeAreaHero
         title="Texas Deceptive Trade Practices Act Attorneys"
-        subtitle="For consumers misled by a seller, a contractor or a warranty"
+        subtitle="Protecting Consumers & Businesses in The Woodlands"
         description={
           <>
             <p>

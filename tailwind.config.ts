@@ -80,8 +80,8 @@ export default {
         },
       },
       fontFamily: {
-        serif: ["Libre Caslon Display", "Libre Caslon Text", "Georgia", "serif"],
-        sans: ["Instrument Sans Variable", "Instrument Sans", "system-ui", "sans-serif"],
+        serif: ["Source Serif 4", "Georgia", "serif"],
+        sans: ["Source Sans 3", "Arial", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
