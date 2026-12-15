@@ -56,12 +56,11 @@ const BusinessPlanningPage = () => {
   ];
 
   const whyChooseUs = [
-    "Business attorneys with practical entrepreneurial experience who understand real-world challenges",
-    "Proactive legal planning that prevents costly disputes and liabilities before they arise",
-    "Holistic approach integrating business strategy, tax considerations, and legal protections",
-    "Long-term relationship focus with regular legal checkups rather than transactional approach",
-    "Industry-specific knowledge for targeted solutions relevant to your business sector",
-    "Access to our professional network of financial advisors, CPAs, and insurance specialists"
+    "Formation documents, company agreements and agreements between owners",
+    "Each owner’s rights and duties put in writing before a dispute arises",
+    "Planning from a firm that also litigates business disputes",
+    "We review agreements again when owners join, leave or sell",
+    "We work with your CPA, financial advisor and insurance agent when you ask us to",
   ];
 
   const process = {
@@ -106,11 +105,11 @@ const BusinessPlanningPage = () => {
         <meta name="description" content="Our business attorneys help Texas entrepreneurs and owners with entity formation, contract drafting, risk management, succession planning, and business acquisitions." />
       </Helmet>
       <PracticeAreaHero
-        title="Strategic Business Legal Counsel"
-        subtitle="Forward-Thinking Solutions for Texas Entrepreneurs and Companies"
-        description="Our business planning team provides comprehensive legal guidance that protects your enterprise while enabling growth. We partner with entrepreneurs and established business owners to identify risks, seize opportunities, and build sustainable companies with strong legal foundations."
+        title="Business planning attorneys in The Woodlands"
+        subtitle="Formation and owner agreements for Texas businesses"
+        description="Many disputes between business owners start with something nobody wrote down. We form companies and draft the agreements that set out who owns what, who decides and what happens when an owner leaves."
         image="/houston-texas-usa.webp"
-        ctaText="Schedule a Business Strategy Session"
+        ctaText="Request a business planning consultation"
         onCtaClick={handleOpenForm}
       />
       

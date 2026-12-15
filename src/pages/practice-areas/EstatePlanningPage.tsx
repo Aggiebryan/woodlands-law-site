@@ -56,12 +56,10 @@ const EstatePlanningPage = () => {
   ];
 
   const whyChooseUs = [
-    "Specialized estate planning attorneys with advanced tax and asset protection expertise",
-    "Customized plans precisely tailored to your family's unique dynamics and needs",
-    "Clear, jargon-free communication that makes complex legal concepts accessible",
-    "Comprehensive approach addressing all aspects of your legacy, not just financial assets",
-    "Regular plan reviews and updates to accommodate life changes and evolving goals",
-    "Seamless integration with your existing financial advisors, CPAs, and insurance professionals"
+    "Wills, trusts, powers of attorney and directives prepared under Texas law",
+    "Plans written in plain language you can explain to your family",
+    "We revisit your plan when a marriage, a new child or a move changes it",
+    "We work with your financial advisor or CPA when you ask us to",
   ];
 
   const process = {
@@ -106,16 +104,16 @@ const EstatePlanningPage = () => {
         <meta name="description" content="Protect your legacy with a personalized estate plan. Our Texas estate planning attorneys draft wills, trusts, powers of attorney, and healthcare directives for Texas families." />
       </Helmet>
       <PracticeAreaHero
-        title="Securing Your Legacy"
-        subtitle="Personalized Estate Planning for Texas Families"
-        description="Our estate planning team creates comprehensive strategies that protect your assets, minimize taxes, and ensure your wishes are honored. We help you create a meaningful legacy that provides for your loved ones according to your values while preserving family harmony."
+        title="Estate planning attorneys in The Woodlands"
+        subtitle="Wills, trusts and powers of attorney for Texas families"
+        description="An estate plan decides who receives what you own and who makes decisions if you cannot. We prepare wills, trusts, powers of attorney and directives that say what you mean, in documents your family can follow."
         image="/images/d2d3dd5c-4df2-4af8-8fd5-95612381080d.png"
-        ctaText="Schedule Your Estate Planning Consultation"
+        ctaText="Request an estate planning consultation"
         onCtaClick={handleOpenForm}
       />
       
       <PracticeAreaContent
-        overview="Woodlands Law provides thoughtful estate planning services designed to give you peace of mind about your family's future. Our estate planning attorneys work closely with you to understand your unique circumstances, family dynamics, financial situation, and long-term goals. We then craft personalized plans that address your specific concerns while maximizing asset protection and minimizing tax implications. Whether you need basic will preparation or sophisticated trust structures for complex estates, we provide clear guidance through every step of the process, ensuring your legacy is preserved exactly as you intend."
+        overview="Woodlands Law prepares estate plans for Texas families. Our estate planning attorneys work closely with you to understand your unique circumstances, family dynamics, financial situation, and long-term goals. We then craft personalized plans that address your specific concerns. Whether you need basic will preparation or sophisticated trust structures for complex estates, we provide clear guidance through every step of the process."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}
