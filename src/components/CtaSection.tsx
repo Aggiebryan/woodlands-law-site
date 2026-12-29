@@ -1,3 +1,4 @@
+import { streetAddress } from "@/data/office";
 import { Link } from "react-router-dom";
 
 const CtaSection = () => {
@@ -76,7 +77,7 @@ const CtaSection = () => {
                     <strong>Woodlands Law</strong>
                   </p>
                   <p className="mb-2">
-                    2219 Sawdust Rd., Suite 803<br />
+                    {streetAddress}<br />
                     The Woodlands, TX 77380
                   </p>
                   <p className="text-white/80 text-sm">

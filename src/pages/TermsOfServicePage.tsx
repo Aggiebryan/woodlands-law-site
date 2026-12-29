@@ -1,3 +1,4 @@
+import { streetAddress } from "@/data/office";
 
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -131,7 +132,7 @@ const TermsOfServicePage = () => {
             
             <address>
               The Woodlands Law Firm<br />
-              2219 Sawdust Rd., Suite 803<br />
+              {streetAddress}<br />
               The Woodlands, TX 77380<br />
               Phone: (832) 626-0116<br />
               Email: admin@woodlands.law

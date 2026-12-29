@@ -1,3 +1,4 @@
+import { streetAddress } from "@/data/office";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Check, Clock, MapPin, Phone } from "lucide-react";
@@ -39,7 +40,7 @@ const AboutPage = () => {
               </p>
             </div>
             <div>
-              <div className="grid grid-cols-2 gap-4"><img src="/gwen600800flag.webp" alt="Gwendolyn A. Rees, managing attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /><img src="/bryanflag600800.webp" alt="Bryan C. Holman, attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /></div>
+              <div className="grid grid-cols-2 gap-4"><img src="/2027/gwendolyn-rees-portrait.webp" alt="Gwendolyn A. Rees, managing attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /><img src="/2027/bryan-holman-portrait.webp" alt="Bryan C. Holman, attorney" width="600" height="800" loading="lazy" className="rounded-sm w-full h-auto" /></div>
             </div>
           </div>
           
@@ -194,7 +195,7 @@ const AboutPage = () => {
                       <MapPin className="h-5 w-5 text-law-gold mr-3 mt-1" />
                       <div>
                         <p className="font-medium">Office Address</p>
-                        <p className="text-gray-600">2219 Sawdust Rd., Suite 803</p>
+                        <p className="text-gray-600">{streetAddress}</p>
                         <p className="text-gray-600">The Woodlands, TX 77380</p>
                       </div>
                     </div>

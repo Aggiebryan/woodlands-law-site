@@ -20,6 +20,8 @@ const SitemapPage = () => {
       links: [
         { name: "Home", url: "/" },
         { name: "Our Team", url: "/our-team" },
+        { name: "Contact", url: "/contact" },
+        { name: "Events", url: "/events" },
         { name: "Services", url: "/services" },
         { name: "News & Events", url: "/news-events" },
         { name: "About Us", url: "/about" },
@@ -40,6 +42,8 @@ const SitemapPage = () => {
     {
       title: "Resources",
       links: [
+        { name: "Legal Resources & Consumer Guides", url: "/resources" },
+        { name: "Texas Civil Law Time Limits", url: "/legal-tools/texas-civil-time-limits" },
         { name: "Insurance Glossary", url: "/insurance-glossary" },
         { name: "Trusts", url: "/trusts" },
       ]
@@ -48,6 +52,7 @@ const SitemapPage = () => {
       title: "Legal Information",
       links: [
         { name: "Attorney Advertising", url: "/attorney-advertising" },
+        { name: "Terms of Service", url: "/terms-of-service" },
         { name: "Privacy Policy", url: "/privacy-policy" },
       ]
     },

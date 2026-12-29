@@ -132,7 +132,7 @@ const EstatePlanningPage = () => {
         primaryButtonText="Schedule Your Estate Planning Consultation"
         primaryButtonLink="#"
         primaryButtonOnClick={handleOpenForm}
-        secondaryButtonText="Download Estate Planning Guide"
+        secondaryButtonText="View Estate Planning Guide"
         secondaryButtonLink="/resources/estate-planning-guide"
       />
 
