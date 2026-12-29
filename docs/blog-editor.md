@@ -25,3 +25,11 @@ Open the **Events** tab in the same editor and choose **New event**, or select a
 **Save event draft** keeps new events private and leaves a published event unchanged while you revise it. **Preview event** shows the photo and details. **Publish event**, then **Confirm publish event**, updates the website immediately. Upcoming events appear with photos and descriptions on the News & Events page, ordered by date and start time. An event remains upcoming through its event date, then appears under Past Events. **Move event to drafts** removes it from the public website and keeps it available to edit. Article and event changes remain open when switching editor tabs; leaving the page warns about unsaved changes.
 
 Events are stored in the D1 `event_entries` table. Apply the additive migration `migrations/0002_events.sql` before deploying event editing. Existing WordPress event addresses and photos remain available.
+
+## Newsletter
+
+The newsletter box on the News & Events, blog, and event pages saves each address in the D1 `newsletter_subscribers` table. Open the **Newsletter** tab in the editor to see the list. **Download spreadsheet** saves a CSV file of everyone currently on the list, ready to import into a newsletter service. **Remove** takes someone off the list and out of the download, and keeps a record that they were removed. **Put back** reverses it. Someone who signs up again on the website goes back on the list.
+
+The site does not send a confirmation email, so an address is not proof that its owner signed up. The public address `/api/newsletter/subscribe` only accepts sign-ups. The list and the download are under `/api/blog/admin/newsletter`, which requires a verified @woodlands.law sign-in. Sign-ups are limited to five a minute from one visitor (`NEWSLETTER_LIMIT` in `wrangler.jsonc`).
+
+Apply the additive migration `migrations/0003_newsletter.sql` before deploying. Until it is applied, visitors are told that their address could not be saved. The form is disabled on the staging site.

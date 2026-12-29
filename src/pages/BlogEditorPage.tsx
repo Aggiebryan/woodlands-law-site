@@ -10,9 +10,10 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { initialCategories, type WordPressPost } from '@/services/wordPressService';
 import { Plus, Save, ArrowUpRight, Bold, Italic, List, ListOrdered } from 'lucide-react';
 import EventEditor from '@/components/blog/EventEditor';
+import NewsletterAdmin from '@/components/blog/NewsletterAdmin';
 type Entry={post:WordPressPost;revision:number;published:boolean;hasDraft:boolean};
 const BlogEditorPage=()=>{
- const [section,setSection]=useState<'articles'|'events'>('articles');
+ const [section,setSection]=useState<'articles'|'events'|'newsletter'>('articles');
  const [items,setItems]=useState<Entry[]>([]),[current,setCurrent]=useState<Entry|null>(null),[search,setSearch]=useState(''),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[loaded,setLoaded]=useState(false),[access,setAccess]=useState(true);
  const editor=useRef<HTMLDivElement>(null);
  const [preview,setPreview]=useState(false);
@@ -45,7 +46,7 @@ const BlogEditorPage=()=>{
  return <div className="blog-editor-page">
   <Helmet><title>Blog Editor | Woodlands Law</title><meta name="robots" content="noindex,nofollow" /></Helmet>
   <header className="editor-heading"><div><p className="editor-kicker">PRIVATE EDITOR</p><h1>Your articles and events.</h1><p>Write, save drafts, and publish to your website.</p><a href="/cdn-cgi/access/logout" className="underline">Sign out</a></div>{section==='articles'&&<Button onClick={newPost} disabled={!loaded||!access}><Plus /> New article</Button>}</header>
-  <nav className="editor-tabs" aria-label="Editor sections"><Button variant={section==='articles'?'default':'outline'} aria-pressed={section==='articles'} onClick={()=>setSection('articles')}>Articles</Button><Button variant={section==='events'?'default':'outline'} aria-pressed={section==='events'} onClick={()=>setSection('events')}>Events</Button></nav>
+  <nav className="editor-tabs" aria-label="Editor sections"><Button variant={section==='articles'?'default':'outline'} aria-pressed={section==='articles'} onClick={()=>setSection('articles')}>Articles</Button><Button variant={section==='events'?'default':'outline'} aria-pressed={section==='events'} onClick={()=>setSection('events')}>Events</Button><Button variant={section==='newsletter'?'default':'outline'} aria-pressed={section==='newsletter'} onClick={()=>setSection('newsletter')}>Newsletter</Button></nav>
   <div hidden={section!=='articles'}>
   <p role="status" className="editor-status">{message||(!loaded?'Loading your articles…':dirty?'Unsaved changes':'')}</p>
   {pendingAction&&<div className="editor-confirm" role="alert"><p>{pendingAction==='publish'?'Publish this version for website visitors?':'Remove this article from the public blog and keep it as a draft?'}</p><Button onClick={()=>save(pendingAction,true)}>{pendingAction==='publish'?'Confirm publish':'Confirm move to drafts'}</Button><Button variant="outline" onClick={()=>setPendingAction(null)}>Cancel</Button></div>}
@@ -73,6 +74,7 @@ const BlogEditorPage=()=>{
   </div>}
   </div>
   <div hidden={section!=='events'}><EventEditor /></div>
+  {section==='newsletter'&&<NewsletterAdmin />}
  </div>;
 };
 export default BlogEditorPage;

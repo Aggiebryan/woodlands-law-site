@@ -1,6 +1,7 @@
 import { handleApi, publishedPosts, type Env } from './blog';
 import { isEditor } from './auth';
 import { handleEventsApi, publishedEvents } from './events';
+import { handleNewsletter } from './newsletter';
 import { render } from '../src/entry-server';
 import template from '../dist/template.html';
 const htmlResponse = (html: string, status = 200) => new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
@@ -12,6 +13,8 @@ export default {
       const redirects: Record<string, string> = { "/team/gwendolyn-simpson": "/team/gwendolyn-rees/", "/service/civil-litigation": "/practice-areas/civil-litigation/" };
       if (redirects[legacyPath]) return Response.redirect(new URL(redirects[legacyPath] + url.search, url.origin).toString(), 301);
       if (url.pathname === '/api/blog/events' || url.pathname === '/api/blog/admin/events') return await handleEventsApi(request, env);
+      const newsletter = await handleNewsletter(request, env);
+      if (newsletter) return newsletter;
       if (url.pathname.startsWith('/api/blog/')) return await handleApi(request, env);
       if (url.pathname.startsWith('/admin')) {
         if (!await isEditor(request, env)) return htmlResponse('<h1>Blog editor sign-in</h1><p>Sign in through Cloudflare Access with your @woodlands.law email address.</p><p>If sign-in is not available yet, the private editor is awaiting activation.</p>', 403);

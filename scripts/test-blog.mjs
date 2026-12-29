@@ -101,4 +101,31 @@ assert.equal(dates.formatEventDate({ ...event, event_date: '2026-10-02' }), 'Oct
 const datedEvents = [{ ...event, slug: 'later', event_date: '2026-10-04' }, { ...event, slug: 'past', event_date: '2026-10-01' }, { ...event, slug: 'today', event_date: '2026-10-02' }];
 assert.deepEqual(dates.selectEvents(datedEvents, true, '2026-10-02').map(e => e.slug), ['today', 'later']);
 assert.deepEqual(dates.selectEvents(datedEvents, false, '2026-10-02').map(e => e.slug), ['past']);
-console.log('PASS: 83 recovered posts and media; verified domain-wide JWT sign-in; rejected forged, expired, wrong-audience and outsider tokens; private article and event drafts; publishing and unpublishing; event photos, descriptions and SSR routes; valid Central dates and times; safe HTML; concurrent-edit protection; image persistence; legacy routes.');
+// Newsletter: anyone can sign up, only verified firm staff can read or change the list.
+const join = (email, { company = '', origin = 'https://test.invalid', accept = 'application/json', bindings = env } = {}) => worker.fetch(new Request('https://test.invalid/api/newsletter/subscribe', { method: 'POST', headers: { Origin: origin, Accept: accept }, body: new URLSearchParams({ email, company }) }), bindings);
+const subscribers = async () => (await call('/api/blog/admin/newsletter')).json();
+assert.deepEqual(await subscribers(), []);
+response = await join(' Reader@Example.com '); assert.equal(response.status, 200); const firstReply = await response.text();
+assert.equal(await (await join('reader@example.com')).text(), firstReply);
+assert.equal(await (await join('bot@example.com', { company: 'Spam Inc' })).text(), firstReply);
+assert.deepEqual((await subscribers()).map(s => s.email), ['reader@example.com']);
+for (const bad of ['', 'nope', 'a@b', '=cmd@example.com', 'a"b@example.com', 'a@example.com\nb@example.com', 'x'.repeat(250) + '@example.com']) assert.equal((await join(bad)).status, 400, bad);
+assert.equal((await join('other@example.com', { origin: 'https://evil.invalid' })).status, 403);
+assert.equal((await join('x'.repeat(3000))).status, 413);
+assert.equal((await join('other@example.com', { bindings: { ...env, NEWSLETTER_LIMIT: { limit: async () => ({ success: false }) } } })).status, 429);
+assert.equal((await join('other@example.com', { bindings: { ...env, DB: undefined } })).status, 503);
+assert.ok((await join('second@example.com', { accept: 'text/html' })).headers.get('Content-Type').startsWith('text/html'));
+for (const jwt of [null, 'forged', await token('outsider@example.com'), await token('bryan@woodlands.law', 'wrong-audience')]) for (const [path, method] of [['/api/blog/admin/newsletter', 'GET'], ['/api/blog/admin/newsletter/export', 'GET'], ['/api/blog/admin/newsletter', 'PUT']]) { response = await call(path, { method, jwt, ...(method === 'PUT' ? { body: { email: 'reader@example.com', subscribed: false } } : {}) }); assert.equal(response.status, 403); assert.ok(!(await response.text()).includes('reader@')); }
+for (const path of ['/api/newsletter/subscribe', '/api/newsletter', '/api/newsletter/export', '/api/blog/newsletter', '/api/blog/admin/newsletter/', '/api/blog/admin/newsletter/all', '//api/blog/admin/newsletter', '/API/blog/admin/newsletter']) { response = await call(path, { jwt: null }); assert.ok(!(await response.text()).includes('reader@'), path); }
+// With Cloudflare Access not configured, even a signed-in address is refused.
+assert.equal((await worker.fetch(new Request('https://test.invalid/api/blog/admin/newsletter', { headers: { 'cf-access-jwt-assertion': identity } }), { ...env, ACCESS_AUD: '' })).status, 403);
+const setSubscribed = (email, subscribed, options = {}) => call('/api/blog/admin/newsletter', { method: 'PUT', body: { email, subscribed }, ...options });
+assert.equal((await setSubscribed('reader@example.com', false, { origin: 'https://evil.invalid' })).status, 403);
+assert.equal((await setSubscribed('missing@example.com', false)).status, 404);
+assert.equal((await setSubscribed('reader@example.com', false)).status, 200);
+response = await call('/api/blog/admin/newsletter/export'); assert.ok(response.headers.get('Content-Disposition').includes('.csv'));
+const csv = await response.text(); assert.ok(csv.includes('"second@example.com"')); assert.ok(!csv.includes('reader@'));
+assert.ok((await subscribers()).find(s => s.email === 'reader@example.com').unsubscribed_at);
+assert.equal((await join('reader@example.com')).status, 200);
+assert.equal((await subscribers()).find(s => s.email === 'reader@example.com').unsubscribed_at, null);
+console.log('PASS: 83 recovered posts and media; verified domain-wide JWT sign-in; rejected forged, expired, wrong-audience and outsider tokens; private article and event drafts; publishing and unpublishing; event photos, descriptions and SSR routes; valid Central dates and times; safe HTML; concurrent-edit protection; image persistence; legacy routes; newsletter sign-ups saved, staff-only list, removal and download.');
