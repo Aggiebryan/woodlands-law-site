@@ -1,21 +1,20 @@
 import { useState, useCallback } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import IntakeForm from "@/components/schedule/IntakeForm";
-import Cal from "@calcom/embed-react";
+import ClioBooking from "@/components/schedule/ClioBooking";
+import type { BookingCalendar } from "@/config/scheduling";
 import { Check } from "lucide-react";
 
 interface IntakeSchedulerDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  calLink: string;
-  calNamespace: string;
+  calendar?: BookingCalendar;
 }
 
 const IntakeSchedulerDialog = ({
   open,
   onOpenChange,
-  calLink,
-  calNamespace,
+  calendar,
 }: IntakeSchedulerDialogProps) => {
   const [intakeComplete, setIntakeComplete] = useState(false);
   const [intakeData, setIntakeData] = useState<Record<string, string> | null>(null);
@@ -36,14 +35,6 @@ const IntakeSchedulerDialog = ({
     setIntakeData(data);
     setIntakeComplete(true);
   };
-
-  // Build Cal.com prefill config from intake data
-  const calConfig: Record<string, string> = { layout: "month_view" };
-  if (intakeData) {
-    calConfig.name = `${intakeData.firstName} ${intakeData.lastName}`;
-    if (intakeData.email) calConfig.email = intakeData.email;
-    calConfig.notes = `Matter: ${intakeData.matterType}\nUrgency: ${intakeData.urgencyLevel}\nCounty: ${intakeData.county || "N/A"}\nOpposing Party: ${intakeData.opposingParties || "N/A"}\n\nSummary: ${intakeData.summaryOfIssue}`;
-  }
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
@@ -83,15 +74,7 @@ const IntakeSchedulerDialog = ({
               </div>
             </div>
 
-            {/* Cal.com Scheduler */}
-            <div className="w-full h-[600px]">
-              <Cal
-                namespace={calNamespace}
-                calLink={calLink}
-                style={{ width: "100%", height: "100%", overflow: "scroll" }}
-                config={calConfig}
-              />
-            </div>
+            <ClioBooking calendar={calendar} matterType={intakeData?.matterType} />
           </div>
         )}
       </DialogContent>

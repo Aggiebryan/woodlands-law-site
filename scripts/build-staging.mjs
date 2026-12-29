@@ -25,8 +25,6 @@ const staging = {
     }
     if (!id.includes('/src/') || !id.endsWith('.tsx')) return;
     return source
-      .replace(/import .* from ["']@calcom\/embed-react["'];?/g,
-        'const Cal = () => null; const getCalApi = async () => () => {};')
       .replace(/https:\/\/n8n\.twlf\.(?:app|dev)\/[^"'\s]+/g, '/disabled')
       .replace('<Route path="/admin/blog" element={<BlogEditorPage />} />', '')
       .replace(/(<form\b[^>]*>)/g,
