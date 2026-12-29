@@ -1,95 +1,90 @@
-import { useEffect, useState } from 'react';
-import { Plus, Save, ArrowUpRight } from 'lucide-react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { articleProse } from '@/lib/article-prose';
 import { blogText } from '@/lib/blog-text';
-import { centralDate, formatEventDate, formatEventTime } from '@/lib/event-date';
+import { centralDate, eventDay, formatEventDate, formatEventTime } from '@/lib/event-date';
 import type { WordPressEvent } from '@/services/wordPressService';
+import EditorBar, { statusText, useUnsavedWarning, type Action, type Entry as Status } from './editor/EditorBar';
+import PhotoField from './editor/PhotoField';
+import { staffRequest, toSlug } from './editor/api';
 
-type Entry = { event: WordPressEvent; revision: number; published: boolean; hasDraft: boolean };
-type Action = 'draft' | 'publish' | 'unpublish';
-const description = (event: WordPressEvent) => blogText((event.content?.rendered || event.excerpt.rendered).replace(/<\/(?:p|div|h[1-6])>/gi, '\n\n').replace(/<br\s*\/?>/gi, '\n')).trim();
-const descriptionHtml = (value: string) => value.split(/\n\s*\n/).map(paragraph => `<p>${paragraph.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>')}</p>`).join('');
+// Loaded only when someone opens a document, so website visitors never download the editor.
+const RichTextEditor = lazy(() => import('./editor/RichTextEditor'));
+type Entry = Status & { event: WordPressEvent };
+const plainTitle = (entry: Entry): Entry => ({ ...entry, event: { ...entry.event, title: { rendered: blogText(entry.event.title.rendered) }, event_location: blogText(entry.event.event_location || '') } });
 
 export default function EventEditor() {
-  const [items, setItems] = useState<Entry[]>([]);
-  const [current, setCurrent] = useState<Entry | null>(null);
-  const [loaded, setLoaded] = useState(false), [busy, setBusy] = useState(false), [dirty, setDirty] = useState(false);
-  const [message, setMessage] = useState(''), [search, setSearch] = useState(''), [preview, setPreview] = useState(false);
-  const [body, setBody] = useState('');
-  const [pendingAction, setPendingAction] = useState<Action | null>(null), [pendingEntry, setPendingEntry] = useState<Entry | null>(null);
-  useEffect(() => {
-    fetch('/api/blog/admin/events').then(async response => {
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Events could not be loaded. Reload the editor.');
-      setItems(data); setLoaded(true);
-    }).catch(error => setMessage(error.message));
-  }, []);
-  useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => { if (dirty) { event.preventDefault(); event.returnValue = ''; } };
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
-  }, [dirty]);
+  const [items, setItems] = useState<Entry[]>([]), [loaded, setLoaded] = useState(false), [loadError, setLoadError] = useState('');
+  const [current, setCurrent] = useState<Entry | null>(null), [opened, setOpened] = useState(0);
+  const [search, setSearch] = useState(''), [message, setMessage] = useState('');
+  const [saving, setSaving] = useState(false), [uploading, setUploading] = useState(false), [dirty, setDirty] = useState(false), [preview, setPreview] = useState(false);
+  const [pending, setPending] = useState<Entry | null>(null);
+  const busy = saving || uploading;
+  useUnsavedWarning(dirty);
+  useEffect(() => { staffRequest('/api/blog/admin/events').then(data => { setItems(data); setLoaded(true); }).catch(error => setLoadError(error.message)); }, []);
+
   const choose = (entry: Entry, discard = false) => {
     if (busy) return;
-    if (dirty && !discard) { setPendingEntry(entry); return; }
-    const copy = structuredClone(entry); copy.event.title.rendered = blogText(copy.event.title.rendered);
-    setCurrent(copy); setBody(description(entry.event)); setDirty(false); setPreview(false); setMessage(''); setPendingEntry(null); setPendingAction(null);
+    if (dirty && !discard) { setPending(entry); return; }
+    setCurrent(plainTitle(structuredClone(entry))); setOpened(count => count + 1);
+    setPending(null); setDirty(false); setPreview(false); setMessage('');
   };
-  const update = (patch: Partial<WordPressEvent>) => { setCurrent(entry => entry ? { ...entry, event: { ...entry.event, ...patch } } : null); setDirty(true); setPreview(false); setMessage(''); };
+  const update = (patch: Partial<WordPressEvent>) => { setCurrent(entry => entry && { ...entry, event: { ...entry.event, ...patch } }); setDirty(true); setMessage(''); };
   const newEvent = () => choose({ event: { id: Date.now(), slug: '', date: new Date().toISOString(), title: { rendered: '' }, excerpt: { rendered: '' }, content: { rendered: '' }, event_date: centralDate(), event_time: '18:00', _embedded: {} }, revision: 0, published: false, hasDraft: true });
-  const save = async (action: Action, confirmed = false) => {
-    if (!current || busy) return;
-    if (action !== 'draft' && !confirmed) { setPendingAction(action); return; }
-    setPendingAction(null); setBusy(true); setMessage('');
-    try {
-      const response = await fetch('/api/blog/admin/events', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: current.event, revision: current.revision, action }) });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Event could not be saved.');
-      setCurrent({ ...data, event: { ...data.event, title: { rendered: blogText(data.event.title.rendered) } } }); setBody(description(data.event)); setItems(all => [data, ...all.filter(entry => entry.event.slug !== data.event.slug)]); setDirty(false);
-      setMessage(action === 'publish' ? 'Event published. Upcoming events appear on the News & Events page.' : action === 'unpublish' ? 'Event moved to drafts and removed from the public website.' : 'Event draft saved. The published version has not changed.');
-    } catch (error) { setMessage((error as Error).message); } finally { setBusy(false); }
-  };
-  const upload = async (file?: File) => {
-    if (!file || !current || busy) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 1000000) { setMessage('Choose a JPEG, PNG, or WebP photo smaller than 1 MB.'); return; }
-    setBusy(true); setMessage('Uploading photo…');
-    try {
-      const response = await fetch('/api/blog/admin/media', { method: 'POST', headers: { 'Content-Type': file.type }, body: file });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Photo upload failed.');
-      update({ _embedded: { ...current.event._embedded, 'wp:featuredmedia': [{ source_url: data.url, alt_text: '' }] } });
-      setMessage('Photo uploaded. Save the event to keep it.');
-    } catch (error) { setMessage((error as Error).message); } finally { setBusy(false); }
-  };
+
   const event = current?.event;
+  const addressFixed = !!current?.revision || items.some(entry => entry.event.id === event?.id);
+  const save = async (action: Action) => {
+    if (!current || !event || busy) return;
+    if (!event.title.rendered.trim()) { setMessage('Add a title first.'); return; }
+    if (!addressFixed && items.some(entry => entry.event.slug === event.slug)) { setMessage('Another event already uses this web address. Change it under Details.'); return; }
+    setSaving(true); setMessage('Saving…');
+    try {
+      const data: Entry = await staffRequest('/api/blog/admin/events', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, revision: current.revision, action }) });
+      setCurrent(plainTitle(data)); setDirty(false);
+      setItems(all => [data, ...all.filter(entry => entry.event.slug !== data.event.slug)]);
+      setMessage(action === 'publish' ? 'Published. Visitors can see it now.' : action === 'unpublish' ? 'Taken off the website and kept as a draft.' : data.published ? 'Draft saved. The website still shows the published version.' : 'Draft saved.');
+    } catch (error) { setMessage((error as Error).message); } finally { setSaving(false); }
+  };
   const photo = event?._embedded?.['wp:featuredmedia']?.[0];
-  const savedAddress = !!current?.revision || items.some(entry => entry.event.id === event?.id);
-  return <>
-    <div className="editor-document-actions"><p>Add events to the Upcoming Events section.</p><Button onClick={newEvent} disabled={!loaded || busy}><Plus /> New event</Button></div>
-    <p role="status" className="editor-status">{message || (!loaded ? 'Loading your events…' : dirty ? 'Unsaved event changes' : '')}</p>
-    {pendingEntry && <div className="editor-confirm" role="alert"><p>Discard unsaved changes and open the other event?</p><Button onClick={() => choose(pendingEntry, true)}>Discard event changes</Button><Button variant="outline" onClick={() => setPendingEntry(null)}>Keep editing</Button></div>}
-    {pendingAction && <div className="editor-confirm" role="alert"><p>{pendingAction === 'publish' ? 'Publish this event for website visitors?' : 'Remove this event from the website and keep it as a draft?'}</p><Button disabled={busy} onClick={() => save(pendingAction, true)}>{pendingAction === 'publish' ? 'Confirm publish event' : 'Confirm move event to drafts'}</Button><Button variant="outline" onClick={() => setPendingAction(null)}>Cancel</Button></div>}
-    <div className="editor-layout">
-      <aside className="editor-articles"><label htmlFor="event-search">Find an event</label><Input id="event-search" value={search} onChange={change => setSearch(change.target.value)} placeholder="Search event titles" />
-        <div className="article-list">{items.filter(entry => blogText(entry.event.title.rendered).toLowerCase().includes(search.toLowerCase())).map(entry => <button key={entry.event.slug} disabled={busy} className={event?.slug === entry.event.slug ? 'selected' : ''} onClick={() => choose(entry)}><strong>{blogText(entry.event.title.rendered)}</strong><span>{entry.published ? 'Published' : 'Draft'}{entry.published && entry.hasDraft ? ' · Changes saved as draft' : ''}</span><span>{formatEventDate(entry.event)}</span></button>)}</div>
-      </aside>
-      <section className="editor-document">{!current || !event ? <div className="editor-empty"><h2>Select an event or create a new one.</h2><p>Add a photo, date, time, title, and description. Draft events stay private until you publish.</p></div> : <fieldset disabled={busy} className="event-fields">
-        <div className="editor-document-actions"><span>{current.published ? 'Published event' : 'Draft event'}</span><div><Button variant="outline" onClick={() => save('draft')}><Save /> Save event draft</Button><Button onClick={() => save('publish')}>{busy ? 'Saving…' : 'Publish event'}<ArrowUpRight /></Button></div></div>
-        <label htmlFor="event-title">Event title</label><Input id="event-title" maxLength={250} value={event.title.rendered} onChange={change => { const title = change.target.value; update({ title: { rendered: title }, ...(!savedAddress ? { slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') } : {}) }); }} />
-        <label htmlFor="event-slug">Event address</label><Input id="event-slug" disabled={savedAddress} value={event.slug} onChange={change => update({ slug: change.target.value })} /><p className="editor-help">/events/{event.slug || 'your-event'}{savedAddress ? ' · Kept unchanged to preserve existing links.' : ''}</p>
-        <div className="event-date-time"><div><label htmlFor="event-date">Event date</label><Input id="event-date" type="date" value={event.event_date || event.date.slice(0, 10)} onChange={change => update({ event_date: change.target.value })} /></div><div><label htmlFor="event-time">Start time</label><Input id="event-time" type="time" value={event.event_time || ''} onChange={change => update({ event_time: change.target.value })} /></div><div><label htmlFor="event-end-time">End time (optional)</label><Input id="event-end-time" type="time" value={event.event_end_time || ''} onChange={change => update({ event_end_time: change.target.value })} /></div></div>
-        <p className="editor-help">Times use Central Time. Events remain in Upcoming Events through their event date, then appear in Past Events.</p>
-        <label htmlFor="event-description">Description</label><Textarea id="event-description" rows={8} value={body} onChange={change => { setBody(change.target.value); update({ content: { rendered: descriptionHtml(change.target.value) } }); }} />
-        <label htmlFor="event-photo">Event photo</label><input id="event-photo" type="file" accept="image/jpeg,image/png,image/webp" onChange={change => { void upload(change.target.files?.[0]); change.target.value = ''; }} /><p className="editor-help">JPEG, PNG, or WebP. Maximum 1 MB.</p>
-        {photo && <><img className="editor-image" src={photo.source_url} alt={photo.alt_text || ''} /><label htmlFor="event-photo-description">Photo description</label><Input id="event-photo-description" value={photo.alt_text || ''} onChange={change => update({ _embedded: { ...event._embedded, 'wp:featuredmedia': [{ ...photo, alt_text: change.target.value }] } })} /><Button variant="outline" onClick={() => update({ _embedded: { ...event._embedded, 'wp:featuredmedia': [] } })}>Remove event photo</Button></>}
-        <label htmlFor="event-location">Location (optional)</label><Input id="event-location" value={event.event_location || ''} onChange={change => update({ event_location: change.target.value })} />
-        <label htmlFor="event-registration">Registration link (optional)</label><Input id="event-registration" value={event.registration_link || ''} placeholder="https://…" onChange={change => update({ registration_link: change.target.value })} />
-        <div className="editor-preview-controls"><Button variant="outline" onClick={() => setPreview(!preview)}>{preview ? 'Hide event preview' : 'Preview event'}</Button></div>
-        {preview && <article className="event-preview"><p className="editor-kicker">EVENT PREVIEW</p>{photo && <img className="editor-image" src={photo.source_url} alt={photo.alt_text || ''} />}<h2>{event.title.rendered}</h2><p>{formatEventDate(event)} · {formatEventTime(event)}</p>{event.event_location && <p>{event.event_location}</p>}<p className="event-description">{body}</p></article>}
-        {current.published && <div className="editor-bottom"><a href={'/events/' + event.slug} target="_blank" rel="noreferrer">View published event ↗</a><Button variant="outline" onClick={() => save('unpublish')}>Move event to drafts</Button></div>}
-      </fieldset>}</section>
-    </div>
-  </>;
+  const words = search.trim().toLowerCase();
+  const found = items.filter(entry => blogText(entry.event.title.rendered).toLowerCase().includes(words));
+
+  return <div className="editor-layout">
+    <aside className="editor-articles">
+      <Button onClick={newEvent} disabled={!loaded || busy}><Plus />New event</Button>
+      <label htmlFor="event-search">Find an event</label><Input id="event-search" value={search} onChange={change => setSearch(change.target.value)} />
+      {!loaded && <p className="editor-help" role="status">{loadError || 'Loading events…'}</p>}
+      {loaded && !found.length && <p className="editor-help">{words ? 'No event has that in its title.' : 'No events yet.'}</p>}
+      <div className="article-list">{found.map(entry => <button key={entry.event.slug} aria-current={event?.slug === entry.event.slug} onClick={() => choose(entry)}><strong>{blogText(entry.event.title.rendered)}</strong><span>{formatEventDate(entry.event)}</span><span>{statusText(entry)}</span></button>)}</div>
+    </aside>
+    <section className="editor-document" aria-label="Event">
+      {pending && <div className="editor-confirm" role="alert"><p>This event has unsaved changes. Leave them behind?</p><Button size="sm" onClick={() => choose(pending, true)}>Discard changes</Button><Button size="sm" variant="outline" onClick={() => setPending(null)}>Keep editing</Button></div>}
+      {!current || !event ? <div className="editor-empty"><h2>Choose an event, or add a new one</h2><p>Nothing appears on the website until you publish it.</p></div> : <>
+        <EditorBar key={opened} noun="event" entry={current} message={message} dirty={dirty} busy={busy} preview={preview} liveUrl={'/events/' + event.slug} onPreview={() => setPreview(!preview)} onSave={action => void save(action)} />
+        <div hidden={preview}>
+          <fieldset className="editor-plain" disabled={saving}>
+            <label htmlFor="event-title">Title</label><Input id="event-title" className="editor-title" maxLength={250} value={event.title.rendered} onChange={change => update({ title: { rendered: change.target.value }, ...(addressFixed ? {} : { slug: toSlug(change.target.value) }) })} />
+            <div className="field-row">
+              <div><label htmlFor="event-date">First day</label><Input id="event-date" type="date" value={eventDay(event)} onChange={change => update({ event_date: change.target.value })} /></div>
+              <div><label htmlFor="event-end-date">Last day, if more than one</label><Input id="event-end-date" type="date" min={eventDay(event)} value={event.event_end_date || ''} onChange={change => update({ event_end_date: change.target.value })} /></div>
+              <div><label htmlFor="event-time">Starts</label><Input id="event-time" type="time" value={event.event_time || ''} onChange={change => update({ event_time: change.target.value })} /></div>
+              <div><label htmlFor="event-end-time">Ends, if known</label><Input id="event-end-time" type="time" value={event.event_end_time || ''} onChange={change => update({ event_end_time: change.target.value })} /></div>
+            </div>
+            <p className="editor-help">Times are Central Time. With no start time, the website says "Time TBA." The event moves to Past Events the day after it ends.</p>
+          </fieldset>
+          <PhotoField id="event-photo" label="Event photo" help="Appears with the event everywhere on the website. Large photos are resized for you." photo={photo} onMessage={setMessage} onUploading={setUploading} onChange={media => { setCurrent(entry => entry && { ...entry, event: { ...entry.event, _embedded: { ...entry.event._embedded, 'wp:featuredmedia': media ? [media] : [] } } }); setDirty(true); }} />
+          <Suspense fallback={<p className="editor-help">Opening the editor…</p>}><RichTextEditor key={opened} id="event-body" label="Event description" placeholder="Describe the event here" value={event.content?.rendered || ''} disabled={saving} onChange={html => update({ content: { rendered: html } })} onMessage={setMessage} onUploading={setUploading} /></Suspense>
+          <fieldset className="editor-details" disabled={saving}><legend>Details</legend>
+            <label htmlFor="event-location">Location</label><Input id="event-location" value={event.event_location || ''} onChange={change => update({ event_location: change.target.value })} />
+            <label htmlFor="event-registration">Registration link</label><Input id="event-registration" placeholder="https://" value={event.registration_link || ''} onChange={change => update({ registration_link: change.target.value })} /><p className="editor-help">If you leave it blank, the Register button opens the scheduling page.</p>
+            <label htmlFor="event-slug">Web address</label><Input id="event-slug" disabled={addressFixed} value={event.slug} onChange={change => update({ slug: change.target.value })} /><p className="editor-help">woodlands.law/events/{event.slug || 'your-event'}{addressFixed && '. This stays the same so that existing links keep working.'}</p>
+          </fieldset>
+        </div>
+        {preview && <article className="editor-preview"><h1>{event.title.rendered || 'Untitled'}</h1><p>{formatEventDate(event)}<br />{formatEventTime(event)}{event.event_location && <><br />{event.event_location}</>}</p>{photo && <img src={photo.source_url} alt={photo.alt_text || ''} />}<div className={articleProse} dangerouslySetInnerHTML={{ __html: event.content?.rendered || '' }} /></article>}
+      </>}
+    </section>
+  </div>;
 }

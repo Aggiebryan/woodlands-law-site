@@ -2,9 +2,11 @@
 
 Open https://woodlands.law/admin/blog and sign in with your firm email address. Cloudflare Access verifies the email; the Worker also verifies the signed session and allows only addresses ending in @woodlands.law.
 
-Choose **New article**, enter the title and introduction, select categories, and write the article. The formatting buttons add headings, bold, italics, and lists. **Add link** creates a link from selected text. Featured images accept JPEG, PNG, and WebP files up to 1 MB; include a useful image description.
+Choose **New article**, enter the title, and write. The toolbar has paragraph styles, fonts, font sizes, bold, italic, underline, strikethrough, text color, highlight, alignment, lists, quotations, links, photos, YouTube videos, and tables. Text pasted from Word or a web page keeps its bold, lists, links, and headings, and takes on the website's own font and size.
 
-**Save draft** keeps the article private. When editing a published article, saving a draft leaves the current published version unchanged. **Preview article** shows the body before publication. **Publish**, followed by **Confirm publish**, makes the saved version visible immediately. The article date is a display date, not a publication schedule. **Move to drafts** removes an article from the public blog while preserving it for later editing. Existing article addresses stay unchanged to preserve links. The editor rejects conflicting saves from another session rather than overwriting them.
+The **Main photo** appears at the top of the article and in the article list. Use **Photo** in the toolbar, or drag photos in, to place photos within the text. Click a photo to change its size, position, or description, or to swap or remove it. Photos of any normal size work: the editor shrinks each one to under 1 MB and removes hidden details such as location before uploading. iPhone HEIC photos must be exported as JPEG first unless the browser can open them.
+
+**Save draft** keeps the article private. When editing a published article, saving a draft leaves the current published version unchanged. **Preview** shows the finished article. **Publish**, then **Yes, publish**, makes the saved version visible immediately. The date shown is a display date, not a publication schedule. **Take off the website** removes an article from the public blog and keeps it as a draft. Article addresses stay unchanged after the first save to preserve links. The editor rejects conflicting saves from another session rather than overwriting them.
 
 The recovered WordPress export contains 83 posts and 81 locally stored media files. It is a historical export, not a new legal review of those articles. Existing `/wp/` article links remain supported; `/blog/` links also work. Events use the recovered event export. New and edited posts and uploaded images are stored in the Cloudflare D1 database `woodlands-law-blog`. Routine website rebuilds preserve them.
 
@@ -20,9 +22,9 @@ The production Access application is **Woodlands Law Blog Editor**, ID `ad1a823a
 
 ## Events
 
-Open the **Events** tab in the same editor and choose **New event**, or select an existing event. Enter the title, event date, start time, description, and event photo. Photo description, end time, location, and registration link are also available. Photos accept JPEG, PNG, or WebP up to 1 MB. Times use Central Time; an optional end time must be later on the same day.
+Open the **Events** tab and choose **New event**, or select an existing event. Enter the title, first day, and description, and add a photo. The description has the same toolbar as articles. The last day (for an event of several days), start and end times, location, and registration link are optional. Times use Central Time.
 
-**Save event draft** keeps new events private and leaves a published event unchanged while you revise it. **Preview event** shows the photo and details. **Publish event**, then **Confirm publish event**, updates the website immediately. Upcoming events appear with photos and descriptions on the News & Events page, ordered by date and start time. An event remains upcoming through its event date, then appears under Past Events. **Move event to drafts** removes it from the public website and keeps it available to edit. Article and event changes remain open when switching editor tabs; leaving the page warns about unsaved changes.
+Drafts, preview, publishing, and taking an event off the website work as they do for articles. Upcoming events appear on the News & Events page in date order. An event stays upcoming through its last day, then appears under Past Events. Unsaved changes remain open when switching tabs; leaving the page warns about them.
 
 Events are stored in the D1 `event_entries` table. Apply the additive migration `migrations/0002_events.sql` before deploying event editing. Existing WordPress event addresses and photos remain available.
 
