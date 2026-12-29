@@ -58,14 +58,11 @@ const DTPAPage = () => {
   ];
 
   const whyChooseUs = [
-    "Specialized knowledge of Texas DTPA laws and regulations",
-    "Experience representing both consumers and businesses",
-    "Ability to recover statutory damages and attorney fees",
-    "Track record of successful DTPA claims and defenses",
-    "Focus on efficient resolution while maximizing recovery",
-    "Clear communication throughout complex legal processes",
-    "Deep understanding of DTPA tie-in statutes and related laws",
-    "Strategic approach to pre-suit notices and negotiations",
+    "We represent consumers misled in a sale, a service contract or a warranty",
+    "We send the written pre-suit notice the DTPA generally requires before a lawsuit is filed",
+    "A consumer who prevails under the DTPA can recover court costs and reasonable attorney’s fees",
+    "We look for related claims under the Texas Insurance Code and other tie-in statutes",
+    "We compare what the seller promised with what the paperwork says",
   ];
 
   const process = {
@@ -135,7 +132,7 @@ const DTPAPage = () => {
 
       <PracticeAreaHero
         title="Texas Deceptive Trade Practices Act Attorneys"
-        subtitle="Protecting Consumers & Businesses in The Woodlands"
+        subtitle="For consumers misled by a seller, a contractor or a warranty"
         description={
           <>
             <p>
@@ -147,8 +144,8 @@ const DTPAPage = () => {
             </p>
             <p>
               We help consumers and businesses fight back against deceptive, misleading, and fraudulent business
-              practices. Our attorneys have extensive experience with Texas DTPA cases and know how to effectively
-              pursue or defend these specialized claims.
+              practices. We handle Texas DTPA cases and know how to
+              pursue or defend these claims.
             </p>
           </>
         }
