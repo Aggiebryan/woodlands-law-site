@@ -1,3 +1,4 @@
+import ClioBooking from "@/components/schedule/ClioBooking";
 import ConsultationFees from "@/components/schedule/ConsultationFees";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -14,7 +15,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { PhoneInput } from "@/components/ui/phone-input";
 
 // --- CONFIGURATION ---
-const CAL_URL = "https://cal.com/woodlandslaw/consultation";
 const WEBHOOK_URL = "https://n8n.twlf.app/webhook/intake-web";
 // ---------------------
 
@@ -97,20 +97,6 @@ const ConsultationForm = () => {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleRedirectToCal = () => {
-    const data = form.getValues();
-
-    // Mapping Intake fields to Cal.com prefill parameters
-    const params = new URLSearchParams({
-      name: `${data.firstName} ${data.lastName}`,
-      email: data.email,
-      // Concatenating matter details into the notes field for the attorney
-      notes: `Service: ${data.service}\nUrgency: ${data.urgency}\nOpposing Party: ${data.opposingParty || "N/A"}\n\nSummary: ${data.message}`,
-    });
-
-    window.location.href = `${CAL_URL}?${params.toString()}`;
   };
 
   return (
@@ -302,12 +288,10 @@ const ConsultationForm = () => {
             <DialogTitle className="text-law-purple font-serif">Intake Received</DialogTitle>
             <DialogDescription>
               Your case details have been securely transmitted. Please click below to select a time for your
-              consultation. Your info has been pre-filled.
+              consultation.
             </DialogDescription>
           </DialogHeader>
-          <Button onClick={handleRedirectToCal} className="bg-law-purple w-full py-6 text-lg">
-            Final Step: Select Time &rarr;
-          </Button>
+          <ClioBooking matterType={form.getValues("service")} />
         </DialogContent>
       </Dialog>
     </div>

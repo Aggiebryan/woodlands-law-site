@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import PageHeader from "@/components/schedule/PageHeader";
 import ContactInfoSection from "@/components/schedule/ContactInfoSection";
 import IntakeForm from "@/components/schedule/IntakeForm";
-import Cal, { getCalApi } from "@calcom/embed-react";
+import ClioBooking from "@/components/schedule/ClioBooking";
 import { Helmet } from "react-helmet-async";
 import { Check } from "lucide-react";
 
@@ -10,42 +10,11 @@ const SchedulePage = () => {
   const [intakeComplete, setIntakeComplete] = useState(false);
   const [intakeData, setIntakeData] = useState<Record<string, string> | null>(null);
 
-  useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "team-scheduler" });
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
-    })();
-  }, []);
-
-  // Track Cal.com booking completion in GTM/GA4
-  useEffect(() => {
-    const handleMessage = (e: MessageEvent) => {
-      if (e.data?.type === 'CAL:booking_successful') {
-        (window as any).dataLayer = (window as any).dataLayer || [];
-        (window as any).dataLayer.push({
-          event: 'consultation_booked',
-          booking_type: 'consultation',
-          matter_type: intakeData?.matterType || 'unspecified',
-        });
-      }
-    };
-    window.addEventListener('message', handleMessage);
-    return () => window.removeEventListener('message', handleMessage);
-  }, [intakeData]);
-
   const handleIntakeSuccess = (data: any) => {
     setIntakeData(data);
     setIntakeComplete(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  // Build Cal.com prefill config from intake data
-  const calConfig: Record<string, string> = { layout: "month_view" };
-  if (intakeData) {
-    calConfig.name = `${intakeData.firstName} ${intakeData.lastName}`;
-    if (intakeData.email) calConfig.email = intakeData.email;
-    calConfig.notes = `Matter: ${intakeData.matterType}\nUrgency: ${intakeData.urgencyLevel}\nCounty: ${intakeData.county || "N/A"}\nOpposing Party: ${intakeData.opposingParties || "N/A"}\n\nSummary: ${intakeData.summaryOfIssue}`;
-  }
 
   return (
     <div className="brand-schedule consultation-refresh min-h-screen pt-20 pb-16">
@@ -59,7 +28,7 @@ const SchedulePage = () => {
         title={intakeComplete ? "Schedule Your Appointment" : "Request a Consultation"}
         description={
           intakeComplete
-            ? "Your intake has been received. Please select a time below to complete your appointment."
+            ? "Your intake has been received. Choose a time below to complete your appointment."
             : "Tell us about your matter, submit the form at no charge, then view available consultation appointments."
         }
       />
@@ -99,15 +68,7 @@ const SchedulePage = () => {
               </div>
             </div>
 
-            {/* Cal.com Scheduler */}
-            <div className="w-full h-[800px]">
-              <Cal
-                namespace="team-scheduler"
-                calLink="team/the-woodlands-law-firm"
-                style={{ width: "100%", height: "100%", overflow: "scroll" }}
-                config={calConfig}
-              />
-            </div>
+            <ClioBooking matterType={intakeData?.matterType} />
           </div>
         </section>
       )}

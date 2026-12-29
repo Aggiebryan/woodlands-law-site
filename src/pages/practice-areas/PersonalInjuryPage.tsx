@@ -228,8 +228,7 @@ const PersonalInjuryPage = () => {
       <IntakeSchedulerDialog
         open={showIntakeDialog}
         onOpenChange={setShowIntakeDialog}
-        calLink="team/the-woodlands-law-firm/personalinjury"
-        calNamespace="personalinjury"
+        calendar="personalInjury"
       />
     </>
   );
