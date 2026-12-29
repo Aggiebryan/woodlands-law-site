@@ -1,32 +1,125 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import Hero from "../components/Hero";
-const areas = [
-  { title: "Contract & Business Disputes", path: "/practice-areas/civil-litigation", situation: "A contract was broken. A business relationship has become a dispute.", description: "Discuss contract terms, partnership conflicts, construction issues, or a claim filed against you." },
-  { title: "Insurance Claim Disputes", path: "/practice-areas/insurance-litigation", situation: "Your insurer denied, delayed, or underpaid a property claim.", description: "Review your policy, claim correspondence, and the insurer’s explanation with an attorney." },
-  { title: "Consumer & Warranty Claims", path: "/practice-areas/deceptive-trade-practices-act", situation: "A purchase or service did not match what you were told.", description: "We evaluate misleading sales statements, undisclosed defects, and warranty disputes under Texas law." },
-  { title: "Personal Injury", path: "/practice-areas/personal-injury", situation: "You were injured and need to understand your options.", description: "Tell us what happened. Qualifying personal-injury matters receive a free initial consultation." },
+import { ArrowUpRight, Plus } from "lucide-react";
+import AttorneyGrid from "@/components/AttorneyGrid";
+import Hero from "@/components/Hero";
+import ContactPanel from "@/components/ContactPanel";
+import { PracticeDirectory } from "@/components/PracticeDirectory";
+import { description } from "@/components/StructuredData";
+
+const articles = [
+  {
+    topic: "Civil Litigation", title: "Can a Chat With AI Be Discovered in a Lawsuit?",
+    slug: "ai-and-attorney-client-privilege-is-your-chat-history-discoverable",
+    summary: "What a federal court considered when a defendant claimed his AI conversations were privileged.",
+  },
+  {
+    topic: "Estate Planning", title: "When Should You Revisit Your Estate Plan?",
+    slug: "estate-planning-protecting-what-matters-most-when-life-changes",
+    summary: "A marriage, a new child or a move can change who you want to provide for and who should act on your behalf.",
+  },
+  {
+    topic: "Consumer Protection", title: "What Did the Seller Promise Your Warranty Would Cover?",
+    slug: "understanding-warranty-misrepresentations-know-your-rights-as-a-consumer",
+    summary: "How to compare a sales pitch with the coverage and exclusions in a written warranty.",
+  },
 ];
-const attorneys = [
-  {name: "Gwendolyn A. Rees", role: "Managing Attorney", image: "/gwen600800flag.webp", path: "/team/gwendolyn-rees", bio: "Gwen previously served as staff attorney and Master/Referee in Montgomery County’s 359th District Court. That court experience informs her approach to civil litigation and case preparation."},
-  {name: "Bryan C. Holman", role: "Attorney", image: "/bryanflag600800.webp", path: "/team/bryan-holman", bio: "Before practicing law, Bryan spent nearly 14 years adjusting insurance claims. He brings that claims experience and his background as a business owner to insurance, consumer, and business disputes."},
+
+const consultationTopics = [
+  {
+    title: "Insurance claims",
+    text: "Bring the policy, the insurer’s letters, photographs of the damage and any repair estimates. If you received a payment, include the insurer’s breakdown.",
+    path: "/practice-areas/insurance-litigation", link: "Insurance claim disputes",
+  },
+  {
+    title: "Consumer and contract disputes",
+    text: "Gather the agreement, receipts, advertisements and messages about the work or purchase. Note what each party promised and what each delivered.",
+    path: "/practice-areas/deceptive-trade-practices-act/guide", link: "Consumer rights checklist",
+  },
+  {
+    title: "Personal injury",
+    text: "Bring the incident report, photographs and any letters from insurers. List the medical providers you have seen and any time you missed from work.",
+    path: "/practice-areas/personal-injury", link: "Personal injury claims",
+  },
+  {
+    title: "Estate planning",
+    text: "Bring any existing wills, trusts or powers of attorney. List the people you want to provide for and those you trust to make decisions for you.",
+    path: "/resources/estate-planning-guide", link: "Estate planning checklist",
+  },
+  {
+    title: "Starting a business",
+    text: "List the owners, what each will contribute and who will make decisions. Bring any draft agreements, leases or financing proposals.",
+    path: "/resources/business-formation-guide", link: "Business formation checklist",
+  },
 ];
-const Index = () => (
-  <div className="home-refresh">
-    <Helmet><title>Civil Litigation Attorneys in The Woodlands | Woodlands Law</title><meta name="description" content="Woodlands Law represents individuals and businesses in contract, insurance, consumer, and personal injury disputes in Montgomery and Harris counties. Request a consultation." /><link rel="canonical" href="https://woodlands.law/" /></Helmet>
-    <Hero />
-    <section id="practice-areas" className="py-16 md:py-20"><div className="container mx-auto px-4">
-      <div className="max-w-3xl mb-9"><p className="eyebrow">How we can help</p><h2 className="text-3xl md:text-4xl text-law-purple mb-4">Start with the problem you need to resolve.</h2><p>We handle civil claims for plaintiffs and defendants. We evaluate the facts, deadlines, and available options before agreeing to representation.</p></div>
-      <div className="grid md:grid-cols-2 gap-5">{areas.map(area => <article key={area.path} className="home-practice-card"><h3 className="text-2xl text-law-purple mb-3"><Link to={area.path}>{area.title}</Link></h3><p className="font-semibold mb-3">{area.situation}</p><p className="mb-5">{area.description}</p><Link to={area.path} className="home-text-link">Explore {area.title}</Link></article>)}</div>
-    </div></section>
-    <section className="bg-white py-16 md:py-20" aria-labelledby="attorney-heading"><div className="container mx-auto px-4"><p className="eyebrow">The people behind your case</p><h2 id="attorney-heading" className="text-3xl md:text-4xl text-law-purple mb-9">Meet your attorneys.</h2><div className="grid lg:grid-cols-2 gap-10">{attorneys.map(attorney => <article key={attorney.path} className="flex flex-col sm:flex-row gap-6"><img src={attorney.image} alt={attorney.name} width="600" height="800" loading="lazy" className="w-40 h-52 object-cover rounded-sm" /><div><p className="eyebrow">{attorney.role}</p><h3 className="text-2xl text-law-purple mb-3">{attorney.name}</h3><p className="mb-4">{attorney.bio}</p><Link to={attorney.path} className="home-text-link">Read {attorney.name}’s background</Link></div></article>)}</div></div></section>
-    <section className="py-16 md:py-20" aria-labelledby="next-heading"><div className="container mx-auto px-4"><p className="eyebrow">A clear first step</p><h2 id="next-heading" className="text-3xl md:text-4xl text-law-purple mb-9">What to expect when you contact us</h2><ol className="grid md:grid-cols-3 gap-8 list-none">
-      <li><h3 className="text-2xl text-law-purple mb-3">Tell us about your matter</h3><p>Submit the intake form at no charge, or call the office. Include any court dates, response deadlines, and the names of other parties.</p></li>
-      <li><h3 className="text-2xl text-law-purple mb-3">Choose a consultation</h3><p>After submitting the form, you can view available consultation appointments. A 15-minute phone consultation is $150; a 60-minute consultation is $350.</p></li>
-      <li><h3 className="text-2xl text-law-purple mb-3">Discuss the next steps</h3><p>We discuss the matter and whether the firm can assist. Representation begins only under a separate written agreement.</p></li>
-    </ol><p className="mt-8 text-base">The $150 phone consultation fee is credited toward your retainer if you hire the firm. Qualifying personal-injury matters receive a free initial consultation.</p><Link to="/schedule" className="btn-purple-metallic px-6 py-3 mt-6">Request a Consultation</Link></div></section>
-    <section id="planning-counsel" className="bg-law-purple text-white py-16 md:py-20"><div className="container mx-auto px-4 grid md:grid-cols-[1fr_1.1fr] gap-10"><div><p className="eyebrow text-[#D6BA8F]">Planning &amp; Counsel</p><h2 className="text-3xl md:text-4xl mb-5">Plan for your family.<br />Build on clear agreements.</h2><p>Estate and business planning have their own place in our practice. Get advice before a personal decision or business transaction becomes a dispute.</p></div><div className="grid sm:grid-cols-2 gap-6"><div><h3 className="text-2xl mb-3">Estate Planning</h3><p className="mb-5">Wills, trusts, powers of attorney, and plans for the people who depend on you.</p><Link to="/practice-areas/estate-planning" className="text-white underline underline-offset-4">Explore Estate Planning</Link></div><div><h3 className="text-2xl mb-3">Business Planning</h3><p className="mb-5">Entity formation, contracts, ownership arrangements, and business succession.</p><Link to="/practice-areas/business-planning" className="text-white underline underline-offset-4">Explore Business Planning</Link></div></div></div></section>
-    <section className="py-16 text-center"><div className="container mx-auto px-4 max-w-3xl"><h2 className="text-3xl text-law-purple mb-4">Serving The Woodlands and Greater Houston</h2><p className="mb-6">We represent clients in Montgomery and Harris counties and handle matters elsewhere in Texas. Contact the office to discuss your matter and any approaching deadline.</p><a href="tel:+18326260116" className="home-text-link">Call +1 (832) 626-0116</a></div></section>
-  </div>
-);
-export default Index;
+
+export default function Index() {
+  return (
+    <>
+      <Helmet>
+        <title>Civil Litigation Attorneys in The Woodlands, TX | Woodlands Law</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href="https://woodlands.law/" />
+      </Helmet>
+      <Hero />
+      <section id="practice-areas" className="wl-panel" aria-labelledby="practice-heading">
+        <div id="practice" className="wl-wrap">
+          <p className="wl-label">Practice Areas</p>
+          <h2 id="practice-heading">How We Can Help</h2>
+          <p className="wl-intro">Our attorneys in The Woodlands represent individuals, families and businesses in civil disputes throughout Texas. We also help clients form businesses and plan their estates.</p>
+          <PracticeDirectory />
+        </div>
+      </section>
+      <AttorneyGrid home />
+      <section className="wl-approach" aria-labelledby="approach-heading">
+        <img src="/2027/woodlands.webp" width="782" height="914" alt="" loading="lazy" />
+        <div>
+          <p className="wl-label">Our Approach</p>
+          <h2 id="approach-heading">How We Evaluate a Dispute</h2>
+          <p>What happened, and what would resolve it for you? Those are the first questions we ask. Then we look at the records that tell the story.</p>
+          <p>For a homeowner facing a denied insurance claim, we compare the insurer’s explanation with the policy, damage photographs and repair estimates. For a business owner trying to collect an unpaid invoice, we look at the contract, changes to the work and proof of delivery.</p>
+          <p>We discuss what the evidence supports, where the gaps are and what each option could cost.</p>
+          <Link to="/about" className="wl-link">About Woodlands Law</Link>
+        </div>
+      </section>
+      <section className="wl-panel wl-reading" aria-labelledby="reading-heading">
+        <div className="wl-wrap">
+          <p className="wl-label">From the Firm</p>
+          <div className="wl-section-heading">
+            <h2 id="reading-heading">Legal Insights</h2>
+            <Link className="wl-link" to="/news-events">All articles &amp; events</Link>
+          </div>
+          <div className="wl-articles">
+            {articles.map(({ topic, title, slug, summary }) => (
+              <article key={slug}>
+                <p className="wl-role">{topic}</p>
+                <h3><Link to={`/wp/${slug}`}>{title}<ArrowUpRight aria-hidden="true" /></Link></h3>
+                <p>{summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="wl-panel wl-prepare" aria-labelledby="prepare-heading">
+        <div className="wl-wrap">
+          <div>
+            <p className="wl-label">Your First Meeting</p>
+            <h2 id="prepare-heading">What to Bring to a Consultation</h2>
+            <p>Start with a short timeline and the questions you want answered. If you have a court date or a deadline in a letter, mention it when you call.</p>
+            <Link className="wl-link" to="/resources">Explore legal resources</Link>
+          </div>
+          <div>
+            {consultationTopics.map(({ title, text, path, link }) => (
+              <details key={path}>
+                <summary>{title}<Plus aria-hidden="true" /></summary>
+                <p>{text}</p>
+                <Link className="wl-link" to={path}>{link}</Link>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <ContactPanel />
+    </>
+  );
+}

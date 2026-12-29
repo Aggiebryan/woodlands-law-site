@@ -1,3 +1,4 @@
+import { streetAddress } from "@/data/office";
 
 import { Phone, Mail, Clock } from "lucide-react";
 import GoogleMap from "@/components/GoogleMap";
@@ -51,7 +52,7 @@ const ContactInfoSection = () => {
       <div>
         <h4 className="text-xl font-serif mb-4">Office Location</h4>
         <address className="not-italic text-gray-700 mb-4">
-          2219 Sawdust Rd. Suite 803<br />
+          {streetAddress}<br />
           The Woodlands, TX 77380
         </address>
       </div>

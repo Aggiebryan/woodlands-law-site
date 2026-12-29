@@ -1,8 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 type RelatedLink = { title: string; to: string };
 
@@ -43,7 +41,7 @@ export default function AnswerFirstDtpaPageTemplate({
         />
       </Helmet>
 
-      <div className="pt-28 pb-16">
+      <div className="wl-guide pb-16">
         <div className="container mx-auto px-4 max-w-5xl">
           {/* Breadcrumbs */}
           <nav className="text-sm text-muted-foreground mb-6" aria-label="Breadcrumb">
@@ -55,8 +53,8 @@ export default function AnswerFirstDtpaPageTemplate({
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link to="/practice-areas/deceptive-trade-practices-act" className="hover:text-law-purple hover:underline">
-                  Texas DTPA
+                <Link to="/resources#consumer-guides" className="hover:text-law-purple hover:underline">
+                  Texas DTPA Guides
                 </Link>
               </li>
               <li aria-hidden="true">/</li>

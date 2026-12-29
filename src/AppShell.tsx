@@ -2,7 +2,12 @@
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useLocation, Routes, Route, Navigate } from "react-router-dom";
+import ContactPage from "./pages/ContactPage";
+import ResourcesPage from "./pages/ResourcesPage";
+import { Helmet } from "react-helmet-async";
+import { checklists } from "./data/checklists";
+import ChecklistPage from "./pages/ChecklistPage";
 import Index from "./pages/Index";
 import TrustsPage from "./pages/TrustsPage";
 import OurTeamPage from "./pages/OurTeamPage";
@@ -75,16 +80,29 @@ import OverchargingUnperformedWorkPage from "./pages/texas-dtpa/OverchargingUnpe
 import FreeTrialAutoRenewalPage from "./pages/texas-dtpa/FreeTrialAutoRenewalPage";
 import StructuredData from "./components/StructuredData";
 
-const AppShell = () => (
+const AppShell = () => {
+  const { pathname } = useLocation();
+  const view = pathname === "/" ? "home" : pathname.startsWith("/admin/") ? "admin" : "interior";
+  return (
   <TooltipProvider>
     <Toaster />
     <Sonner />
+    <Helmet>
+      <title>Woodlands Law | Civil Litigation &amp; Estate Planning Attorneys</title>
+      <meta name="description" content="Woodlands Law represents Texas families and businesses in civil disputes, business planning and estate planning." />
+      <link rel="canonical" href={`https://woodlands.law${pathname.replace(/\/$/, "")}/`} />
+    </Helmet>
     <StructuredData />
-    <div className="flex flex-col min-h-screen">
+    <div className={`wl-site wl-${view} flex flex-col min-h-screen`}>
       <Navbar />
-      <main className="flex-grow">
+      <main id="main-content" tabIndex={-1} className="flex-grow">
         <Routes>
           <Route path="/" element={<Index />} />
+          {checklists.map(guide => (
+            <Route key={guide.path} path={guide.path} element={<ChecklistPage key={guide.path} guide={guide} />} />
+          ))}
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/resources" element={<ResourcesPage />} />
           <Route path="/our-team" element={<OurTeamPage />} />
           <Route path="/team/gwendolyn-simpson" element={<Navigate to="/team/gwendolyn-rees" replace />} />
           <Route path="/service/civil-litigation" element={<Navigate to="/practice-areas/civil-litigation" replace />} />
@@ -165,5 +183,7 @@ const AppShell = () => (
     </div>
   </TooltipProvider>
 );
+
+};
 
 export default AppShell;

@@ -1,0 +1,58 @@
+export const checklists = [
+  {
+    path: "/resources/business-formation-guide",
+    title: "Business Formation Guide",
+    label: "Business Planning",
+    parent: "/practice-areas/business-planning",
+    summary: "Use these questions to prepare for a discussion with your future business partners and attorney.",
+    items: [
+      ["Ownership","Who will own the business? Record each person’s proposed share and what they will contribute in cash, property or work."],
+      ["Authority","Who can sign contracts, hire staff, borrow money or approve a major purchase? List the decisions that need everyone’s consent."],
+      ["Money","How will the owners pay expenses and divide earnings? Discuss what happens if the business needs more capital."],
+      ["Changes in ownership","How will you value an owner’s share if someone retires, dies or wants to sell?"],
+      ["Documents","Gather existing agreements, leases, financing proposals and any records of money or property already invested."],
+    ],
+  },
+  {
+    path: "/resources/estate-planning-guide",
+    title: "Estate Planning Guide",
+    label: "Estate Planning",
+    parent: "/practice-areas/estate-planning",
+    summary: "Gather the information you want your attorney to consider when preparing or updating your estate plan.",
+    items: [
+      ["People","List the people who depend on you and anyone you want to provide for. Note any care needs or family circumstances you want to address."],
+      ["Property","List real estate, accounts, insurance policies, business interests and debts. Note how you hold each asset and any beneficiary you have named."],
+      ["Decision makers","Who would you trust to handle finances or medical decisions if you could not? Identify a backup for each role."],
+      ["Current documents","Bring copies of existing wills, trusts, powers of attorney, medical directives and beneficiary designations."],
+      ["Recent changes","Flag changes in your family, health, property or business since you last reviewed your plan."],
+    ],
+  },
+  {
+    path: "/practice-areas/deceptive-trade-practices-act/guide",
+    title: "Consumer Rights Guide",
+    label: "Consumer Protection",
+    parent: "/practice-areas/deceptive-trade-practices-act",
+    summary: "An organized record helps your attorney compare what the seller promised with what you received.",
+    items: [
+      ["The purchase","Write down what you bought, when you bought it and who handled the sale. Include the names on the agreement."],
+      ["The sales pitch","Save advertisements, estimates and messages. For a conversation, record the date, the people present and the words you remember."],
+      ["The problem","Describe what went wrong and when you discovered it. Keep photos, inspection reports and repair records."],
+      ["The response","Collect refund requests, warranty claims, repair attempts and the seller’s replies in date order."],
+      ["The cost","List payments and other expenses. Bring receipts and identify any amount the seller has already refunded."],
+    ],
+  },
+  {
+    path: "/practice-areas/deceptive-trade-practices-act/violations-guide",
+    title: "DTPA Review Checklist",
+    label: "Consumer Protection",
+    parent: "/practice-areas/deceptive-trade-practices-act",
+    summary: "Use this checklist to flag issues for an attorney to review. A checked item alone does not establish a legal claim.",
+    items: [
+      ["Advertising","Did the price, condition or features differ from the advertisement? Save a copy of the offer."],
+      ["Statements","Did someone describe the product, service or warranty differently from what you received? Write down the details."],
+      ["Disclosures","Did you learn about a defect, restriction or other significant fact after the purchase? Note when and how you discovered it."],
+      ["Charges","Compare the estimate, signed agreement and final invoice. Mark unfamiliar fees or work you believe the seller did not perform."],
+      ["Your decision","Identify which information affected your decision to buy and what you would have done with the information you have now."],
+    ],
+  },
+];

@@ -122,20 +122,12 @@ const DTPAPage = () => {
           {`
             {
               "@context": "https://schema.org",
-              "@type": "LegalService",
+              "@type": "Service",
+              "provider": { "@id": "https://woodlands.law/#firm" },
               "name": "Woodlands Law - DTPA",
               "description": "Texas Deceptive Trade Practices Act attorneys protecting consumers and businesses against deceptive and fraudulent practices.",
               "areaServed": ["The Woodlands", "Houston", "Montgomery County", "Harris County", "Texas"],
-              "serviceType": "Consumer Protection Law",
-              "telephone": "+1-832-626-0116",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "2219 Sawdust Rd., Suite 803",
-                "addressLocality": "The Woodlands",
-                "addressRegion": "TX",
-                "postalCode": "77380",
-                "addressCountry": "US"
-              }
+              "serviceType": "Consumer Protection Law"
             }
           `}
         </script>
@@ -771,7 +763,7 @@ const DTPAPage = () => {
               to="/practice-areas/deceptive-trade-practices-act/guide"
               className="bg-white hover:bg-gray-100 text-law-purple font-medium py-3 px-8 rounded transition-colors inline-block"
             >
-              Download Consumer Rights Guide
+              View Consumer Rights Guide
             </Link>
           </div>
         </div>
