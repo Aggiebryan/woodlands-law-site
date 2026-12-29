@@ -4,11 +4,11 @@ export default function MisleadingAdvertisingPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can misleading advertising violate the Texas DTPA?"
-      directAnswer="Yes. Misleading advertising can violate the Texas DTPA if it contains false, misleading, or deceptive representations about goods or services and a consumer relies on those representations to their detriment. Common examples include false claims about product quality, deceptive pricing, bait-and-switch tactics, and exaggerated performance claims. The advertising need not be intentionally deceptive to create liability."
+      directAnswer="Yes. Misleading advertising can violate the Texas DTPA if it contains false, misleading, or deceptive representations about goods or services and a consumer relies on those representations to their detriment. Common examples include false claims about product quality, deceptive pricing, bait-and-switch tactics, and exaggerated performance claims. Most of these claims do not require proof of intent, but a bait-and-switch claim under § 17.46(b)(9) does."
       rule={[
-        "Tex. Bus. & Com. Code § 17.46(b) prohibits advertising goods or services with intent not to sell them as advertised.",
+        "Tex. Bus. & Com. Code § 17.46(b)(9) prohibits advertising goods or services with intent not to sell them as advertised.",
         "False representations about product characteristics, quality, or price are actionable.",
-        "Bait-and-switch tactics—advertising one product to sell another—violate the DTPA.",
+        "Bait-and-switch tactics, such as advertising one product to sell another, can violate the DTPA.",
         "Deceptive price comparisons and false 'sale' pricing can be violations.",
       ]}
       elements={[

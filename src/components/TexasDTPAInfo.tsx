@@ -26,7 +26,7 @@ const TexasDTPAInfo = () => {
                     <li>Broad protection for consumers against false, misleading, and deceptive business practices</li>
                     <li>The "laundry list" of specifically prohibited acts in Section 17.46(b)</li>
                     <li>Private right of action for consumers</li>
-                    <li>Powerful remedies including treble damages and attorney's fees</li>
+                    <li>Remedies that include attorney's fees and, for knowing or intentional violations, enhanced damages</li>
                     <li>Specific pre-suit notice requirements</li>
                     <li>Defenses and exemptions for certain businesses and transactions</li>
                   </ul>
@@ -42,9 +42,9 @@ const TexasDTPAInfo = () => {
                     Under the DTPA, a "consumer" is defined as:
                   </p>
                   <ul className="list-disc pl-6 space-y-2">
-                    <li>An individual, partnership, corporation, or governmental entity</li>
+                    <li>An individual, partnership, corporation, the State of Texas, or a subdivision or agency of the state</li>
                     <li>Who seeks or acquires goods or services by purchase or lease</li>
-                    <li>Businesses can qualify as consumers if they have assets under $25 million</li>
+                    <li>Businesses can qualify if they have assets under $25 million and are not owned or controlled by an entity with assets of $25 million or more</li>
                     <li>The goods or services must form the basis of the complaint</li>
                     <li>No privity of contract is required with the defendant</li>
                   </ul>
@@ -65,7 +65,7 @@ const TexasDTPAInfo = () => {
                   <ul className="list-disc pl-6 space-y-2">
                     <li>Provide written notice to the defendant at least 60 days before filing suit</li>
                     <li>Include specific details about the complaint</li>
-                    <li>Specify the amount of economic damages, mental anguish damages, and attorney's fees sought</li>
+                    <li>Specify the amount of economic damages, mental anguish damages, and expenses, including attorney's fees, sought</li>
                     <li>Give the defendant an opportunity to settle with a written offer</li>
                   </ul>
                   <p className="mt-4">
@@ -94,7 +94,7 @@ const TexasDTPAInfo = () => {
                     <li>Texas Occupations Code (regulations for various professions)</li>
                   </ul>
                   <p className="mt-4">
-                    These tie-in statutes significantly expand the reach of the DTPA into specialized areas of business.
+                    Each tie-in statute sets its own requirements.
                   </p>
                 </AccordionContent>
               </AccordionItem>
@@ -108,11 +108,11 @@ const TexasDTPAInfo = () => {
                     Several important Texas Supreme Court decisions have shaped DTPA law:
                   </p>
                   <ul className="list-disc pl-6 space-y-2">
-                    <li><strong>Cruz v. Andrews Restoration, Inc., 364 S.W.3d 817, 823–26 (Tex. 2012)</strong> — Restoration requires prevailing-consumer status and an accounting for benefits received.</li>
-                    <li><strong>PPG Indus., Inc. v. JMB/Hous. Ctrs. Partners Ltd. P’ship, 146 S.W.3d 79, 82 (Tex. 2004)</strong> — DTPA claims are not assignable.</li>
-                    <li><strong>Amstadt v. U.S. Brass Corp., 919 S.W.2d 644, 649–50 (Tex. 1996)</strong> — The challenged conduct must connect to the consumer transaction; the decision does not grant categorical immunity to upstream manufacturers.</li>
-                    <li><strong>Tony Gullo Motors I, L.P. v. Chapa, 212 S.W.3d 299, 313–14 (Tex. 2006)</strong> — Fees attributable solely to claims for which fees are unavailable must be segregated; discrete services advancing both recoverable and unrecoverable claims need not be.</li>
-                    <li><strong>Doe v. Boys Clubs of Greater Dall., Inc., 907 S.W.2d 472, 481–82 (Tex. 1995)</strong> — Applied producing cause and rejected the DTPA claim because the alleged misrepresentations did not cause the injuries.</li>
+                    <li><strong><em>Cruz v. Andrews Restoration, Inc.</em>, 364 S.W.3d 817, 823–26 (Tex. 2012)</strong>. Restoration requires prevailing-consumer status and an accounting for benefits received.</li>
+                    <li><strong><em>PPG Indus., Inc. v. JMB/Hous. Ctrs. Partners Ltd. P’ship</em>, 146 S.W.3d 79, 82 (Tex. 2004)</strong>. DTPA claims are not assignable.</li>
+                    <li><strong><em>Amstadt v. U.S. Brass Corp.</em>, 919 S.W.2d 644, 649–50 (Tex. 1996)</strong>. The challenged conduct must connect to the consumer transaction; the decision does not grant categorical immunity to upstream manufacturers.</li>
+                    <li><strong><em>Tony Gullo Motors I, L.P. v. Chapa</em>, 212 S.W.3d 299, 313–14 (Tex. 2006)</strong>. Fees attributable solely to claims for which fees are unavailable must be segregated; discrete services advancing both recoverable and unrecoverable claims need not be.</li>
+                    <li><strong><em>Doe v. Boys Clubs of Greater Dall., Inc.</em>, 907 S.W.2d 472, 481–82 (Tex. 1995)</strong>. Applied producing cause and rejected the DTPA claim because the alleged misrepresentations did not cause the injuries.</li>
                   </ul>
                 </AccordionContent>
               </AccordionItem>
@@ -127,7 +127,7 @@ const TexasDTPAInfo = () => {
                   </p>
                   <ul className="list-disc pl-6 space-y-2">
                     <li>Some DTPA misrepresentation claims do not require intent; particular provisions and enhanced remedies have additional mental-state requirements.</li>
-                    <li>DTPA provides for automatic recovery of attorney's fees for prevailing consumers</li>
+                    <li>A consumer who prevails under the DTPA must be awarded reasonable and necessary attorney's fees</li>
                     <li>DTPA has specific statutory elements rather than common law elements</li>
                     <li>DTPA claims have a shorter statute of limitations (2 years vs. 4 years for fraud)</li>
                     <li>DTPA has the pre-suit notice requirement not found in fraud claims</li>
@@ -141,17 +141,10 @@ const TexasDTPAInfo = () => {
         
         <div className="mt-10 text-center">
           <a
-            href="/images/d2d3dd5c-4df2-4af8-8fd5-95612381080d.png"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/practice-areas/deceptive-trade-practices-act/guide"
             className="inline-flex items-center text-law-purple hover:text-law-purple-light"
           >
-            <span className="mr-2">Download Our Texas Consumer Rights Guide</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
+            <span className="underline underline-offset-4">View Our DTPA Guide</span>
           </a>
         </div>
       </div>

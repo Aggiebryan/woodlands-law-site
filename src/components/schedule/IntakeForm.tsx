@@ -46,10 +46,10 @@ const steps = [
 ];
 
 const urgencyOptions = [
-  { value: "low", label: "Low — No Deadline", color: "border-green-600 text-green-700 bg-green-50" },
+  { value: "low", label: "Low (No Deadline)", color: "border-green-600 text-green-700 bg-green-50" },
   { value: "normal", label: "Normal", color: "border-blue-500 text-blue-600 bg-blue-50" },
-  { value: "high", label: "High — Deadline Soon", color: "border-orange-500 text-orange-600 bg-orange-50" },
-  { value: "urgent", label: "Urgent — Imminent", color: "border-red-600 text-red-700 bg-red-50" },
+  { value: "high", label: "High (Deadline Soon)", color: "border-orange-500 text-orange-600 bg-orange-50" },
+  { value: "urgent", label: "Urgent (Imminent)", color: "border-red-600 text-red-700 bg-red-50" },
 ];
 
 const matterTypeLabels: Record<string, string> = {
@@ -324,7 +324,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="— Select —" />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -371,7 +371,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="— Select —" />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -399,7 +399,7 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                       <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="— Select —" />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -576,18 +576,18 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
                 {[
                   ["Name", `${values.firstName} ${values.lastName}`],
                   ["Phone", values.phone],
-                  ["Email", values.email || "—"],
+                  ["Email", values.email || "Not provided"],
                   ["Contact Method", values.preferredContact],
                   ["Language", values.language],
-                  ["Referral", values.referralSource || "—"],
+                  ["Referral", values.referralSource || "Not provided"],
                   ["Matter Type", matterTypeLabels[values.matterType] || values.matterType],
-                  ["County", values.county || "—"],
-                  ["Incident Date", values.incidentDate || "—"],
-                  ["Business", values.companyName || "—"],
-                  ["Opposing Party", values.opposingParties || "—"],
+                  ["County", values.county || "Not provided"],
+                  ["Incident Date", values.incidentDate || "Not provided"],
+                  ["Business", values.companyName || "Not provided"],
+                  ["Opposing Party", values.opposingParties || "Not provided"],
                   ["Urgency", values.urgencyLevel],
                   ["Summary", values.summaryOfIssue],
-                  ["Damages", values.damagesDescription || "—"],
+                  ["Damages", values.damagesDescription || "Not provided"],
                 ].map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[160px_1fr] gap-2 py-2 border-b border-border">
                     <span className="text-sm uppercase tracking-wider text-muted-foreground font-medium pt-0.5">

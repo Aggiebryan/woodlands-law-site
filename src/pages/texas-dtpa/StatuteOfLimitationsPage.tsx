@@ -4,28 +4,28 @@ export default function StatuteOfLimitationsPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       metaTitle="Texas DTPA Statute of Limitations: How Long Do You Have to Sue?"
-      metaDescription="The Texas DTPA has a 2-year statute of limitations that runs from the date of discovery. Learn how the discovery rule works and when the clock starts ticking on your claim."
+      metaDescription="The Texas DTPA has a 2-year statute of limitations that runs from the act or its discovery. Learn how the discovery rule works and when the clock starts ticking on your claim."
       title="What is the statute of limitations for a Texas DTPA claim?"
-      directAnswer="The statute of limitations for most Texas DTPA claims is two years. The limitations period begins to run when the consumer discovers or, in the exercise of reasonable diligence, should have discovered the deceptive act or practice. This 'discovery rule' can extend the time to file, but consumers should act promptly once they become aware of potential claims."
+      directAnswer="The statute of limitations for most Texas DTPA claims is two years. The period runs from the date the deceptive act occurred, or from the date the consumer discovered it or should have discovered it through reasonable diligence. This 'discovery rule' can extend the time to file, but consumers should act promptly once they become aware of potential claims."
       rule={[
         "Tex. Bus. & Com. Code § 17.565 sets a two-year statute of limitations.",
-        "The period runs from the date of discovery of the deceptive act, not the date of the transaction.",
+        "A claim is timely if filed within two years after the act occurred or within two years after it was, or should have been, discovered.",
         "The discovery rule applies: the clock starts when the consumer knew or should have known of the violation.",
-        "Some claims may be tolled (paused) if the defendant concealed the violation.",
+        "The period may be extended by 180 days if the defendant knowingly engaged in conduct solely calculated to induce the consumer to delay filing.",
       ]}
       elements={[
-        "The claim must be filed within two years of discovery of the deceptive act.",
+        "The claim was filed within two years of the deceptive act or its discovery.",
         "Discovery means actual knowledge or constructive knowledge through reasonable diligence.",
         "The consumer must prove when they discovered or should have discovered the violation.",
       ]}
       defenses={[
         "The claim was filed more than two years after the consumer discovered or should have discovered the violation.",
         "The consumer had constructive knowledge earlier than claimed.",
-        "No tolling applies because there was no fraudulent concealment.",
+        "No facts support the 180-day statutory extension.",
       ]}
       deadlines={[
-        "Two-year statute of limitations from discovery of the deceptive act.",
-        "60-day pre-suit notice must be sent before filing suit.",
+        "Two-year statute of limitations from the deceptive act or its discovery.",
+        "60-day pre-suit notice is required unless filing is necessary to beat the limitations deadline.",
         "Failure to file within limitations bars the claim entirely.",
       ]}
       related={[

@@ -4,9 +4,9 @@ export default function FalseVerbalStatementsPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can false verbal statements support a Texas DTPA claim?"
-      directAnswer="Yes. Under the Texas DTPA, false verbal statements can support a claim if they constitute a false, misleading, or deceptive act or practice in the conduct of trade or commerce. The statute does not require misrepresentations to be in writing. However, the consumer must prove what was said, that it was false or misleading, and that it was a producing cause of damages."
+      directAnswer="Yes. Under the Texas DTPA, false verbal statements can support a claim if they constitute a false, misleading, or deceptive act or practice in the conduct of trade or commerce. The statute does not require misrepresentations to be in writing. However, the consumer must prove what was said, that it was false or misleading, that the consumer relied on it, and that it was a producing cause of damages."
       rule={[
-        "The DTPA covers any false, misleading, or deceptive act or practice, whether written or oral.",
+        "The DTPA's listed deceptive acts apply to both written and oral statements.",
         "Tex. Bus. & Com. Code § 17.46(b) does not limit claims to written representations.",
         "Oral representations about product quality, characteristics, or terms can be actionable.",
         "The key is whether the statement was false and made in connection with a consumer transaction.",
@@ -15,7 +15,7 @@ export default function FalseVerbalStatementsPage() {
         "The defendant made a false or misleading verbal statement.",
         "The statement was made in the conduct of trade or commerce.",
         "The claimant is a consumer under the DTPA.",
-        "The false statement was a producing cause of actual damages.",
+        "The consumer relied on the statement, and it was a producing cause of actual damages.",
       ]}
       defenses={[
         "The statement was never made or was accurately represented.",

@@ -14,7 +14,7 @@ const ServicesPage = () => {
   const serviceDetails = [
     {
       title: "Insurance Litigation",
-      description: "When insurance companies deny, delay, or underpay legitimate claims, our litigation team steps in to fight for the coverage you're entitled to receive.",
+      description: "When insurance companies deny, delay, or underpay legitimate claims, our attorneys represent policyholders in pursuing the benefits their policies provide.",
       items: [
         "First-party insurance disputes",
         "Bad faith claims",
@@ -42,7 +42,7 @@ const ServicesPage = () => {
     },
     {
       title: "Civil Litigation",
-      description: "We represent clients in a wide range of civil disputes, bringing strategic, results-focused advocacy to complex legal challenges.",
+      description: "We represent plaintiffs and defendants in contract, business, construction, real estate, and other civil disputes.",
       items: [
         "Contract disputes",
         "Business torts",
@@ -56,7 +56,7 @@ const ServicesPage = () => {
     },
     {
       title: "Deceptive Trade Practices Act",
-      description: "We help consumers and businesses fight back against deceptive, misleading, and fraudulent business practices.",
+      description: "We represent consumers and qualifying businesses harmed by false or misleading business practices.",
       items: [
         "False advertising claims",
         "Warranty violations",
@@ -84,7 +84,7 @@ const ServicesPage = () => {
     },
     {
       title: "Estate Planning",
-      description: "We create comprehensive estate plans that protect your assets, minimize taxes, and ensure your wishes are honored.",
+      description: "We prepare wills, trusts, powers of attorney, and directives that put your wishes in writing under Texas law.",
       items: [
         "Wills and trusts",
         "Powers of attorney",
@@ -119,7 +119,7 @@ const ServicesPage = () => {
       {/* Call to Action */}
       <ServicesCTA 
         title="Ready to Discuss Your Legal Needs?"
-        description="Request a consultation with one of our experienced attorneys to discuss your specific legal needs and how we can help protect your interests."
+        description="Request a consultation with one of our attorneys to discuss your legal needs."
         buttonText="Request a Consultation"
         buttonLink="/schedule"
       />

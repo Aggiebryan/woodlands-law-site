@@ -44,7 +44,7 @@ const AttorneyAdvertisingPage = () => {
             <p>
               By providing a mobile telephone number to the firm, you consent to receive occasional SMS or text message
               communications related to firm notifications or your matter. You may opt out at any time by replying
-              “STOP” to any message or by providing written notice to admin@woodlands.law,
+              “STOP” to any message or by providing written notice to admin@woodlands.law.
             </p>
 
             <h2 className="text-3xl md:text-4xl font-serif font-medium text-law-purple mb-4">

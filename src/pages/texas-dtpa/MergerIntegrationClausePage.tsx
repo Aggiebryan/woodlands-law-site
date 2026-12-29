@@ -6,7 +6,7 @@ export default function MergerIntegrationClausePage() {
       title="Can a merger or integration clause defeat a Texas DTPA claim?"
       directAnswer="Generally, no. Texas courts have consistently held that merger and integration clauses cannot bar DTPA claims based on prior misrepresentations. The DTPA is designed to protect consumers from deceptive practices, and allowing boilerplate contract language to defeat these claims would undermine the statute's protective purpose. However, the clause may affect the proof required and whether pre-contractual representations remain actionable."
       rule={[
-        "Tex. Bus. & Com. Code § 17.42 prohibits waiver of DTPA rights, and courts interpret merger clauses narrowly.",
+        "Tex. Bus. & Com. Code § 17.42 makes a waiver of DTPA rights void unless it is in writing, signed, conspicuous, and made by a consumer with independent counsel and comparable bargaining power.",
         "A standard merger clause does not waive DTPA claims for pre-contract misrepresentations.",
         "The rationale is that allowing such waivers would permit the very deception the DTPA was enacted to prevent.",
         "Courts distinguish between merger clauses (which generally don't bar claims) and specific disclaimers of reliance (which may, under limited circumstances).",

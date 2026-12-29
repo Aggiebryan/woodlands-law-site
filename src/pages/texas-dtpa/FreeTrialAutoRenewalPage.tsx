@@ -4,9 +4,9 @@ export default function FreeTrialAutoRenewalPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can misleading 'free trial' or auto-renewal subscription terms violate the Texas DTPA?"
-      directAnswer="Yes. Subscription services that advertise 'free trials' but fail to clearly disclose automatic billing, difficult cancellation procedures, or hidden charges may violate the Texas DTPA. Burying material terms in fine print, making cancellation unreasonably difficult, or charging consumers without clear consent can constitute deceptive trade practices. Texas law requires that material terms affecting consumer costs be clearly and conspicuously disclosed."
+      directAnswer="Yes. Subscription services that advertise 'free trials' but fail to clearly disclose automatic billing, difficult cancellation procedures, or hidden charges may violate the Texas DTPA. Burying material terms in fine print, making cancellation unreasonably difficult, or charging consumers without clear consent can constitute deceptive trade practices. Other state and federal laws on automatic renewals may also apply."
       rule={[
-        "Tex. Bus. & Com. Code § 17.46(b)(9) prohibits advertising goods or services with intent not to supply them as advertised.",
+        "Tex. Bus. & Com. Code § 17.46(b)(9) prohibits advertising goods or services with intent not to sell them as advertised.",
         "§ 17.46(b)(24) prohibits failure to disclose information intended to induce the consumer to enter a transaction.",
         "Hidden or obscured auto-renewal terms may constitute deceptive conduct.",
         "Making cancellation unreasonably difficult can be an unconscionable practice under § 17.50(a)(3).",

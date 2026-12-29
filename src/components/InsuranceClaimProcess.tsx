@@ -15,12 +15,12 @@ const processSteps = [
   {
     icon: <Handshake className="h-12 w-12 text-law-gold" />,
     title: "Negotiation",
-    description: "We negotiate directly with the insurance company to secure the compensation you deserve."
+    description: "We negotiate directly with the insurance company over what your policy covers."
   },
   {
     icon: <Gavel className="h-12 w-12 text-law-gold" />,
     title: "Litigation",
-    description: "If necessary, we file suit and represent your interests aggressively in court."
+    description: "If necessary, we file suit and represent you in court."
   }
 ];
 
@@ -32,7 +32,7 @@ const InsuranceClaimProcess = () => {
           <h2 className="text-3xl font-serif text-law-purple mb-4">The Insurance Claim Dispute Process</h2>
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
-            Our experienced attorneys guide you through each step of challenging an insurance company's denial or underpayment of your valid claim.
+            Our attorneys guide you through each step of challenging an insurance company's denial or underpayment of your valid claim.
           </p>
         </div>
         

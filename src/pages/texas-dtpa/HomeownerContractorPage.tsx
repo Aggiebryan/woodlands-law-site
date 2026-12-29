@@ -4,12 +4,12 @@ export default function HomeownerContractorPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can a homeowner sue under the Texas DTPA for contractor or repair work?"
-      directAnswer="Yes. Homeowners who hire contractors for construction, renovation, or repair work are typically considered 'consumers' under the Texas DTPA. If the contractor engaged in false, misleading, or deceptive acts—such as misrepresenting the scope of work, quality of materials, licensing status, or failing to disclose material defects—the homeowner may have a valid DTPA claim. However, the Texas Residential Construction Liability Act (RCLA) also applies to residential construction defects and has specific notice requirements that must be followed."
+      directAnswer="Yes. Homeowners who hire contractors for construction, renovation, or repair work are typically considered 'consumers' under the Texas DTPA. If the contractor engaged in false, misleading, or deceptive acts, such as misrepresenting the scope of work, the quality of materials, or licensing status, or concealing known defects, the homeowner may have a valid DTPA claim. However, the Texas Residential Construction Liability Act (RCLA) also applies to residential construction defects and has specific notice requirements that must be followed."
       rule={[
         "Homeowners seeking construction or repair services qualify as consumers under Tex. Bus. & Com. Code § 17.45(4).",
         "Contractors can be liable for misrepresentations about work quality, materials, licensing, or completion.",
         "The Texas RCLA (Chapter 27, Property Code) provides additional procedures for residential construction defects.",
-        "Both DTPA and RCLA claims may apply, but RCLA notice requirements must be satisfied first.",
+        "Both laws may apply. The RCLA prevails to the extent they conflict, and it limits the damages available for construction defects. Tex. Prop. Code §§ 27.002(b), 27.004(g).",
       ]}
       elements={[
         "The homeowner sought or acquired contractor services for their residence.",

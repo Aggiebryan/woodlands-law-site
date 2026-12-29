@@ -105,7 +105,7 @@ const TexasCivilTimeLimitsPage = () => {
                 <p className="text-muted-foreground text-sm leading-relaxed">
                   Texas procedure is judge-driven. A docket control order can shorten or expand many dates. Always
                   calendar the rule-based deadline <strong>and</strong> any scheduling-order deadline that is earlier.
-                  This page provides general information for calendaring — it is not legal advice and may not reflect
+                  This page provides general information for calendaring. It is not legal advice and may not reflect
                   the latest rule amendments, local rules, or standing orders.
                 </p>
               </div>
@@ -157,8 +157,8 @@ const TexasCivilTimeLimitsPage = () => {
                 <DeadlineCard
                   label="Personal Injury / Property Damage / Wrongful Death"
                   deadline="2 Years"
-                  cite="Tex. Civ. Prac. & Rem. Code § 16.003(a)"
-                  note="Accrues on date of injury or death. Note tolling exceptions for minors and the discovery rule."
+                  cite="Tex. Civ. Prac. & Rem. Code § 16.003(a)–(b)"
+                  note="Accrues on date of injury or, for wrongful death, date of death. Note tolling exceptions for minors and the discovery rule."
                 />
                 <DeadlineCard
                   label="Medical / Health-Care Liability"
@@ -169,7 +169,8 @@ const TexasCivilTimeLimitsPage = () => {
                 <DeadlineCard
                   label="Breach of Written Contract"
                   deadline="4 Years"
-                  cite="Tex. Civ. Prac. & Rem. Code § 16.004"
+                  cite="Tex. Civ. Prac. & Rem. Code §§ 16.004, 16.051"
+                  note="Section 16.004 covers debt and specific performance of real-property conveyances. Section 16.051 is the four-year residual period."
                 />
                 <DeadlineCard label="Fraud" deadline="4 Years" cite="Tex. Civ. Prac. & Rem. Code § 16.004" />
                 <DeadlineCard
@@ -192,19 +193,19 @@ const TexasCivilTimeLimitsPage = () => {
                   label="Construction Defects (Statute of Repose)"
                   deadline="10 Years"
                   cite="Tex. Civ. Prac. & Rem. Code § 16.009"
-                  note="From substantial completion of the improvement."
+                  note="From substantial completion of the improvement. Shorter periods apply to some residences with a qualifying written warranty (6 years) and to some governmental claimants (8 years)."
                 />
                 <DeadlineCard
                   label="Child Sexual Abuse"
-                  deadline="15 Years"
-                  cite="Tex. Civ. Prac. & Rem. Code § 16.0045"
-                  note="Extended limitations period under current Texas law."
+                  deadline="30 Years"
+                  cite="Tex. Civ. Prac. & Rem. Code § 16.0045(a)"
+                  note="Runs from the date the cause of action accrues. Check the effective date and transition provisions of prior versions for older conduct. Sexual assault of an adult carries a five-year period under subsection (b)."
                 />
                 <DeadlineCard
                   label="DTPA Claims"
                   deadline="2 Years"
                   cite="Tex. Bus. & Com. Code § 17.565"
-                  note="Accrues when consumer knew or should have known of the deceptive act."
+                  note="Two years from the act, or from when the consumer discovered or should have discovered it. A 180-day extension may apply if the defendant's conduct was solely calculated to delay suit."
                 />
                 <DeadlineCard
                   label="Insurance Code Violations (Unfair Settlement Practices)"
@@ -226,7 +227,7 @@ const TexasCivilTimeLimitsPage = () => {
             <Section icon={FileText} title="Service of Process & Answers">
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 Texas does not use a "60 days after filing" service rule. The key practical rule is{" "}
-                <strong>diligence in service</strong> — lack of diligence can defeat limitations even if you filed on
+                <strong>diligence in service</strong>. Lack of diligence can defeat limitations even if you filed on
                 time.
               </p>
               <div className="space-y-3">
@@ -311,7 +312,7 @@ const TexasCivilTimeLimitsPage = () => {
                   label="Level 2 Discovery Period Ends"
                   deadline="Earlier of 2 prongs"
                   cite="Tex. R. Civ. P. 190.3(b)(1)"
-                  note="Ends at the earlier of: (1) 30 days before trial, or (2) nine months after initial disclosures are due. Re-calendar every time the trial date moves — a new setting can change which prong controls."
+                  note="Ends at the earlier of: (1) 30 days before trial, or (2) nine months after initial disclosures are due. Re-calendar every time the trial date moves, because a new setting can change which prong controls."
                 />
               </div>
             </Section>
@@ -351,25 +352,27 @@ const TexasCivilTimeLimitsPage = () => {
           <div id="summary-judgment">
             <Section icon={Gavel} title="Motions for Summary Judgment (Texas Rule 166a)">
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                Texas summary judgment timing is rigid and frequently enforced.
+                Rule 166a was rewritten effective March 1, 2026. For motions filed on or after that date, the response deadline runs from the filing of the motion, not from the hearing.
               </p>
               <div className="space-y-3">
                 <DeadlineCard
-                  label="Motion Filing & Service Before Hearing"
-                  deadline="21 Days"
-                  cite="Tex. R. Civ. P. 166a(c)"
-                  note="A traditional motion must be filed and served at least 21 days before the hearing."
+                  label="Response and Opposing Evidence"
+                  deadline="21 Days After Motion Is Filed"
+                  cite="Tex. R. Civ. P. 166a(d)(1)"
+                  note="Applies unless the court grants leave or orders otherwise."
                 />
                 <DeadlineCard
-                  label="Response / Opposing Evidence"
-                  deadline="7 Days Before Hearing"
-                  cite="Tex. R. Civ. P. 166a(c)"
-                  note="Absent leave, the nonmovant must file and serve opposing affidavits or other written response materials no later than 7 days before the hearing."
+                  label="Reply" deadline="7 Days After Response Is Filed" cite="Tex. R. Civ. P. 166a(e)(1)" />
+                <DeadlineCard
+                  label="Hearing or Submission"
+                  deadline="35 to 60 Days After Filing"
+                  cite="Tex. R. Civ. P. 166a(g)(1)"
+                  note="Not within 35 days after the motion is filed, and set within 60 days. The limit is 90 days if the docket requires it, for good cause, or if the movant agrees."
                 />
+                <DeadlineCard label="Written Ruling" deadline="90 Days After Hearing or Submission" cite="Tex. R. Civ. P. 166a(i)" />
               </div>
               <p className="text-sm text-muted-foreground mt-4 leading-relaxed">
-                <strong>Note:</strong> Texas rules have been updated in recent years. Confirm the current text of Rule
-                166a and your court's standing order if using a modern briefing schedule.
+                <strong>Note:</strong> Motions filed before March 1, 2026 follow the prior rule, which required 21 days' notice of the hearing and a response 7 days before it. Confirm the current text of Rule 166a and your court's standing orders.
               </p>
             </Section>
           </div>
@@ -450,11 +453,11 @@ const TexasCivilTimeLimitsPage = () => {
                   },
                   {
                     title: "Discovery Windows",
-                    tip: "Calendar response windows for each set received. Later trial settings shift the discovery cutoff — re-calendar accordingly.",
+                    tip: "Calendar response windows for each set received. Later trial settings shift the discovery cutoff, so re-calendar accordingly.",
                   },
                   {
                     title: "Summary Judgment",
-                    tip: "Calendar both the motion deadline (21 days) and response deadline (7 days) based on the hearing date.",
+                    tip: "Calendar the response (21 days) from the filing of the motion, the reply (7 days) from the filing of the response, and the hearing window (35 to 60 days) from the filing of the motion.",
                   },
                   {
                     title: "Government Claims",

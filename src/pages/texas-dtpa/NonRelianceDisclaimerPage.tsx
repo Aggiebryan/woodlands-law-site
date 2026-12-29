@@ -4,9 +4,9 @@ export default function NonRelianceDisclaimerPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Are non-reliance and disclaimer clauses enforceable against DTPA claims?"
-      directAnswer="Non-reliance and disclaimer clauses are not automatically enforceable against DTPA claims. Texas courts scrutinize these clauses carefully, and general boilerplate disclaimers typically cannot bar a consumer's DTPA rights. However, under limited circumstances—particularly when specific representations are disclaimed by sophisticated parties in arm's-length transactions—such clauses may provide a defense. The key factors are specificity, negotiation, and the parties' relative sophistication."
+      directAnswer="Non-reliance and disclaimer clauses are not automatically enforceable against DTPA claims. Texas courts scrutinize these clauses carefully, and general boilerplate disclaimers typically cannot bar a consumer's DTPA rights. However, such clauses may provide a defense in limited circumstances, particularly when sophisticated parties disclaim specific representations in an arm's-length transaction. The key factors are specificity, negotiation, and the parties' relative sophistication."
       rule={[
-        "Tex. Bus. & Com. Code § 17.42 generally prohibits waiver of DTPA rights, making broad disclaimer clauses unenforceable.",
+        "Tex. Bus. & Com. Code § 17.42 makes a waiver of DTPA rights void unless it meets strict requirements, including a signed writing, independent legal counsel, and a conspicuous 'Waiver of Consumer Rights' heading.",
         "Specific, negotiated disclaimers of particular representations may be enforceable under the Forest Oil analysis.",
         "Courts apply a multi-factor test considering: (1) clear and unequivocal disclaimer language, (2) the parties' sophistication, (3) whether the terms were negotiated, and (4) whether the disclaimer addresses the specific representation at issue.",
         "A generic 'no representations' clause is typically insufficient to defeat a DTPA claim.",
