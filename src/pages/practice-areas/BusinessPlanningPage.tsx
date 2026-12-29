@@ -138,8 +138,6 @@ const BusinessPlanningPage = () => {
       <IntakeSchedulerDialog
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
-        calLink="team/the-woodlands-law-firm"
-        calNamespace="business-planning"
       />
     </>
   );

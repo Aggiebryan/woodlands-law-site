@@ -140,8 +140,6 @@ const CivilLitigationPage = () => {
       <IntakeSchedulerDialog
         open={formOpen}
         onOpenChange={setFormOpen}
-        calLink="team/the-woodlands-law-firm"
-        calNamespace="civil-litigation"
       />
     </>
   );
