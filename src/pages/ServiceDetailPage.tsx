@@ -297,65 +297,15 @@ const ServiceDetailPage = () => {
                 Discuss Your {service.title} Needs
               </h2>
               <p className="text-center text-gray-600 mb-6">
-                Complete the form below to request a consultation with our attorneys.
+                Request a consultation with our attorneys on our scheduling page.
               </p>
               
               <ConsultationFees />
-              <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label htmlFor="firstName" className="text-sm font-medium text-gray-700">First Name</label>
-                  <input
-                    type="text"
-                    id="firstName"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-law-purple"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label htmlFor="lastName" className="text-sm font-medium text-gray-700">Last Name</label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-law-purple"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-gray-700">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-law-purple"
-                  />
-                </div>
-                
-                <div className="space-y-2">
-                  <label htmlFor="phone" className="text-sm font-medium text-gray-700">Phone</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-law-purple"
-                  />
-                </div>
-                
-                <div className="space-y-2 md:col-span-2">
-                  <label htmlFor="message" className="text-sm font-medium text-gray-700">Your Situation</label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-law-purple"
-                  ></textarea>
-                </div>
-                
-                <div className="md:col-span-2 text-center">
-                  <button 
-                    type="submit"
-                    className="btn-gold-metallic py-3 px-8 rounded inline-block"
-                  >
-                    Request Consultation
-                  </button>
-                </div>
-              </form>
+              <div className="text-center">
+                <Link to="/schedule" className="btn-gold-metallic py-3 px-8 rounded inline-block">
+                  Request Consultation
+                </Link>
+              </div>
             </div>
             
             <div className="mt-12 text-center">
