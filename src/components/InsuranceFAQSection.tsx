@@ -14,7 +14,7 @@ const faqItems = [
   },
   {
     question: "How long do I have to file a lawsuit against my insurance company in Texas?",
-    answer: "In Texas, most insurance policy disputes are subject to a 2-year statute of limitations from the date your claim was denied. Some policies may contractually shorten this period. It's crucial to consult with an attorney promptly after a denial to protect your rights."
+    answer: "It depends on the claim and the policy. A breach of contract claim generally carries a four-year period, but many policies shorten it, and Texas law does not allow a policy to set a period shorter than two years. Claims under Chapter 541 of the Insurance Code must generally be filed within two years of the unfair act or its discovery. Talk with an attorney promptly after a denial."
   },
   {
     question: "What is insurance 'bad faith' and how do I know if it applies to my case?",
@@ -22,11 +22,11 @@ const faqItems = [
   },
   {
     question: "What damages can I recover in an insurance dispute case?",
-    answer: "You may be entitled to the policy benefits wrongfully denied, plus additional damages including statutory interest (18% in some cases), attorney's fees, court costs, and potentially up to three times your actual damages if willful violations are proven."
+    answer: "Depending on the facts, you may recover policy benefits owed, statutory interest, attorney's fees, and court costs. If the insurer knowingly violated Chapter 541 of the Insurance Code, the trier of fact may award up to three times actual damages."
   },
   {
     question: "Do I need to hire an attorney for my insurance claim dispute?",
-    answer: "While you can attempt to resolve disputes directly with your insurer, having experienced legal representation often leads to significantly better outcomes. Insurance companies have teams of lawyers protecting their interests, and having your own attorney levels the playing field."
+    answer: "No. You can try to resolve the dispute directly with your insurer. An attorney can read the policy, identify deadlines, and evaluate whether the insurer's reasons hold up. No particular outcome is guaranteed."
   },
   {
     question: "How much does it cost to hire an insurance litigation attorney?",
@@ -38,15 +38,15 @@ const faqItems = [
   },
   {
     question: "The insurance company is offering a settlement. Should I accept it?",
-    answer: "Before accepting any settlement offer, it's advisable to have an attorney review your policy and the full extent of your damages. Initial offers are often significantly lower than what you may be entitled to receive."
+    answer: "Have an attorney review the offer, your policy, and the full extent of your damages before you sign. A settlement usually includes a release that ends the claim."
   },
   {
     question: "What is the Texas Prompt Payment of Claims Act?",
-    answer: "This law (Chapter 542 of the Texas Insurance Code) requires insurers to acknowledge, investigate, and pay or deny claims within specific timeframes. If they fail to do so, they may owe statutory interest (18% annually) and attorney's fees in addition to the claim amount."
+    answer: "This law (Chapter 542 of the Texas Insurance Code) requires insurers to acknowledge, investigate, and pay or deny claims within specific timeframes. If they fail to do so, they may owe statutory interest and attorney's fees in addition to the claim amount. The rate is 18% a year for most claims. For weather-related property claims under Chapter 542A, it is five percentage points above the judgment interest rate."
   },
   {
     question: "Can you help with an insurance claim that was denied several months ago?",
-    answer: "Yes, as long as the statute of limitations hasn't expired. In Texas, you typically have two years from the date of denial to file a lawsuit, though this period can be modified by your policy. Contact us for a case evaluation as soon as possible."
+    answer: "Yes, if the time to file suit has not expired. Some claims expire in two years, and your policy may shorten the four-year period for a contract claim. Contact us as soon as possible so we can check your dates."
   }
 ];
 

@@ -23,7 +23,7 @@ export default function AsIsClausePage() {
       damages={[
         "An enforceable as-is agreement may defeat the affected claims entirely; it does not guarantee an alternative contract recovery.",
         "If a claim survives, the consumer must still prove its elements, causation, and recoverable damages.",
-        "DTPA enhanced damages require the statutory mental-state findings; attorney’s fees require a qualifying recovery.",
+        "Enhanced DTPA damages require a finding of knowing or intentional conduct. Attorney’s fees require that the consumer prevail.",
       ]}
       related={[
         { title: "Can a merger clause defeat a DTPA claim?", to: "/texas-dtpa/merger-integration-clause" },

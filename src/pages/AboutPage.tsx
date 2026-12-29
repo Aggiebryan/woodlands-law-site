@@ -11,7 +11,7 @@ const AboutPage = () => {
   return <div className="pt-20">
       <Helmet>
         <title>About Woodlands Law</title>
-        <meta name="description" content="Learn about Woodlands Law — our founding, legal philosophy, and commitment to providing aggressive, personalized legal representation throughout Texas." />
+        <meta name="description" content="Woodlands Law represents individuals, families, and businesses across Texas in litigation, insurance disputes, business planning, and estate planning." />
       </Helmet>
       {/* Page Header */}
       <div className="relative bg-law-purple py-16">
@@ -32,11 +32,11 @@ const AboutPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-16">
             <div>
               <p className="text-gray-600 mb-6 text-justify">
-                At Woodlands Law, we provide focused, results-driven legal representation for individuals, families, and businesses throughout Texas. Our attorneys bring decades of combined experience across multiple practice areas, offering the skill and sophistication of larger firms with the personalized attention and accessibility of a local practice. From high-stakes litigation to comprehensive estate and business planning, we stand beside our clients at every critical legal moment.
+                Woodlands Law represents individuals, families, and businesses throughout Texas. Our attorneys handle lawsuits, insurance disputes, business planning, and estate planning from our office in The Woodlands. You work directly with your attorney.
               </p>
-              <h2 className="text-2xl font-serif text-law-purple mb-4">Our Legacy of Protection and Advocacy</h2>
+              <h2 className="text-2xl font-serif text-law-purple mb-4">Who We Are</h2>
               <p className="text-gray-600 mb-6 text-justify">
-                Founded on the belief that every client deserves both aggressive representation and thoughtful counsel, Woodlands Law blends civil litigation, insurance disputes, personal injury claims, business planning, and estate planning into a full-service approach to legal protection. Our diverse practice allows us to deliver tailored strategies that protect clients' rights today and preserve what they've built for tomorrow.
+                Some clients come to us with a dispute already underway. Others want documents that will keep one from starting. We do both kinds of work, and we tell clients plainly what the law allows and what it will take to pursue it.
               </p>
             </div>
             <div>
@@ -45,9 +45,9 @@ const AboutPage = () => {
           </div>
           
           <div className="mb-16">
-            <h2 className="text-2xl font-serif text-law-purple mb-4">Litigation with Purpose</h2>
+            <h2 className="text-2xl font-serif text-law-purple mb-4">Litigation</h2>
             <p className="text-gray-600 mb-6 text-justify">
-              Our litigation team is known for its determined, client-focused advocacy in complex civil disputes. Whether representing victims of negligence, businesses facing unfair practices, or individuals denied rightful insurance claims, we work tirelessly to hold wrongdoers accountable and pursue the justice our clients deserve. Our attorneys handle matters including:
+              We represent injured people, policyholders, consumers, and businesses in civil disputes. We start with the documents and the evidence, then explain what they support. Our attorneys handle matters including:
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
               <li className="flex items-center">
@@ -68,14 +68,14 @@ const AboutPage = () => {
               </li>
             </ul>
             <p className="text-gray-600">
-              We approach each case with precision, urgency, and a commitment to achieving meaningful results.
+              We prepare each case as though it may be tried.
             </p>
           </div>
 
           <div className="mb-16">
-            <h2 className="text-2xl font-serif text-law-purple mb-4">Strategic Business Planning</h2>
+            <h2 className="text-2xl font-serif text-law-purple mb-4">Business Planning</h2>
             <p className="text-gray-600 mb-6 text-justify">
-              Every business, whether new or established, needs a legal foundation that supports growth, limits liability, and protects owners from future disputes. Woodlands Law works with entrepreneurs, business owners, and investors to develop clear, customized business strategies and legal structures. Our services include:
+              Every business needs documents that say who owns what, who decides, and what happens when an owner leaves. Woodlands Law works with entrepreneurs, business owners, and investors to form companies and draft the agreements that run them. Our services include:
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
               <li className="flex items-center">
@@ -96,14 +96,14 @@ const AboutPage = () => {
               </li>
             </ul>
             <p className="text-gray-600">
-              Our attorneys provide business owners with the guidance they need to make sound decisions, protect their operations, and plan for long-term success.
+              We review those agreements again when owners join, leave, or sell.
             </p>
           </div>
 
           <div className="mb-16">
             <h2 className="text-2xl font-serif text-law-purple mb-4">Estate Planning and Probate</h2>
             <p className="text-gray-600 mb-6">
-              Protecting your legacy starts with a plan. At Woodlands Law, we help families and individuals secure their future through personalized estate planning and probate services. Whether you are planning for young children, retirement, or complex business succession, we deliver clear and customized solutions that provide peace of mind. Our services include:
+              An estate plan decides who receives what you own and who makes decisions if you cannot. We prepare estate plans and handle probate for Texas families, including parents of young children, retirees, and business owners. Our services include:
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
               <li className="flex items-center">
@@ -128,21 +128,21 @@ const AboutPage = () => {
               </li>
             </ul>
             <p className="text-gray-600">
-              We take the time to understand your family, your assets, and your goals—crafting plans that are designed to work when your loved ones need them most.
+              We ask about your family, your property, and your goals before we draft anything.
             </p>
           </div>
 
           <div className="mb-16">
-            <h2 className="text-2xl font-serif text-law-purple mb-4">The Full-Service Advantage</h2>
+            <h2 className="text-2xl font-serif text-law-purple mb-4">How the Work Fits Together</h2>
             <p className="text-gray-600 text-justify">
-              Because our attorneys work across litigation, insurance disputes, business law, and estate matters, we offer clients strategic advantages that single-focus firms cannot. Our litigation experience informs the drafting of stronger estate and business documents, while our planning clients benefit from proactive measures designed to avoid future disputes. This integrated approach allows us to deliver solutions that are both comprehensive and preventive.
+              Our attorneys handle litigation, insurance disputes, business law, and estate matters. We have seen how vague contracts and incomplete estate plans end up in court, and we draft with those disputes in mind.
             </p>
           </div>
 
           <div className="mb-16">
             <h2 className="text-2xl font-serif text-law-purple mb-4">Our Commitment to Clients</h2>
             <p className="text-gray-600 mb-6">
-              At Woodlands Law, we are more than attorneys—we are trusted advisors dedicated to your success, security, and peace of mind. We are committed to:
+              When you hire Woodlands Law, you can expect us to focus on:
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
               <li className="flex items-center">
@@ -171,7 +171,7 @@ const AboutPage = () => {
           <div className="mb-16">
             <h2 className="text-2xl font-serif text-law-purple mb-4">Let's Protect What Matters Most</h2>
             <p className="text-gray-600 mb-8">
-              Whether you are facing a legal dispute, planning for your family's future, or protecting your business, Woodlands Law is ready to serve as your trusted legal partner. Contact us today to schedule a consultation.
+              Contact us to schedule a consultation about a legal dispute, an estate plan, or your business.
             </p>
             <Link to="/contact" className="bg-law-purple hover:bg-law-purple-light text-white font-medium py-3 px-8 rounded transition-colors inline-block">
               Request a Consultation

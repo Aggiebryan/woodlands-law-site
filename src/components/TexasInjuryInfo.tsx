@@ -29,7 +29,7 @@ const TexasInjuryInfo = () => {
                     <li>Insurance companies often try to shift blame to minimize their payout</li>
                   </ul>
                   <p className="mt-4">
-                    Our attorneys are experienced in countering comparative negligence arguments and preserving your right to fair compensation.
+                    We gather the evidence on fault early, because each side's percentage affects what you can recover.
                   </p>
                 </AccordionContent>
               </AccordionItem>
@@ -50,7 +50,7 @@ const TexasInjuryInfo = () => {
                     <li><strong>Discovery rule</strong> may apply when injuries aren't immediately apparent</li>
                   </ul>
                   <p className="mt-4">
-                    Missing these deadlines can permanently bar your right to compensation, which is why contacting an attorney promptly is crucial.
+                    Missing these deadlines can permanently bar your right to compensation, so talk with an attorney promptly.
                   </p>
                 </AccordionContent>
               </AccordionItem>
@@ -66,8 +66,8 @@ const TexasInjuryInfo = () => {
                   <ul className="list-disc pl-6 space-y-2">
                     <li><strong>No caps</strong> on economic damages in most personal injury cases</li>
                     <li><strong>No caps</strong> on non-economic damages in most personal injury cases</li>
-                    <li><strong>Medical malpractice cases</strong> are capped at $250,000 for non-economic damages against doctors/providers</li>
-                    <li><strong>Claims against government entities</strong> are capped at $250,000-$300,000 depending on the entity</li>
+                    <li><strong>Health care liability claims</strong> have caps on non-economic damages: $250,000 against physicians and other individual providers, and $250,000 per health care institution, up to $500,000 for all institutions</li>
+                    <li><strong>Claims against government entities</strong> are capped under the Texas Tort Claims Act. For injury or death, the limits are $250,000 per person and $500,000 per occurrence for the state and cities, and $100,000 per person and $300,000 per occurrence for most other local governments</li>
                     <li><strong>Punitive damages</strong> are limited to the greater of: (1) $200,000 or (2) two times economic damages plus non-economic damages up to $750,000</li>
                   </ul>
                 </AccordionContent>
@@ -110,14 +110,14 @@ const TexasInjuryInfo = () => {
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-600">
                   <p className="mb-4">
-                    Texas Supreme Court decisions have impacted personal injury law:
+                    These Texas Supreme Court decisions affect personal injury cases:
                   </p>
                   <ul className="list-disc pl-6 space-y-2">
-                    <li><strong>In re K&amp;L Auto Crushers, LLC, 627 S.W.3d 239, 249–53 (Tex. 2021) (orig. proceeding)</strong> — Permitted relevant, proportionate discovery of medical-provider billing rates and practices bearing on the reasonableness of claimed expenses.</li>
-                    <li><strong>Tarrant County v. Bonner, 574 S.W.3d 893, 897–902 (Tex. 2019)</strong> — Applied statutory protection for a county concerning an inmate’s injury during medical treatment, including the heightened culpability standard under Texas Government Code section 497.096.</li>
+                    <li><strong><em>In re K&amp;L Auto Crushers, LLC</em>, 627 S.W.3d 239, 249–53 (Tex. 2021) (orig. proceeding)</strong>. Permitted relevant, proportionate discovery of medical-provider billing rates and practices bearing on the reasonableness of claimed expenses.</li>
+                    <li><strong><em>Tarrant County v. Bonner</em>, 574 S.W.3d 893, 897–902 (Tex. 2019)</strong>. Applied statutory protection for a county concerning an inmate’s injury during medical treatment, including the heightened culpability standard under Texas Government Code section 497.096.</li>
                   </ul>
                   <p className="mt-4">
-                    Our attorneys stay current with evolving case law to provide the most effective representation for your specific circumstances.
+                    How these decisions apply depends on the facts of your case.
                   </p>
                 </AccordionContent>
               </AccordionItem>
@@ -136,28 +136,12 @@ const TexasInjuryInfo = () => {
                     <li><strong>Federal Courts</strong> - Southern District of Texas</li>
                   </ul>
                   <p className="mt-4">
-                    Our attorneys have extensive experience in these local courts and understand the specific procedures, judges, and local rules that can impact your case.
+                    Each court has its own local rules and procedures, and we check them for every case we file.
                   </p>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
           </div>
-        </div>
-        
-        <div className="mt-10 text-center">
-          <a
-            href="/images/d2d3dd5c-4df2-4af8-8fd5-95612381080d.png"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-law-purple hover:text-law-purple-light"
-          >
-            <span className="mr-2">Download Our Texas Personal Injury Guide</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-          </a>
         </div>
       </div>
     </section>

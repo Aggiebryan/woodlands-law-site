@@ -16,7 +16,7 @@ const TrustsPage = () => {
             <h1 className="text-4xl md:text-5xl font-serif font-medium text-white mb-6">Trust Services</h1>
             <div className="gold-underline mx-auto mb-6"></div>
             <p className="text-white/80 text-lg md:text-xl">
-              Expert guidance in creating and administering trusts to protect your assets and secure your legacy.
+              Creating and administering trusts for Texas families.
             </p>
           </div>
         </div>
@@ -33,10 +33,7 @@ const TrustsPage = () => {
             <p className="text-gray-700 mb-6">
               A trust is a legal arrangement where one party, known as the trustor or grantor, 
               gives another party, the trustee, the right to hold title to property or assets for 
-              the benefit of a third party, the beneficiary. Trusts are established to provide legal 
-              protection for the trustor's assets, to ensure those assets are distributed according 
-              to the trustor's wishes, and to save time, reduce paperwork, and, in some cases, avoid 
-              or reduce inheritance or estate taxes.
+              the benefit of a third party, the beneficiary. People use trusts to control how and when property is distributed, to avoid probate, and, in some cases, to reduce federal estate taxes.
             </p>
 
             <div className="bg-law-gray-light p-6 rounded-lg mb-10">
@@ -45,11 +42,11 @@ const TrustsPage = () => {
               </h3>
               
               <ul className="list-disc pl-5 space-y-2 text-gray-700">
-                <li>Avoids probate, keeping the transfer of assets private</li>
+                <li>Avoids probate for assets properly transferred to the trust and keeps their distribution private</li>
                 <li>Provides protection against incapacity</li>
                 <li>Offers control over asset distribution</li>
-                <li>May reduce estate taxes</li>
-                <li>Protects assets from creditors</li>
+                <li>May reduce estate taxes, depending on the type of trust</li>
+                <li>Can protect a beneficiary's inheritance from the beneficiary's creditors</li>
                 <li>Can provide for minor children or family members with special needs</li>
               </ul>
             </div>
@@ -66,7 +63,7 @@ const TrustsPage = () => {
               
               <TrustType 
                 title="Irrevocable Trusts" 
-                description="Once established, these trusts cannot be altered, offering strong asset protection and potential tax benefits." 
+                description="You generally cannot change or revoke these trusts on your own after signing. They can offer asset protection and tax benefits, depending on their terms." 
               />
               
               <TrustType 
@@ -81,7 +78,7 @@ const TrustsPage = () => {
               
               <TrustType 
                 title="Asset Protection Trusts" 
-                description="Structured to protect your assets from future creditors, lawsuits, or judgments." 
+                description="Structured to protect assets you leave to others. Texas law generally does not let you shield your own assets from creditors by placing them in a trust for your own benefit." 
               />
               
               <TrustType 
@@ -96,7 +93,7 @@ const TrustsPage = () => {
             
             <p className="text-gray-700 mb-8">
               After a trust is established, it must be properly administered. Our attorneys provide 
-              comprehensive trust administration services, including:
+              trust administration services, including:
             </p>
 
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
@@ -115,7 +112,7 @@ const TrustsPage = () => {
               </h3>
               
               <p className="text-white/80 mb-6">
-                Request a consultation with one of our experienced trust attorneys to discuss your specific needs.
+                Request a consultation with one of our attorneys to discuss your needs.
               </p>
               
               <Link 

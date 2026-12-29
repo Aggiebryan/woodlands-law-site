@@ -6,7 +6,7 @@ export default function OverchargingUnperformedWorkPage() {
       title="Can service providers violate the Texas DTPA by overcharging or billing for unperformed work?"
       directAnswer="Yes. Billing for services not actually performed, charging for parts not installed, or significantly overcharging beyond the agreed price can constitute deceptive trade practices under Texas law. These practices may violate DTPA provisions prohibiting false or misleading statements, failure to disclose material information, and unconscionable conduct. Intentional overbilling schemes may also support claims for additional damages."
       rule={[
-        "Tex. Bus. & Com. Code § 17.46(b)(5) prohibits misrepresenting the characteristics of goods or services.",
+        "Tex. Bus. & Com. Code § 17.46(b)(5) prohibits misrepresenting the characteristics of goods or services. Section 17.46(b)(22) prohibits representing that work was performed or parts replaced when they were not.",
         "Charging for services not performed is a misrepresentation of what was provided.",
         "§ 17.50(a)(3) allows claims for unconscionable actions that take advantage of consumers.",
         "Intentional or knowing conduct can trigger additional damages under § 17.50(b).",
@@ -15,7 +15,7 @@ export default function OverchargingUnperformedWorkPage() {
         "The consumer hired the service provider for goods or services.",
         "The service provider billed for work not performed or parts not installed.",
         "The billing was false, misleading, or unconscionable.",
-        "The consumer paid the inflated or fraudulent charges.",
+        "The consumer paid for work that was not performed or was misrepresented.",
         "The consumer suffered economic damages as a result.",
       ]}
       defenses={[

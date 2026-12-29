@@ -53,7 +53,7 @@ const DTPAPage = () => {
     },
     {
       title: "Statutory Damages Recovery",
-      description: "Pursuing treble damages and attorney's fees",
+      description: "Pursuing enhanced damages and attorney's fees where the statute allows them",
     },
   ];
 
@@ -87,22 +87,22 @@ const DTPAPage = () => {
     {
       question: "What damages can I recover in a DTPA case?",
       answer:
-        "Under the DTPA, a prevailing consumer may recover economic damages (actual losses). If the defendant’s conduct was committed knowingly, the court may award up to three times the consumer’s economic damages. In that circumstance, the consumer may also recover damages for mental anguish. The statute further authorizes recovery of court costs and reasonable and necessary attorney’s fees for a prevailing consumer, and the court may grant injunctive relief to prevent or restrain the deceptive practice. See Tex. Bus. & Com. Code § 17.50.",
+        "Under the DTPA, a prevailing consumer may recover economic damages (actual losses). If the defendant acted knowingly, the consumer may also recover mental anguish damages, and the trier of fact may award up to three times economic damages. If the defendant acted intentionally, the cap is three times economic and mental anguish damages combined. The statute further authorizes recovery of court costs and reasonable and necessary attorney’s fees for a prevailing consumer, and the court may grant injunctive relief to prevent or restrain the deceptive practice. See Tex. Bus. & Com. Code § 17.50.",
     },
     {
       question: "How long do I have to file a DTPA claim in Texas?",
       answer:
-        "The statute of limitations for most DTPA claims in Texas is two years from the date you discovered or should have discovered the deceptive act or practice. There is also a separate provision requiring that the action be brought within two years after the consumer discovered or should have discovered the occurrence of the false, misleading, or deceptive act or practice. Additionally, the DTPA has a specific notice requirement - you must provide written notice to the defendant at least 60 days before filing suit, giving them an opportunity to settle.",
+        "Two years from the date the deceptive act occurred, or two years from the date you discovered it or should have discovered it through reasonable diligence. A court may extend that period by 180 days if the defendant knowingly acted solely to induce you to delay filing. The DTPA also generally requires written notice to the defendant at least 60 days before filing suit. See Tex. Bus. & Com. Code §§ 17.505, 17.565.",
     },
     {
       question: "Can businesses sue under the Texas DTPA?",
       answer:
-        "While the DTPA was primarily designed to protect individual consumers, certain businesses can qualify as 'consumers' under the statute if they meet specific criteria. Generally, a business can be a consumer if it has assets of less than $25 million and sought or acquired goods or services by purchase or lease. There are exceptions and limitations to business claims, making it important to consult with an attorney experienced in DTPA matters to determine eligibility.",
+        "While the DTPA was primarily designed to protect individual consumers, certain businesses can qualify as 'consumers' under the statute if they meet specific criteria. A business can be a consumer if it sought or acquired goods or services by purchase or lease, has assets of less than $25 million, and is not owned or controlled by an entity with assets of $25 million or more. The DTPA also excludes certain large transactions. See Tex. Bus. & Com. Code §§ 17.45(4), 17.49(f)–(g).",
     },
     {
       question: "What is the pre-suit notice requirement for DTPA claims?",
       answer:
-        "The DTPA requires that at least 60 days before filing a lawsuit, the consumer must provide written notice to the potential defendant. This notice must describe the specific complaint in reasonable detail and the amount of economic damages, damages for mental anguish, and attorney's fees being sought. The defendant then has an opportunity to settle by making a written settlement offer. This requirement is designed to encourage pre-suit settlements, and failure to comply can limit the damages recoverable.",
+        "The DTPA requires that at least 60 days before filing a lawsuit, the consumer must provide written notice to the potential defendant. This notice must describe the specific complaint in reasonable detail and the amount of economic damages, damages for mental anguish, and expenses, including attorney's fees, being sought. The defendant then has an opportunity to settle by making a written settlement offer. A defendant who did not receive notice may ask the court to abate, or pause, the suit until 60 days after proper notice is served. Notice is excused when filing is necessary to beat the limitations deadline or when the claim is a counterclaim. See Tex. Bus. & Com. Code § 17.505.",
     },
   ];
 
@@ -112,7 +112,7 @@ const DTPAPage = () => {
         <title>Texas DTPA Lawyer | Deceptive Trade Practices Act Claims</title>
         <meta
           name="description"
-          content="Deceived by a business? Our Texas DTPA attorneys help consumers recover economic damages, treble damages, and attorney's fees for false and deceptive business practices."
+          content="Deceived by a business? Our Texas attorneys represent consumers in DTPA claims over false, misleading, and deceptive business practices."
         />
         {/* Schema markup for attorney services */}
         <script type="application/ld+json">
@@ -122,7 +122,7 @@ const DTPAPage = () => {
               "@type": "Service",
               "provider": { "@id": "https://woodlands.law/#firm" },
               "name": "Woodlands Law - DTPA",
-              "description": "Texas Deceptive Trade Practices Act attorneys protecting consumers and businesses against deceptive and fraudulent practices.",
+              "description": "Texas Deceptive Trade Practices Act attorneys representing consumers and businesses in claims over deceptive business practices.",
               "areaServed": ["The Woodlands", "Houston", "Montgomery County", "Harris County", "Texas"],
               "serviceType": "Consumer Protection Law"
             }
@@ -138,14 +138,10 @@ const DTPAPage = () => {
             <p>
               The Texas Deceptive Trade Practices–Consumer Protection Act allows consumers to recover damages for false,
               misleading, or deceptive business practices. The statute applies to a wide range of transactions,
-              including insurance claims, construction services, automobile sales, and consumer purchases. In cases
-              involving knowing or intentional conduct, Texas law allows enhanced damages and recovery of attorney’s
-              fees.
+              including insurance claims, construction services, automobile sales, and consumer purchases. A consumer who prevails recovers reasonable and necessary attorney’s fees, and knowing or intentional conduct can support enhanced damages.
             </p>
             <p>
-              We help consumers and businesses fight back against deceptive, misleading, and fraudulent business
-              practices. We handle Texas DTPA cases and know how to
-              pursue or defend these claims.
+              We represent consumers and qualifying businesses harmed by false or misleading business practices, and we defend businesses accused of them.
             </p>
           </>
         }
@@ -168,10 +164,7 @@ const DTPAPage = () => {
 
             <p>
               To bring a DTPA claim, a claimant must generally qualify as a “consumer” under the statute and show that a
-              deceptive act was a producing cause of economic damages. Intent to deceive is not required to establish
-              liability, although a defendant’s knowledge or intent may affect the damages available. In cases involving
-              knowing or intentional conduct, Texas law permits enhanced damages and recovery of reasonable attorney’s
-              fees.
+              deceptive act was a producing cause of economic damages. A claim based on the statute’s list of deceptive acts also requires that the consumer relied on the act. Intent to deceive is generally not required to establish liability, although a defendant’s knowledge or intent may affect the damages available. A consumer who prevails recovers reasonable and necessary attorney’s fees, and knowing or intentional conduct can support enhanced damages.
             </p>
 
             <p>
@@ -677,8 +670,7 @@ const DTPAPage = () => {
             <h2 className="text-3xl font-serif text-law-purple mb-4">DTPA Damages & Recovery</h2>
             <div className="gold-underline mx-auto"></div>
             <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
-              The Texas Deceptive Trade Practices Act provides powerful remedies for consumers, potentially allowing for
-              recovery far beyond actual damages in cases of knowing or intentional violations.
+              What a consumer can recover depends on the proof of loss and on whether the violation was knowing or intentional. See Tex. Bus. & Com. Code § 17.50.
             </p>
           </div>
 
@@ -705,9 +697,8 @@ const DTPAPage = () => {
               <div className="p-6">
                 <ul className="list-disc pl-6 space-y-2 text-gray-600">
                   <li>Up to 3x economic damages for knowing violations</li>
-                  <li>Up to 3x economic damages for intentional violations</li>
-                  <li>Applies to first $250,000 of damages</li>
-                  <li>Powerful deterrent</li>
+                  <li>Up to 3x economic and mental anguish damages for intentional violations</li>
+                  <li>Discretionary, not automatic</li>
                 </ul>
               </div>
             </div>
@@ -718,10 +709,9 @@ const DTPAPage = () => {
               </div>
               <div className="p-6">
                 <ul className="list-disc pl-6 space-y-2 text-gray-600">
-                  <li>Available for knowing violations</li>
+                  <li>Available for knowing or intentional violations</li>
                   <li>Compensates for emotional distress</li>
-                  <li>Must show substantial disruption</li>
-                  <li>No statutory cap</li>
+                  <li>Requires proof of more than ordinary worry or anger</li>
                 </ul>
               </div>
             </div>
@@ -733,9 +723,7 @@ const DTPAPage = () => {
               <div className="p-6">
                 <ul className="list-disc pl-6 space-y-2 text-gray-600">
                   <li>Available to prevailing consumers</li>
-                  <li>Makes pursuing claims economically feasible</li>
-                  <li>Based on reasonable hours</li>
-                  <li>Encourages businesses to settle valid claims</li>
+                  <li>Must be reasonable and necessary</li> <li>Can be limited by a rejected settlement offer</li> <li>A defendant can recover fees if the claim was groundless or brought in bad faith</li>
                 </ul>
               </div>
             </div>
@@ -749,8 +737,7 @@ const DTPAPage = () => {
             Have You Been a Victim of Deceptive Business Practices?
           </h2>
           <p className="text-white/90 mb-8 max-w-2xl mx-auto">
-            Our experienced Texas DTPA attorneys will review your potential claim and provide clear guidance on your
-            legal options during a comprehensive, confidential consultation.
+            We will review what you were told, what you signed and what you received, then explain your options in a consultation.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button onClick={handleOpenForm} className="btn-gold-metallic py-3 px-8 rounded">

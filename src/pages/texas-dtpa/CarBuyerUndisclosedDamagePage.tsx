@@ -4,10 +4,10 @@ export default function CarBuyerUndisclosedDamagePage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can a car buyer sue under the Texas DTPA for undisclosed vehicle damage or history?"
-      directAnswer="Yes. Texas law requires dealers to disclose material facts about a vehicle's condition and history. If a dealer fails to disclose prior accident damage, flood damage, salvage title status, odometer rollback, or other material defects—or affirmatively misrepresents the vehicle's condition—a car buyer may have a valid DTPA claim. The failure to disclose known material facts that would affect the buyer's decision is a classic DTPA violation."
+      directAnswer="Yes, if the seller knew about the problem and withheld it to induce the sale. A buyer may have a DTPA claim when a dealer conceals known accident damage, flood damage, salvage title status, or an odometer rollback, or misrepresents the vehicle's condition. The buyer must show that the buyer would not have gone through with the purchase had the information been disclosed."
       rule={[
-        "Tex. Bus. & Com. Code § 17.46(b)(24) prohibits failure to disclose material information known to the seller.",
-        "Sellers must disclose known defects that would affect the buyer's decision.",
+        "Tex. Bus. & Com. Code § 17.46(b)(24) prohibits failing to disclose information known at the time of the transaction if the failure was intended to induce a transaction the consumer would not have entered had the information been disclosed.",
+        "A seller who did not know of the defect is not liable for failing to disclose it.",
         "Affirmative misrepresentations about vehicle condition violate § 17.46(b)(5) and (7).",
         "Odometer fraud is separately actionable under federal and state law.",
       ]}

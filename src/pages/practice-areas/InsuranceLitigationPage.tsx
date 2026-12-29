@@ -82,12 +82,12 @@ const InsuranceLitigationPage = () => {
     {
       question: "What is insurance bad faith?",
       answer:
-        "Insurance bad faith occurs when an insurance company unreasonably denies, delays, or underpays a valid claim. This can include failing to properly investigate claims, misrepresenting policy provisions, or making unreasonably low settlement offers. If proven, bad faith claims can result in additional damages beyond the policy limits.",
+        "Insurance bad faith occurs when an insurance company unreasonably denies, delays, or underpays a valid claim. This can include failing to properly investigate claims, misrepresenting policy provisions, or making unreasonably low settlement offers. If proven, a bad faith claim can support damages in addition to the policy benefits.",
     },
     {
       question: "How long does an insurance company have to settle a claim in Texas?",
       answer:
-        "Under Texas law, an insurer must acknowledge receipt of a claim within 15 business days, commence its investigation within that same 15-business-day period, and accept or reject the claim within 45 business days, unless a statutory extension applies. These deadlines are measured in business days as defined by the Texas Department of Insurance, not calendar days. An insurer’s failure to comply with these statutory timeframes may constitute a violation of the Texas Insurance Code.",
+        "Chapter 542 of the Texas Insurance Code sets several deadlines. An insurer must acknowledge the claim, begin its investigation, and request the items it needs by the 15th day after it receives notice. It must accept or reject the claim in writing by the 15th business day after it receives those items. If it explains in writing why it needs more time, it must decide by the 45th day after that notice. After it notifies you that it will pay, it has five business days to do so. Different deadlines apply to surplus lines insurers, suspected arson, and some disasters. See Tex. Ins. Code §§ 542.055–.059.",
     },
   ];
 
@@ -97,7 +97,7 @@ const InsuranceLitigationPage = () => {
         <title>Insurance Litigation Lawyer in The Woodlands, TX</title>
         <meta
           name="description"
-          content="Insurance company denied or underpaid your claim? Our Texas insurance litigation attorneys fight for policyholders under Insurance Code Chapters 541 & 542. Call today."
+          content="Insurance company denied or underpaid your claim? Our Texas insurance litigation attorneys represent policyholders under Insurance Code Chapters 541 & 542. Call today."
         />
         <script type="application/ld+json">
           {`
@@ -124,7 +124,7 @@ const InsuranceLitigationPage = () => {
       />
 
       <PracticeAreaContent
-        overview="Woodlands Law represents policyholders in disputes with insurance companies throughout Texas. We help clients pursue what they are owed under their policies when an insurer wrongfully denies, delays or underpays a claim. We understand the complex language of insurance policies and the tactics insurers use to minimize payments, and we use this knowledge to advocate effectively for our clients."
+        overview="Woodlands Law represents policyholders in disputes with insurance companies throughout Texas. We help clients pursue what they are owed under their policies when an insurer denies, delays or underpays a covered claim. We read the policy, the denial letter, and the claim file, and we test the insurer’s reasons against all three."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}
@@ -145,10 +145,9 @@ const InsuranceLitigationPage = () => {
 
       <section className="bg-law-purple py-16 text-center">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-serif text-white mb-6">Ready to Fight Your Insurance Claim Denial?</h2>
+          <h2 className="text-3xl font-serif text-white mb-6">Ready to Dispute Your Insurance Claim Denial?</h2>
           <p className="text-white/90 mb-8 max-w-2xl mx-auto">
-            Don't let insurance companies deny you the coverage you paid for. Our experienced Texas insurance litigation
-            attorneys are ready to review your case.
+            Our Texas insurance litigation attorneys can review your policy, the denial letter, and your deadlines.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <button

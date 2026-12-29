@@ -22,7 +22,7 @@ const EstatePlanningLifeStages = () => {
       priorities: [
         "Reviewing and updating existing estate plans",
         "Incorporating business succession planning",
-        "Maximizing retirement account strategies",
+        "Retirement account beneficiary planning",
         "Implementing college funding plans",
         "Considering long-term care insurance"
       ]
@@ -60,7 +60,7 @@ const EstatePlanningLifeStages = () => {
           </h2>
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
-            Your estate planning needs evolve throughout your life. We provide tailored guidance 
+            Your estate planning needs evolve throughout your life. We provide guidance 
             for each stage of your journey to ensure your plan grows and adapts with you.
           </p>
         </div>

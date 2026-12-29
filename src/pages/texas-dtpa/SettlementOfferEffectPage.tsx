@@ -4,28 +4,28 @@ export default function SettlementOfferEffectPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="How does a settlement offer affect a Texas DTPA claim?"
-      directAnswer="Settlement offers have significant effects on Texas DTPA claims. If a defendant makes a written settlement offer during the 60-day pre-suit notice period and the consumer rejects it, the consumer's damages may be limited if they recover less at trial than the offer. A reasonable settlement offer that is rejected can reduce or eliminate the consumer's recovery of enhanced damages and attorney's fees."
+      directAnswer="Settlement offers have significant effects on Texas DTPA claims. If the consumer rejects an offer that meets § 17.5052 and the damages offered were the same as, substantially the same as, or more than the damages found at trial, the consumer cannot recover more than the lesser of the two amounts. Fees are then limited to those incurred before the offer was rejected."
       rule={[
         "Tex. Bus. & Com. Code § 17.5052 governs settlement offers and their effects.",
-        "A defendant may make a settlement offer within 60 days of receiving the pre-suit notice.",
-        "If the consumer rejects the offer and recovers less at trial, recovery may be limited.",
-        "The offer must be in writing and include specific amounts for each type of damages.",
+        "A defendant may make an offer within 60 days after receiving pre-suit notice. After suit, the window is 90 days from the original answer or, if a mediation is held under § 17.5051, 20 days after it ends.",
+        "If the rejected offer matched or exceeded the damages found, recovery is capped. § 17.5052(g).",
+        "The offer must separately state an amount for the consumer's damages and an amount for reasonable and necessary attorney's fees incurred to date. § 17.5052(d).",
       ]}
       elements={[
-        "The defendant made a written settlement offer.",
+        "The defendant made an offer that states damages and attorney's fees separately.",
         "The offer was made within the required timeframe.",
         "The consumer rejected the offer.",
-        "The consumer recovered the same or less at trial than the rejected offer.",
+        "The damages found were the same as, substantially the same as, or less than the rejected offer.",
       ]}
       defenses={[
-        "The consumer rejected a reasonable settlement offer and recovered less at trial.",
-        "The settlement offer was reasonable and made in good faith.",
+        "The consumer rejected a qualifying offer that matched or exceeded the damages found.",
+        "The defendant could perform the offer and did not substantially misrepresent its cash value.",
         "The consumer's rejection of the offer limits their fee recovery.",
       ]}
       deadlines={[
-        "Settlement offer must be made within 60 days of receiving pre-suit notice.",
-        "The consumer must respond to the offer before the deadline expires.",
-        "Failure to respond to an offer may be treated as rejection.",
+        "Pre-suit offer: within 60 days after the defendant receives notice.",
+        "The consumer has 30 days after the offer is made to accept both parts of it.",
+        "An offer not accepted within 30 days is rejected by operation of the statute. § 17.5052(e).",
       ]}
       related={[
         { title: "Is pre-suit notice required?", to: "/texas-dtpa/pre-suit-notice" },

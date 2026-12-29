@@ -17,7 +17,7 @@ const BusinessLifecycle = () => {
     },
     {
       title: "Growth Phase",
-      description: "Supporting your expansion with sound legal structures.",
+      description: "Putting agreements in place as you hire, sign, and expand.",
       services: [
         "Employment agreements and policies",
         "Contract review and negotiation",
@@ -28,7 +28,7 @@ const BusinessLifecycle = () => {
     },
     {
       title: "Maturity Phase",
-      description: "Optimizing operations and protecting established success.",
+      description: "Reviewing contracts and governance in an established company.",
       services: [
         "Risk management strategies",
         "Contract portfolio review",
@@ -50,21 +50,6 @@ const BusinessLifecycle = () => {
     }
   ];
 
-  const testimonials = [
-    {
-      quote: "Their business planning team helped us form our technology startup with structures that made our Series A funding round much smoother. They anticipated legal issues we never would have considered.",
-      author: "Software Company Founder"
-    },
-    {
-      quote: "When planning the transition of our family business to the next generation, their attorneys created a succession plan that balanced our complex family dynamics with sound business principles.",
-      author: "Second-Generation Business Owner"
-    },
-    {
-      quote: "Their proactive approach to contract review saved us from a potentially catastrophic liability issue. They don't just handle problems—they prevent them.",
-      author: "Construction Company President"
-    }
-  ];
-
   return (
     <section className="py-16">
       <div className="container mx-auto px-4">
@@ -74,12 +59,11 @@ const BusinessLifecycle = () => {
           </h2>
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
-            Your business's legal needs evolve as it grows. Our attorneys provide tailored 
-            guidance at each stage of your company's development.
+            A company's legal needs change as it grows. This is the work we do at each stage.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {stages.map((stage, index) => (
             <Card key={index} className="hover:shadow-lg transition-shadow border-t-2 border-law-gold h-full">
               <CardContent className="p-6 flex flex-col h-full">
@@ -101,17 +85,6 @@ const BusinessLifecycle = () => {
           ))}
         </div>
 
-        <div className="bg-gray-50 p-8 rounded-lg">
-          <h3 className="text-2xl font-serif text-law-purple mb-6 text-center">Business Client Testimonials</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {testimonials.map((testimonial, index) => (
-              <div key={index} className="bg-white p-6 rounded-lg shadow-sm">
-                <blockquote className="italic text-gray-600 mb-4">"{testimonial.quote}"</blockquote>
-                <p className="font-medium text-law-purple">— {testimonial.author}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

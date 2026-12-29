@@ -7,8 +7,8 @@ export default function UndisclosedFeesPage() {
       directAnswer="Undisclosed fees can violate the Texas DTPA if they constitute a failure to disclose material information or an unconscionable action. When a business conceals fees that would affect a consumer's purchasing decision, or springs hidden charges after the transaction, this may be actionable. Excessive fees alone may not violate the DTPA unless they involve deception or take unconscionable advantage of the consumer."
       rule={[
         "Failure to disclose material fees known at the time of the transaction may violate § 17.46(b)(24).",
-        "Unconscionable actions that take advantage of a consumer's lack of knowledge are prohibited under § 17.45(5).",
-        "Advertising one price but charging another (bait-and-switch) is a specific DTPA violation.",
+        "Unconscionable actions that take advantage of a consumer's lack of knowledge are actionable under § 17.50(a)(3), as defined in § 17.45(5).",
+        "Advertising goods or services with intent not to sell them as advertised is a specific DTPA violation. § 17.46(b)(9).",
         "The fee must be material to the consumer's decision and hidden or misrepresented.",
       ]}
       elements={[

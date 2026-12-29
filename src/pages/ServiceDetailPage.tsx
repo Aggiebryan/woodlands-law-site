@@ -26,18 +26,18 @@ const ServiceDetailPage = () => {
     "insurance-litigation": {
       id: "insurance-litigation",
       title: "Insurance Litigation",
-      description: "Expert representation in complex insurance claims disputes and bad faith litigation.",
+      description: "Representation for policyholders in insurance claim disputes and bad faith litigation.",
       icon: "⚖️",
       detailedDescription: (
         <>
           <p className="mb-4">
-            When insurance companies deny, delay, or underpay legitimate claims, our litigation team steps in to fight for the coverage you're entitled to receive. Insurance companies often rely on complex policy language, exclusions, and technicalities to minimize or deny claims, but our attorneys have the knowledge and experience to level the playing field.
+            When insurance companies deny, delay, or underpay legitimate claims, our attorneys represent policyholders in pursuing the benefits their policies provide. Insurers often rely on exclusions and complex policy language. We compare the insurer's explanation with the policy, the evidence, and Texas law.
           </p>
           <p className="mb-4">
-            We represent policyholders in disputes involving property damage, business interruption, liability coverage, life insurance, disability claims, and more. Our attorneys understand the nuanced strategies insurance companies use and can effectively counter them with evidence-based arguments that protect your rights under the policy and relevant laws.
+            We represent policyholders in disputes involving property damage, business interruption, liability coverage, life insurance, disability claims, and more. We build each claim on the policy language and the evidence of loss.
           </p>
           <p className="mb-4">
-            Bad faith insurance practices occur when insurers unreasonably deny claims, fail to properly investigate, delay payment, or engage in other tactics designed to avoid their contractual obligations. Texas law provides specific remedies for policyholders who have been subjected to bad faith practices. Our firm can help you pursue all available compensation, including policy benefits, attorney's fees, and potentially additional damages when insurers act in bad faith.
+            Bad faith insurance practices occur when insurers unreasonably deny claims, fail to properly investigate, delay payment, or engage in other tactics designed to avoid their contractual obligations. Texas law provides specific remedies for policyholders who have been subjected to bad faith practices. Depending on the facts, recovery may include policy benefits, statutory interest, attorney's fees, and additional damages.
           </p>
         </>
       ),
@@ -58,29 +58,29 @@ const ServiceDetailPage = () => {
         },
         {
           question: "How long do I have to file an insurance dispute in Texas?",
-          answer: "In Texas, most insurance policies contain contractual limitations of 2-3 years for filing suit, though this can vary by policy type. Additionally, statutory bad faith claims typically have a 2-year statute of limitations from the date the claim was denied."
+          answer: "It depends on the claim and the policy. A breach of contract claim generally carries a four-year period, but many policies shorten it, and Texas law does not allow a policy to set a period shorter than two years. Claims under Chapter 541 of the Insurance Code must generally be filed within two years of the unfair act or its discovery. See Tex. Civ. Prac. & Rem. Code § 16.070; Tex. Ins. Code § 541.162."
         },
         {
           question: "Can I recover attorney's fees in an insurance dispute?",
-          answer: "Yes, Texas law often allows for the recovery of attorney's fees in successful insurance claim disputes, particularly in cases involving breach of contract or statutory violations."
+          answer: "Often, yes. Texas law allows attorney's fees for some successful contract and Insurance Code claims. In weather-related property claims under Chapter 542A, the amount can be reduced or barred depending on the pre-suit notice and the judgment."
         }
       ]
     },
     "personal-injury": {
       id: "personal-injury",
       title: "Personal Injury",
-      description: "Dedicated advocacy for victims of negligence and serious injuries.",
+      description: "Representation for people injured by someone else's negligence.",
       icon: "🏥",
       detailedDescription: (
         <>
           <p className="mb-4">
-            Personal injuries can have devastating financial, physical, and emotional consequences. When those injuries are caused by someone else's negligence, you deserve fair compensation. Our personal injury practice is devoted to helping accident victims recover the full compensation they're entitled to receive for their injuries, lost wages, medical expenses, and pain and suffering.
+            Personal injuries can have devastating financial, physical, and emotional consequences. When those injuries are caused by someone else's negligence, Texas law allows you to seek compensation. We represent accident victims in claims for medical expenses, lost wages, and pain and suffering.
           </p>
           <p className="mb-4">
-            We handle a wide range of personal injury matters, from automobile accidents and workplace injuries to premises liability and product defects. Our approach combines thorough case investigation, expert consultation, and strategic negotiation to build the strongest possible claim for our clients.
+            We handle a wide range of personal injury matters, from automobile accidents and workplace injuries to premises liability and product defects. We investigate the facts, consult experts when a case calls for them, and negotiate from the evidence.
           </p>
           <p className="mb-4">
-            While many personal injury cases settle out of court, we prepare every case as if it will go to trial. This preparation and willingness to litigate often results in more favorable settlement offers from insurance companies who recognize that we're committed to securing maximum compensation for our clients. If a fair settlement can't be reached, we have the courtroom experience to effectively present your case to a judge and jury.
+            While many personal injury cases settle out of court, we prepare every case as if it will go to trial. If a fair settlement can't be reached, we can present your case to a judge and jury. No particular result is guaranteed.
           </p>
         </>
       ),
@@ -107,10 +107,10 @@ const ServiceDetailPage = () => {
             Civil litigation encompasses a wide range of disputes between parties seeking monetary damages or specific performance rather than criminal sanctions. Our litigation team represents clients in state and federal courts, as well as in alternative dispute resolution forums like mediation and arbitration.
           </p>
           <p className="mb-4">
-            We handle both plaintiff and defense work across numerous civil litigation matters, including contract disputes, business torts, partnership disagreements, real estate conflicts, construction disputes, and employment issues. Our attorneys bring a practical, results-oriented approach to every case, focusing on efficient and effective resolution strategies.
+            We handle both plaintiff and defense work across numerous civil litigation matters, including contract disputes, business torts, partnership disagreements, real estate conflicts, construction disputes, and employment issues. We look for the most practical way to resolve each dispute.
           </p>
           <p className="mb-4">
-            While we are always prepared to take your case to trial, we recognize that litigation can be expensive, time-consuming, and unpredictable. We work with each client to develop a litigation strategy that aligns with their specific goals and circumstances, whether that means aggressive prosecution or defense of claims, early settlement negotiations, or alternative dispute resolution.
+            While we are always prepared to take your case to trial, we recognize that litigation can be expensive, time-consuming, and unpredictable. We work with each client to develop a litigation strategy that aligns with their specific goals and circumstances, whether that means trying the case, negotiating an early settlement, or using mediation or arbitration.
           </p>
         </>
       ),
@@ -128,18 +128,18 @@ const ServiceDetailPage = () => {
     "deceptive-trade-practices-act": {
       id: "deceptive-trade-practices-act",
       title: "Deceptive Trade Practices Act",
-      description: "Protecting consumers and businesses from unfair, deceptive, and fraudulent practices.",
+      description: "Representation in claims over false, misleading, and deceptive business practices.",
       icon: "🔍",
       detailedDescription: (
         <>
           <p className="mb-4">
-            The Texas Deceptive Trade Practices Act (DTPA) provides powerful legal remedies for consumers who have been victims of false, misleading, or deceptive business practices. This consumer protection law covers a wide range of misconduct, including false advertising, warranty violations, insurance misrepresentations, and various forms of consumer fraud.
+            The Texas Deceptive Trade Practices Act (DTPA) gives consumers a civil claim for false, misleading, or deceptive business practices. This consumer protection law covers a wide range of misconduct, including false advertising, warranty violations, and insurance misrepresentations.
           </p>
           <p className="mb-4">
-            Our attorneys have extensive experience both prosecuting and defending DTPA claims. We help consumers who have been harmed by deceptive practices recover damages, which may include economic losses, mental anguish in certain cases, and potentially up to three times actual damages if the conduct was committed knowingly or intentionally.
+            Our attorneys represent both consumers and businesses in DTPA claims. A consumer who prevails may recover economic damages and attorney's fees. If the violation was committed knowingly, the consumer may also recover mental anguish damages and up to three times economic damages. If it was intentional, mental anguish damages may be multiplied as well.
           </p>
           <p className="mb-4">
-            We also counsel businesses on DTPA compliance and defend companies against unfounded DTPA claims. Whether you're a consumer who has been wronged or a business facing a DTPA claim, our attorneys can provide knowledgeable representation that protects your interests.
+            We also counsel businesses on DTPA compliance and defend companies against unfounded DTPA claims. Whether you're a consumer who has been wronged or a business facing a DTPA claim, we can review the facts and explain your options.
           </p>
         </>
       ),
@@ -157,18 +157,18 @@ const ServiceDetailPage = () => {
     "business-planning": {
       id: "business-planning",
       title: "Business Planning",
-      description: "Comprehensive legal solutions for business formation, growth, and succession.",
+      description: "Legal work for business formation, contracts, and succession.",
       icon: "🏢",
       detailedDescription: (
         <>
           <p className="mb-4">
-            Effective business planning provides the foundation for both current operations and future opportunities. Our business planning services help entrepreneurs, established businesses, and family enterprises establish sound legal frameworks, manage risks, and plan for transitions.
+            Business planning puts ownership, control, and exit terms in writing before a dispute arises. We work with entrepreneurs, established businesses, and family companies.
           </p>
           <p className="mb-4">
             For new businesses, we provide guidance on entity selection, formation documents, operating agreements, and regulatory compliance. We help established businesses with contract drafting and review, employment matters, risk management strategies, and protection of intellectual property.
           </p>
           <p className="mb-4">
-            Business succession planning is essential for ensuring continuity when owners retire, face health issues, or pass away. We work with business owners to develop comprehensive succession plans that address ownership transfers, management transitions, and liquidity needs while minimizing tax implications and potential disputes among successors.
+            A succession plan covers what happens when an owner retires, becomes ill, or dies. We draft plans that address ownership transfers, management transitions, liquidity, taxes, and the disputes that can arise among successors.
           </p>
         </>
       ),
@@ -186,18 +186,18 @@ const ServiceDetailPage = () => {
     "estate-planning": {
       id: "estate-planning",
       title: "Estate Planning",
-      description: "Personalized estate plans to protect your legacy and provide for your loved ones.",
+      description: "Wills, trusts, powers of attorney, and directives for Texas families.",
       icon: "📝",
       detailedDescription: (
         <>
           <p className="mb-4">
-            Estate planning is more than just drafting a will—it's about creating a comprehensive plan to protect your assets, provide for your loved ones, and establish your legacy. Our estate planning attorneys take a personalized approach, getting to know your family, your assets, and your goals to create customized solutions that address your specific needs.
+            An estate plan decides who receives what you own and who makes decisions if you cannot. We ask about your family, your property, and your goals before we draft anything.
           </p>
           <p className="mb-4">
-            We help clients develop estate plans that include wills, trusts, powers of attorney, and healthcare directives, all designed to ensure your wishes are honored and your family is provided for in the event of incapacity or death. Our attorneys can also assist with tax planning strategies to minimize estate and gift taxes, protecting more of your hard-earned assets for your beneficiaries.
+            We help clients develop estate plans that include wills, trusts, powers of attorney, and healthcare directives, so that your wishes are in writing if you become incapacitated or die. We can also help with planning for estate and gift taxes.
           </p>
           <p className="mb-4">
-            For clients with complex estates, business interests, or special family situations, we develop sophisticated planning techniques to address unique challenges. This might include business succession planning, special needs trusts, asset protection strategies, or charitable giving plans that align with your values and goals.
+            For clients with complex estates, business interests, or special family situations, the plan may also include business succession terms, special needs trusts, asset protection, or charitable gifts.
           </p>
         </>
       ),
@@ -237,7 +237,7 @@ const ServiceDetailPage = () => {
     <div className="pt-20">
       <Helmet>
         <title>{service.title} Attorney in The Woodlands, TX | Woodlands Law</title>
-        <meta name="description" content={`${service.description} Experienced ${service.title.toLowerCase()} attorneys serving Montgomery County and Harris County, Texas.`} />
+        <meta name="description" content={`${service.description} Woodlands Law serves clients in Montgomery County and Harris County, Texas.`} />
         <meta property="og:title" content={`${service.title} | Woodlands Law`} />
         <meta property="og:description" content={service.description} />
         <link rel="canonical" href={`https://woodlands.law/service/${id}`} />
@@ -297,7 +297,7 @@ const ServiceDetailPage = () => {
                 Discuss Your {service.title} Needs
               </h2>
               <p className="text-center text-gray-600 mb-6">
-                Complete the form below to schedule a consultation with our experienced attorneys.
+                Complete the form below to request a consultation with our attorneys.
               </p>
               
               <ConsultationFees />

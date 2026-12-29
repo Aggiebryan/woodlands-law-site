@@ -65,14 +65,14 @@ const CivilLitigationPage = () => {
   ];
 
   const process = {
-    title: "Our Strategic Civil Litigation Process",
+    title: "Our Civil Litigation Process",
     steps: [
-      "Comprehensive Case Evaluation & Strategy Development",
-      "Strategic Pre-litigation Negotiations",
-      "Precision Pleadings & Initial Motions",
-      "Targeted Discovery & Evidence Collection",
+      "Case Evaluation and Strategy",
+      "Pre-litigation Negotiations",
+      "Pleadings and Initial Motions",
+      "Discovery and Evidence Collection",
       "Alternative Dispute Resolution When Advantageous",
-      "Meticulous Trial Preparation & Representation",
+      "Trial Preparation and Trial",
       "Post-Trial Motions & Appeals When Necessary"
     ]
   };
@@ -80,7 +80,7 @@ const CivilLitigationPage = () => {
   const faq = [
     {
       question: "How long will my civil litigation case take?",
-      answer: "The timeline for civil litigation varies greatly depending on the complexity of the case, court docket congestion, and whether a settlement is possible. Simple cases might resolve in a few months, while complex commercial disputes can take years. We work efficiently to resolve your case as quickly as possible while still achieving your objectives. Throughout your case, we'll provide realistic timeline expectations based on the specific circumstances."
+      answer: "The timeline for civil litigation varies greatly depending on the complexity of the case, court docket congestion, and whether a settlement is possible. Simple cases might resolve in a few months, while complex commercial disputes can take years. We work efficiently to resolve your case as quickly as possible without giving up your objectives. Throughout your case, we'll provide realistic timeline expectations based on the specific circumstances."
     },
     {
       question: "What is alternative dispute resolution, and is it right for my case?",
@@ -96,7 +96,7 @@ const CivilLitigationPage = () => {
     },
     {
       question: "Do all civil disputes have to go to trial?",
-      answer: "No, the vast majority of civil disputes (over 90%) are resolved before trial through settlement negotiations, mediation, or dispositive motions. However, preparing each case as if it will go to trial often produces the best settlement leverage. Our litigation strategy focuses on positioning your case for favorable resolution at the earliest appropriate stage while maintaining readiness for trial if necessary to achieve your objectives."
+      answer: "No. Most civil disputes are resolved before trial through settlement, mediation, or dispositive motions. We still prepare each case as though it will be tried, because that preparation shows what a settlement offer is worth."
     }
   ];
 
@@ -116,7 +116,7 @@ const CivilLitigationPage = () => {
       />
       
       <PracticeAreaContent
-        overview="Woodlands Law represents clients in a wide range of civil disputes, from straightforward contract issues to complex commercial litigation. Our civil litigation attorneys combine thorough legal knowledge with practical business sense to develop strategies that align with your objectives and efficiently resolve disputes. We appreciate that litigation is often a last resort and work diligently to find the most expedient, cost-effective path to resolution while always preparing thoroughly should your case need to go to trial."
+        overview="Woodlands Law represents clients in a wide range of civil disputes, from straightforward contract issues to complex commercial litigation. Litigation is often a last resort, so we look first for a practical way to resolve the dispute. If the case needs to be tried, we will have prepared it for trial from the start."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}
@@ -129,7 +129,7 @@ const CivilLitigationPage = () => {
       
       <CallToAction 
         title="Ready to Discuss Your Civil Dispute?"
-        description="Our litigation attorneys can evaluate your case, explain your options, and help develop a strategic approach tailored to your specific objectives."
+        description="Our litigation attorneys can evaluate your case, explain your options, and tell you what each one is likely to involve."
         primaryButtonText="Request a Consultation"
         primaryButtonOnClick={handleOpenForm}
         secondaryButtonText="Explore Our Services"

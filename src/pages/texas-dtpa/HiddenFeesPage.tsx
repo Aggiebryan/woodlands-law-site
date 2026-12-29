@@ -9,7 +9,7 @@ export default function HiddenFeesPage() {
         "Tex. Bus. & Com. Code § 17.46(b)(5) prohibits misrepresenting the characteristics or benefits of goods or services.",
         "Section 17.46(b)(24) prohibits failing to disclose information known at the time of the transaction with intent to induce the consumer to enter into the transaction.",
         "Advertising one price while charging materially different amounts through hidden fees may constitute bait-and-switch.",
-        "Fees must be disclosed in a clear and conspicuous manner before the consumer commits to the transaction.",
+        "Clear disclosure of a fee before the consumer commits to the transaction is the strongest answer to this kind of claim.",
       ]}
       elements={[
         "The consumer was not adequately informed of the fees before agreeing to the transaction.",
@@ -25,7 +25,7 @@ export default function HiddenFeesPage() {
       ]}
       damages={[
         "Economic damages typically include the amount of the undisclosed fees.",
-        "If the conduct was knowing, treble damages may be available.",
+        "If the conduct was knowing or intentional, enhanced damages may be available.",
         "Attorney's fees are recoverable for prevailing consumers.",
         "If the fee scheme affected many consumers, class action may be possible (though difficult under DTPA).",
       ]}

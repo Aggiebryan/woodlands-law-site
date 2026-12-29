@@ -20,12 +20,12 @@ const processSteps = [
   {
     step: "4",
     title: "Case Building",
-    description: "We develop a strong legal strategy based on evidence and liability assessment."
+    description: "We build the legal strategy from the evidence and the facts on fault."
   },
   {
     step: "5",
     title: "Demand & Negotiation",
-    description: "We present a demand to the insurance company and negotiate for maximum compensation."
+    description: "We present a demand to the insurance company and negotiate for compensation the evidence supports."
   },
   {
     step: "6",
@@ -45,11 +45,11 @@ const PersonalInjuryProcess = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-serif text-law-purple mb-4">
-            Our Proven Personal Injury Process
+            Our Personal Injury Process
           </h2>
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
-            We've developed a thorough, client-centered approach to handle your personal injury claim efficiently and effectively, designed to maximize your compensation while minimizing your stress.
+            Here is how a personal injury claim usually moves from the first call to resolution. The steps and the timing depend on your case.
           </p>
         </div>
 

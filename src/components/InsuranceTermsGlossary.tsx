@@ -120,7 +120,7 @@ const InsuranceTermsGlossary = () => {
     },
     {
       term: "Indemnity",
-      definition: "The principle that insurance should return you to your financial position before the loss—no more, no less."
+      definition: "The principle that insurance should return you to your financial position before the loss, no better and no worse."
     },
     {
       term: "Independent Adjuster",
@@ -188,7 +188,7 @@ const InsuranceTermsGlossary = () => {
     },
     {
       term: "Personal Injury",
-      definition: "In insurance, this term may refer to non-physical harms such as libel, slander, invasion of privacy, or wrongful eviction—distinct from bodily injury."
+      definition: "In insurance, this term may refer to non-physical harms such as libel, slander, invasion of privacy, or wrongful eviction. It is distinct from bodily injury."
     },
     {
       term: "Policy Limits",
@@ -240,7 +240,7 @@ const InsuranceTermsGlossary = () => {
     },
     {
       term: "Surplus Lines Insurance",
-      definition: "Insurance provided by non-admitted carriers—companies not licensed in the state but allowed to sell policies when admitted insurers won't offer coverage."
+      definition: "Insurance provided by non-admitted carriers, which are not licensed in the state but may sell policies when admitted insurers won't offer coverage."
     },
     {
       term: "Third-Party Claim",
@@ -322,7 +322,7 @@ const InsuranceTermsGlossary = () => {
     <>
       <Helmet>
         <title>Insurance Terms Glossary | Woodlands Law</title>
-        <meta name="description" content="Comprehensive glossary of insurance terms to help you understand your policy and navigate insurance claims in Texas." />
+        <meta name="description" content="Glossary of insurance terms to help you read your policy and understand a Texas insurance claim." />
       </Helmet>
 
       <div className="bg-law-gray-light py-16">
