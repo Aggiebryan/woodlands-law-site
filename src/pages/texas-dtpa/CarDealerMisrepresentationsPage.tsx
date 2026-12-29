@@ -4,10 +4,10 @@ export default function CarDealerMisrepresentationsPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can a car dealer's misrepresentations violate the Texas DTPA?"
-      directAnswer="Yes. Car dealers who make false representations about a vehicle's history, condition, mileage, or features can violate the Texas DTPA. Common violations include failing to disclose prior accidents, salvage titles, or flood damage; misrepresenting mileage or vehicle history; and making false claims about warranties or financing terms. Texas law provides strong consumer protections in automobile sales."
+      directAnswer="Yes. Car dealers who make false representations about a vehicle's history, condition, mileage, or features can violate the Texas DTPA. Common violations include failing to disclose prior accidents, salvage titles, or flood damage; misrepresenting mileage or vehicle history; and making false claims about warranties or financing terms. The buyer must show reliance on the misrepresentation and resulting damages."
       rule={[
         "False representations about a vehicle's characteristics, history, or condition violate § 17.46(b).",
-        "Failing to disclose known defects, prior damage, or salvage status is actionable under § 17.46(b)(24).",
+        "Failing to disclose known defects, prior damage, or salvage status is actionable under § 17.46(b)(24) if done to induce the sale.",
         "Odometer tampering or misrepresentation is a separate violation under state and federal law.",
         "Bait-and-switch tactics in advertising vehicles are specifically prohibited.",
       ]}
@@ -26,7 +26,7 @@ export default function CarDealerMisrepresentationsPage() {
       damages={[
         "The difference between the value as represented and actual value.",
         "Cost of repairs for undisclosed defects.",
-        "Treble damages for knowing or intentional violations.",
+        "Enhanced damages for knowing or intentional violations.",
         "Attorney's fees for prevailing consumers.",
       ]}
       related={[

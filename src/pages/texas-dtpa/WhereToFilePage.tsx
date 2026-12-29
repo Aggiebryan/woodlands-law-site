@@ -4,12 +4,12 @@ export default function WhereToFilePage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Where can a Texas DTPA lawsuit be filed?"
-      directAnswer="A Texas DTPA lawsuit can be filed in a Texas district court or county court at law with jurisdiction over the amount in controversy. Venue is generally proper in the county where all or a substantial part of the events giving rise to the claim occurred, where the defendant resides, or where the defendant has its principal office. Justice courts may have jurisdiction for smaller claims."
+      directAnswer="A Texas DTPA lawsuit can be filed in a Texas district court or county court at law with jurisdiction over the amount in controversy. Venue is generally proper in the county where all or a substantial part of the events giving rise to the claim occurred, where an individual defendant resided when the claim accrued, or where a business defendant has its principal office in Texas. The DTPA also permits suit in a county where the defendant or its authorized agent solicited the transaction. Justice courts may have jurisdiction for smaller claims."
       rule={[
-        "District courts have general jurisdiction over DTPA claims regardless of amount.",
+        "District courts have general jurisdiction and hear DTPA claims above their minimum amount in controversy.",
         "County courts at law may have jurisdiction depending on the amount in controversy.",
         "Justice courts may have jurisdiction for claims within their monetary limits.",
-        "Venue rules under the Texas Civil Practice and Remedies Code apply.",
+        "Venue is governed by Tex. Bus. & Com. Code § 17.56 and Chapter 15 of the Texas Civil Practice and Remedies Code.",
       ]}
       elements={[
         "The court must have subject matter jurisdiction over the claim.",
@@ -21,7 +21,7 @@ export default function WhereToFilePage() {
         "The court lacks subject matter jurisdiction.",
         "Venue is improper in the chosen county.",
         "The defendant is not subject to personal jurisdiction in Texas.",
-        "A mandatory forum selection clause requires filing elsewhere.",
+        "An enforceable forum-selection or arbitration clause requires the dispute to be heard elsewhere.",
       ]}
       related={[
         { title: "What is the statute of limitations?", to: "/texas-dtpa/statute-of-limitations" },

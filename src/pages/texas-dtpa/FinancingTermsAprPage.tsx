@@ -4,7 +4,7 @@ export default function FinancingTermsAprPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can misleading financing terms or APR disclosures trigger DTPA claims?"
-      directAnswer="Yes, misleading financing terms or APR disclosures can trigger DTPA claims. When a business misrepresents the interest rate, total cost of credit, payment amounts, or other material financing terms, the consumer may have a DTPA claim. This is particularly common in automobile sales, furniture financing, and other consumer credit transactions. However, some claims may be preempted by federal law (such as the Truth in Lending Act), and the analysis depends on whether the claim is based on state or federal disclosure requirements."
+      directAnswer="They can, when the financing is tied to a purchase of goods or services. A person who seeks only a loan is generally not a DTPA consumer. When a seller misrepresents the interest rate, total cost of credit, payment amounts, or other material financing terms, the consumer may have a DTPA claim. This is particularly common in automobile sales, furniture financing, and other consumer credit transactions. However, some claims may be preempted by federal law (such as the Truth in Lending Act), and the analysis depends on whether the claim is based on state or federal disclosure requirements."
       rule={[
         "The DTPA prohibits misrepresentations about the characteristics of goods or services, including financing terms.",
         "Misrepresenting the APR, monthly payment, total amount financed, or other material terms can violate § 17.46(b)(5) and (7).",
@@ -25,7 +25,7 @@ export default function FinancingTermsAprPage() {
       ]}
       damages={[
         "Economic damages include excess interest or charges paid due to misrepresentation.",
-        "Treble damages may apply for knowing violations.",
+        "Enhanced damages may apply for knowing or intentional violations.",
         "Attorney's fees are recoverable under the DTPA.",
         "TILA provides separate statutory damages that may be pursued alongside or instead of DTPA claims.",
       ]}

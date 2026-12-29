@@ -4,12 +4,12 @@ export default function BaitAndSwitchPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Is bait-and-switch pricing illegal under the Texas DTPA?"
-      directAnswer="Yes, bait-and-switch pricing is explicitly prohibited under the Texas DTPA. The statute specifically identifies as deceptive the practice of advertising goods or services with the intent not to sell them as advertised, or failing to disclose that the advertised item is unavailable. This includes luring customers with an attractive advertised price and then pressuring them to purchase a more expensive alternative, or adding charges that make the final price substantially higher than advertised."
+      directAnswer="Yes, bait-and-switch pricing is explicitly prohibited under the Texas DTPA. The statute specifically identifies as deceptive the practice of advertising goods or services with the intent not to sell them as advertised, or with intent not to supply a reasonably expectable demand unless the ad discloses a limited quantity. This includes luring customers with an attractive advertised price and then pressuring them to purchase a more expensive alternative, or adding charges that make the final price substantially higher than advertised."
       rule={[
         "Tex. Bus. & Com. Code § 17.46(b)(9) prohibits advertising goods or services with intent not to sell them as advertised.",
         "Section 17.46(b)(10) prohibits advertising goods or services with intent not to supply a reasonable expectable public demand.",
         "Section 17.46(b)(11) prohibits making false or misleading statements concerning the reasons for or existence of price reductions.",
-        "The practice of 'drip pricing'—gradually revealing hidden fees—can constitute bait-and-switch.",
+        "'Drip pricing,' which reveals fees gradually during a purchase, may support a claim depending on the facts.",
       ]}
       elements={[
         "The defendant advertised goods or services at a specific price or with specific terms.",
@@ -25,9 +25,9 @@ export default function BaitAndSwitchPage() {
       ]}
       damages={[
         "Economic damages include the difference between the advertised and actual price paid.",
-        "Treble damages may apply if the conduct was knowing or intentional.",
+        "Enhanced damages of up to three times the statutory amount may apply if the conduct was knowing or intentional.",
         "Attorney's fees are available to prevailing consumers.",
-        "In egregious cases, mental anguish damages may be recoverable.",
+        "Mental anguish damages may be recoverable if the conduct was knowing or intentional.",
       ]}
       related={[
         { title: "When do hidden fees violate the DTPA?", to: "/texas-dtpa/hidden-fees" },

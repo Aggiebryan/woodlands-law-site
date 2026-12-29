@@ -4,7 +4,7 @@ export default function BreachOfContractPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Is a breach of contract automatically a Texas DTPA violation?"
-      directAnswer="No. A simple breach of contract is not automatically a violation of the Texas DTPA. The DTPA requires a false, misleading, or deceptive act, an unconscionable action, or a breach of warranty—not merely a failure to perform contractual obligations. However, if a party made false representations to induce the contract or never intended to perform, those acts may separately violate the DTPA."
+      directAnswer="No. A simple breach of contract is not automatically a violation of the Texas DTPA. The DTPA requires a false, misleading, or deceptive act, an unconscionable action, or a breach of warranty, not merely a failure to perform contractual obligations. However, if a party made false representations to induce the contract or never intended to perform, those acts may separately violate the DTPA."
       rule={[
         "The DTPA does not create a cause of action for breach of contract alone.",
         "There must be a separate deceptive act, unconscionable conduct, or warranty breach.",

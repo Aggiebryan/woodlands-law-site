@@ -64,7 +64,7 @@ const EstatePlanningComparison = () => {
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
             Different estate planning tools serve different purposes. Understanding the advantages 
-            and limitations of each option will help you make informed decisions about your legacy.
+            and limitations of each option will help you choose.
           </p>
         </div>
 
@@ -109,7 +109,7 @@ const EstatePlanningComparison = () => {
         <div className="mt-8 text-center">
           <p className="text-gray-600 max-w-3xl mx-auto">
             The right combination of estate planning tools depends on your unique situation. 
-            Our attorneys can help determine the optimal strategy for your specific needs and goals.
+            Our attorneys can explain which tools fit your needs.
           </p>
         </div>
       </div>

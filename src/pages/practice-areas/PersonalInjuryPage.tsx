@@ -24,7 +24,7 @@ const PersonalInjuryPage = () => {
     { title: "ATV, UTV Accidents", description: "Representation for recreational vehicle incidents" },
     { title: "Pedestrian Accidents", description: "Protection for those injured as pedestrians" },
     { title: "Slip and Fall Accidents", description: "Premises liability and property owner negligence cases" },
-    { title: "Wrongful Death", description: "Compassionate representation for bereaved families" }
+    { title: "Wrongful Death", description: "Representation for families who have lost a loved one" }
   ];
 
   const whyChooseUs = [
@@ -43,7 +43,7 @@ const PersonalInjuryPage = () => {
       "Medical Treatment Coordination and Documentation",
       "Case Valuation and Demand Preparation",
       "Settlement Negotiation with Insurance Companies",
-      "Litigation if Necessary to Maximize Recovery",
+      "Litigation if Necessary",
       "Case Resolution and Recovery Distribution"
     ]
   };
@@ -51,7 +51,7 @@ const PersonalInjuryPage = () => {
   const faq = [
     {
       question: "How much is my personal injury case worth in Texas?",
-      answer: "The value of your case depends on several factors including the severity of your injuries, medical expenses, lost wages, pain and suffering, and impact on quality of life. Texas law allows for recovery of both economic damages (medical bills, lost income) and non-economic damages (pain, suffering, mental anguish). Unlike some states, Texas doesn't cap most personal injury damages except in medical malpractice cases. During our consultation, we'll evaluate these factors to give you a better understanding of what your case might be worth."
+      answer: "The value of your case depends on several factors including the severity of your injuries, medical expenses, lost wages, pain and suffering, and impact on quality of life. Texas law allows for recovery of both economic damages (medical bills, lost income) and non-economic damages (pain, suffering, mental anguish). Unlike some states, Texas doesn't cap most personal injury damages except in health care liability cases and claims against government entities. During our consultation, we'll evaluate these factors to give you a better understanding of what your case might be worth."
     },
     {
       question: "How long do I have to file a personal injury claim in Texas?",
@@ -63,11 +63,11 @@ const PersonalInjuryPage = () => {
     },
     {
       question: "Do I need a lawyer for a personal injury case in Texas?",
-      answer: "You may represent yourself, but an attorney can help you evaluate the evidence, applicable law, and available options. No particular settlement or outcome is guaranteed. Insurance companies have teams of adjusters and lawyers working to minimize your compensation. Having an experienced personal injury attorney levels the playing field. We handle the investigation, evidence gathering, negotiations, and if necessary, litigation, allowing you to focus on your recovery."
+      answer: "You may represent yourself, but an attorney can help you evaluate the evidence, applicable law, and available options. No particular settlement or outcome is guaranteed. The insurance company will have adjusters and lawyers working on its side of the claim. We handle the investigation, evidence gathering, negotiations, and if necessary, litigation, allowing you to focus on your recovery."
     },
     {
       question: "How long does a personal injury case typically take in Texas?",
-      answer: "The timeline varies significantly depending on the complexity of your case, the severity of injuries, and whether the case settles or goes to trial. Simple cases might resolve in 3-6 months, while complex cases or those involving serious injuries may take 1-2 years or longer. We work efficiently to resolve your case as quickly as possible while pursuing the compensation supported by your case. We'll keep you informed about your case progress throughout the process."
+      answer: "The timeline varies significantly depending on the complexity of your case, the severity of injuries, and whether the case settles or goes to trial. Some simple cases resolve within months, while cases involving serious injuries or a lawsuit can take years. We will keep you informed about your case as it progresses."
     }
   ];
 
@@ -124,7 +124,7 @@ const PersonalInjuryPage = () => {
             <Card>
               <CardHeader><CardTitle>Traumatic Brain Injuries</CardTitle></CardHeader>
               <CardContent>
-                <p className="text-gray-600">We handle complex TBI cases, working with medical experts to document the full impact on your life and secure compensation for long-term care needs and diminished quality of life.</p>
+                <p className="text-gray-600">We handle complex TBI cases, working with medical experts to document the full impact on your life and seek compensation for long-term care needs and diminished quality of life.</p>
               </CardContent>
             </Card>
             <Card>
@@ -142,7 +142,7 @@ const PersonalInjuryPage = () => {
             <Card>
               <CardHeader><CardTitle>Burn Injuries</CardTitle></CardHeader>
               <CardContent>
-                <p className="text-gray-600">Burn injuries often require extensive treatment and may cause permanent scarring. We fight for compensation that covers reconstructive surgery, physical therapy, and emotional trauma.</p>
+                <p className="text-gray-600">Burn injuries often require extensive treatment and may cause permanent scarring. We seek compensation for reconstructive surgery, physical therapy, and emotional trauma.</p>
               </CardContent>
             </Card>
             <Card>
@@ -154,7 +154,7 @@ const PersonalInjuryPage = () => {
             <Card>
               <CardHeader><CardTitle>Wrongful Death</CardTitle></CardHeader>
               <CardContent>
-                <p className="text-gray-600">Our compassionate attorneys help families seek justice and financial security after losing a loved one, pursuing compensation for lost support, funeral expenses, and loss of companionship.</p>
+                <p className="text-gray-600">We represent families who have lost a loved one in claims for lost support, funeral expenses, and loss of companionship.</p>
               </CardContent>
             </Card>
           </div>
@@ -195,7 +195,7 @@ const PersonalInjuryPage = () => {
           </div>
           <div className="mt-8">
             <Link to="/schedule" className="bg-law-purple hover:bg-law-purple-light text-white font-medium py-3 px-8 rounded transition-colors inline-block">
-              Calculate Your Potential Damages
+              Discuss Your Potential Damages
             </Link>
           </div>
         </div>
@@ -205,7 +205,7 @@ const PersonalInjuryPage = () => {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-serif text-white mb-6">Ready to Discuss Your Injury Case?</h2>
           <p className="text-white/90 mb-8 max-w-2xl mx-auto">
-            Our experienced Texas personal injury attorneys are ready to review your case and explain your legal options in a free initial consultation for qualifying personal-injury matters. Other legal consultations may carry a fee. A consultation does not guarantee representation.
+            Our Texas personal injury attorneys can review your case and explain your legal options in a free initial consultation for qualifying personal-injury matters. Other legal consultations may carry a fee. A consultation does not guarantee representation.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button 

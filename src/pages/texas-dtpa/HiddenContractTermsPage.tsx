@@ -4,17 +4,17 @@ export default function HiddenContractTermsPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can hidden contract terms support a Texas DTPA claim?"
-      directAnswer="Yes. Hidden contract terms can support a Texas DTPA claim if they constitute an unconscionable action or a failure to disclose material information. This includes burying important terms in fine print, using confusing language to obscure fees or limitations, or failing to draw attention to terms that materially affect the consumer's rights. However, not every unfavorable contract term is actionable—the term must be hidden in a way that deceives the consumer."
+      directAnswer="Yes. Hidden contract terms can support a Texas DTPA claim if they constitute an unconscionable action or a failure to disclose material information. This includes burying important terms in fine print, using confusing language to obscure fees or limitations, or failing to draw attention to terms that materially affect the consumer's rights. However, not every unfavorable contract term is actionable. The term must be hidden in a way that deceives the consumer."
       rule={[
-        "Tex. Bus. & Com. Code § 17.45(5) defines unconscionable action as an act that takes advantage of a consumer's lack of knowledge or ability.",
-        "Failing to disclose material contract terms can violate § 17.46(b)(24).",
+        "Tex. Bus. & Com. Code § 17.45(5) defines an unconscionable action as one that, to the consumer's detriment, takes advantage of the consumer's lack of knowledge, ability, experience, or capacity to a grossly unfair degree.",
+        "Knowingly withholding information to induce a consumer into a transaction can violate § 17.46(b)(24).",
         "Consumers have a duty to read contracts, but deliberately obscured terms may still be actionable.",
         "Courts consider whether the term was conspicuously disclosed and whether a reasonable consumer would understand it.",
       ]}
       elements={[
         "The contract contained a material term that was hidden or obscured.",
         "The consumer was not reasonably aware of the term before entering the contract.",
-        "The hidden term took unfair advantage of the consumer's lack of knowledge.",
+        "The hidden term took advantage of the consumer's lack of knowledge to a grossly unfair degree, or the business withheld known information to induce the transaction.",
         "The consumer suffered actual damages as a result.",
       ]}
       defenses={[

@@ -30,7 +30,7 @@ const CivilLitigationProcess = () => {
     },
     {
       title: "Trial Preparation & Representation",
-      description: "If trial becomes necessary, we meticulously prepare exhibits, witnesses, and compelling arguments to present your strongest case.",
+      description: "If trial becomes necessary, we prepare the exhibits, witnesses, and arguments and present your case to the judge or jury.",
       icon: "👨‍⚖️"
     },
     {
@@ -50,7 +50,7 @@ const CivilLitigationProcess = () => {
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
             Understanding the litigation process helps you make informed decisions throughout your case. 
-            Here's how we approach civil disputes to achieve the best possible outcomes for our clients:
+            Here is how we approach civil disputes:
           </p>
         </div>
 

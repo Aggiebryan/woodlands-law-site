@@ -4,24 +4,24 @@ export default function PartialBusinessUsePage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can an individual sue under the Texas DTPA if the purchase was partly for business use?"
-      directAnswer="Yes, in many cases. Texas courts have held that a consumer does not lose DTPA protection merely because the goods or services were used partly for business purposes. The key inquiry is whether the goods or services were acquired for personal, family, or household purposes—even if there is some incidental business use. However, if the purchase was primarily or exclusively for business use, DTPA protections may be limited or unavailable, especially for larger business transactions."
+      directAnswer="Yes. The DTPA does not require that goods or services be bought for personal, family, or household use. Its definition of consumer covers individuals and businesses, and it separately defines a 'business consumer' as one who buys for commercial or business use. A purchase made partly or entirely for business can qualify unless the buyer has assets of $25 million or more or the transaction falls within an exemption."
       rule={[
         "Tex. Bus. & Com. Code § 17.45(4) defines 'consumer' as one who seeks or acquires goods or services by purchase or lease.",
-        "Texas courts apply a 'predominant purpose' test in mixed-use situations.",
-        "Incidental business use does not automatically disqualify someone from consumer status.",
-        "Large business transactions may be excluded under the DTPA's business-consumer provisions.",
+        "Section 17.45(10) defines 'business consumer' to include an individual who buys goods or services for commercial or business use.",
+        "The definition contains no personal, family, or household purpose requirement.",
+        "Transactions over $500,000 are exempt unless they involve the consumer's residence. § 17.49(g). Some written contracts over $100,000 are also exempt. § 17.49(f).",
       ]}
       elements={[
         "The claimant sought or acquired goods or services by purchase or lease.",
-        "The primary purpose of the transaction was for personal, family, or household use.",
+        "A deceptive act, breach of warranty, or unconscionable action was a producing cause of damages.",
         "The goods or services form the basis of the DTPA complaint.",
-        "Any business use was incidental or secondary to the personal use.",
+        "For a claim based on a listed deceptive act, the buyer relied on it.",
       ]}
       defenses={[
-        "The purchase was primarily or exclusively for commercial or business purposes.",
-        "The claimant is a large business entity exceeding DTPA asset thresholds.",
-        "The transaction was a commercial transaction between sophisticated business parties.",
-        "No consumer relationship existed between the parties.",
+        "The buyer, or an entity that owns or controls it, has assets of $25 million or more.",
+        "The total consideration exceeded $500,000 and did not involve the buyer's residence.",
+        "A written contract over $100,000 was negotiated with the buyer's own lawyer and did not involve the buyer's residence.",
+        "The goods or services do not form the basis of the complaint.",
       ]}
       related={[
         { title: "Who qualifies as a consumer?", to: "/texas-dtpa/who-is-a-consumer" },

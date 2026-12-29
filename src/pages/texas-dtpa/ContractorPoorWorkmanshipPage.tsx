@@ -4,12 +4,12 @@ export default function ContractorPoorWorkmanshipPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can a contractor's poor workmanship support a Texas DTPA claim?"
-      directAnswer="Poor workmanship alone is typically not sufficient to support a DTPA claim—it is usually just a breach of contract. However, if the contractor made false representations about their qualifications, the materials they would use, or the quality of work to be performed, those misrepresentations may support a DTPA claim. Additionally, if the contractor knew the work was defective and concealed it, this could constitute a failure to disclose."
+      directAnswer="Poor workmanship alone is typically not sufficient to support a DTPA claim. It is usually just a breach of contract. However, if the contractor made false representations about their qualifications, the materials they would use, or the quality of work to be performed, those misrepresentations may support a DTPA claim. Additionally, if the contractor knew the work was defective and concealed it, this could constitute a failure to disclose."
       rule={[
         "Mere poor workmanship or breach of contract is not automatically a DTPA violation.",
         "False representations about qualifications, materials, or work quality can be actionable.",
         "Failing to disclose known defects in completed work may violate § 17.46(b)(24).",
-        "The Residential Construction Liability Act (RCLA) may apply to residential construction claims and has its own notice requirements.",
+        "The Residential Construction Liability Act (RCLA) may apply to residential construction claims, has its own notice requirements, and controls over the DTPA to the extent they conflict. Tex. Prop. Code § 27.002(b).",
       ]}
       elements={[
         "The contractor made false representations about qualifications, materials, or expected work quality.",
@@ -24,9 +24,9 @@ export default function ContractorPoorWorkmanshipPage() {
         "The claim should be brought under the RCLA, not the DTPA.",
       ]}
       deadlines={[
-        "RCLA requires 60 days' written notice before filing suit for residential construction defects.",
+        "RCLA requires written notice by certified mail before the 60th day preceding suit for residential construction defects. Tex. Prop. Code § 27.004(a).",
         "DTPA has a separate 60-day pre-suit notice requirement.",
-        "The statute of limitations is generally two years from discovery.",
+        "The DTPA limitations period is generally two years from the act or its discovery.",
       ]}
       related={[
         { title: "Is breach of contract a DTPA violation?", to: "/texas-dtpa/breach-of-contract" },

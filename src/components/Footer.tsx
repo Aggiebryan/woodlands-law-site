@@ -30,7 +30,7 @@ const Footer = () => {
               </a>
             </div>
             <p className="text-sm opacity-80">
-              Dedicated to providing exceptional legal services with expertise in litigation, business planning, and estate matters.
+              Texas attorneys for litigation, business planning, and estate matters.
             </p>
           </div>
 

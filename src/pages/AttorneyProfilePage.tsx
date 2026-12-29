@@ -34,7 +34,7 @@ const AttorneyProfilePage = () => {
       title: "Managing Attorney",
       image: "/2027/gwendolyn-rees-portrait.webp",
       metaTitle: "Gwendolyn A. Rees | Managing Attorney | Woodlands Law",
-      metaDescription: "Gwendolyn A. Rees is a Baylor Law graduate and managing attorney with decades of experience in civil litigation, probate, and personal injury in Montgomery County, TX.",
+      metaDescription: "Gwendolyn A. Rees is a Baylor Law graduate and the firm's managing attorney. She has practiced since 2007 in civil litigation, probate, and personal injury in Montgomery County, TX.",
       calendar: "gwendolynRees",
       bio: <>
           <p className="mb-4 text-justify">
@@ -44,7 +44,7 @@ const AttorneyProfilePage = () => {
             In 2012, she was voted in by the Board of Judges to sit as a Master/Referee for the 359th District Court. In 2015, Ms. Rees was tapped by Montgomery County to assist in the development and administration of Montgomery County's Veterans' Treatment Court. Additionally, Ms. Rees developed curriculum that was approved by the American Bar Association. She taught legal courses in both traditional and virtual formats to students nationwide as an adjunct professor for the Center for Advanced Legal Studies.
           </p>
           <p className="mb-4 text-justify">
-            Ms. Rees has been a member of the prestigious College of the State Bar and is a certified mediator. For several years, she has been honored for her outstanding contributions by the Pro Bono College of the State Bar for her contributions to low-income Texans.
+            Ms. Rees has been a member of the College of the State Bar and is a certified mediator. For several years, she has been recognized by the Pro Bono College of the State Bar for her contributions to low-income Texans.
           </p>
           <p className="mb-4 text-justify">
             She currently practices in Montgomery, Harris, and the surrounding counties and is licensed to practice in the State of Texas and the U.S. Southern District of Texas.
@@ -63,7 +63,7 @@ const AttorneyProfilePage = () => {
       title: "Associate Attorney",
       image: "/2027/bryan-holman-portrait.webp",
       metaTitle: "Bryan Holman | Associate Attorney | Woodlands Law",
-      metaDescription: "Bryan Holman is a Texas attorney and South Texas College of Law graduate with unique experience as a former insurance adjuster and entrepreneur serving clients in The Woodlands.",
+      metaDescription: "Bryan Holman is a Texas attorney and South Texas College of Law graduate who worked as an insurance adjuster and entrepreneur serving clients in The Woodlands.",
       calendar: "bryanHolman",
       bio: <>
           <p className="mb-4 text-justify">
@@ -101,19 +101,19 @@ const AttorneyProfilePage = () => {
       title: "Legal Assistant",
       image: "/Courtneyblack background.webp",
       metaTitle: "Courtney Fields | Legal Assistant | Woodlands Law",
-      metaDescription: "Courtney Fields is a skilled legal assistant at Woodlands Law, managing case documentation, client communication, and office coordination.",
+      metaDescription: "Courtney Fields is a legal assistant at Woodlands Law who manages case documentation, client communication, and office coordination.",
       bio: <>
           <p className="mb-4 text-justify">
-            Courtney Fields is a dedicated legal assistant with several years of experience in the legal field. Her meticulous attention to detail and exceptional organizational skills are vital to the smooth operation of our firm. She manages client communications, document preparation, and case file organization with remarkable efficiency.
+            Courtney Fields is a dedicated legal assistant with several years of experience in the legal field. She manages client communications, document preparation, and case files.
           </p>
           <p className="mb-4 text-justify">
-            As the first point of contact for many clients, Courtney excels at making people feel comfortable and understood during what can often be stressful legal situations. Her warm demeanor and professional approach help build strong client relationships from the very first interaction.
+            As the first point of contact for many clients, Courtney answers their questions and explains what happens next.
           </p>
           <p className="mb-4 text-justify">
-            Courtney's background includes specialized training in legal document preparation, client intake procedures, and office administration. Her technical proficiency with legal software systems and electronic filing processes ensures that all case documentation is properly managed and readily accessible.
+            Courtney's background includes specialized training in legal document preparation, client intake procedures, and office administration. She also handles electronic filing and the firm's case management software.
           </p>
           <p className="mb-4 text-justify">
-            Working closely with our attorneys, Courtney provides crucial support by coordinating schedules, preparing correspondence, and assisting with research. Her ability to anticipate needs and solve problems proactively makes her an indispensable member of our legal team.
+            Working closely with our attorneys, Courtney coordinates schedules, prepares correspondence, and assists with research.
           </p>
           <p className="mb-4">
             Outside of work, Courtney enjoys hiking, photography, and spending time with her family. 

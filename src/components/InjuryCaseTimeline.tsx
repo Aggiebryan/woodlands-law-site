@@ -56,7 +56,7 @@ const InjuryCaseTimeline = () => {
           </h2>
           <div className="gold-underline mx-auto"></div>
           <p className="mt-6 text-gray-600 max-w-3xl mx-auto">
-            While every case is unique, this timeline provides a general overview of what to expect during the personal injury claim process. Our goal is to resolve your case efficiently while maximizing your compensation.
+            While every case is unique, this timeline provides a general overview of what to expect during the personal injury claim process. The timing and outcome of any case depend on its facts.
           </p>
         </div>
 

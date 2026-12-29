@@ -40,12 +40,11 @@ const violations = [
   {
     category: "Unconscionable Actions or Courses of Action",
     examples: [
-      "Taking advantage of a consumer's lack of knowledge, ability, experience, or capacity",
-      "Charging grossly excessive prices for goods or services",
-      "Creating a gross disparity between the value received and consideration paid",
+      "Taking advantage of a consumer's lack of knowledge, ability, experience, or capacity to a grossly unfair degree",
+      "Exploiting a consumer's inexperience to charge a grossly unfair price",
       "Imposing excessively one-sided contract terms",
       "High-pressure sales tactics targeting vulnerable populations",
-      "Exploiting emergency situations or disasters to charge inflated prices"
+      "Charging exorbitant prices for necessities during a declared disaster (a listed deceptive act)"
     ]
   },
   {

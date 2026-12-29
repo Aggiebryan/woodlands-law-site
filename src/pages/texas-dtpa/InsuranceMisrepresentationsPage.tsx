@@ -4,7 +4,7 @@ export default function InsuranceMisrepresentationsPage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can insurance claim misrepresentations violate the Texas DTPA?"
-      directAnswer="Yes. The Texas DTPA incorporates violations of the Texas Insurance Code as actionable conduct. When an insurance company misrepresents coverage, denies a valid claim without proper investigation, or engages in unfair claims practices, policyholders may bring a DTPA claim. The Texas Insurance Code's unfair settlement practices are 'tie-in' statutes that allow consumers to pursue DTPA remedies, including treble damages for knowing violations."
+      directAnswer="Yes. The Texas DTPA incorporates violations of the Texas Insurance Code as actionable conduct. When an insurance company misrepresents coverage, denies a valid claim without proper investigation, or engages in unfair claims practices, policyholders may bring a DTPA claim. The Texas Insurance Code's unfair settlement practices provisions in Chapter 541 can be enforced through the DTPA. Chapter 541 also provides its own claim, with up to three times actual damages for knowing violations."
       rule={[
         "Tex. Bus. & Com. Code § 17.50(a)(4) allows claims based on Insurance Code violations.",
         "Texas Insurance Code Chapter 541 prohibits unfair methods of competition and unfair practices.",
@@ -24,8 +24,8 @@ export default function InsuranceMisrepresentationsPage() {
         "The consumer failed to comply with policy conditions.",
       ]}
       damages={[
-        "Economic damages for the claim amount wrongfully denied.",
-        "Treble damages for knowing Insurance Code violations.",
+        "Actual damages caused by the violation, which can include policy benefits the insured was entitled to receive.",
+        "Up to three times actual damages for knowing violations of Chapter 541. Tex. Ins. Code § 541.152(b).",
         "Mental anguish damages in appropriate cases.",
         "Attorney's fees for prevailing consumers.",
       ]}

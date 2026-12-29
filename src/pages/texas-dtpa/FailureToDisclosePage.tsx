@@ -4,12 +4,12 @@ export default function FailureToDisclosePage() {
   return (
     <AnswerFirstDtpaPageTemplate
       title="Can a business violate the Texas DTPA by failing to disclose material information?"
-      directAnswer="Yes. Under the Texas DTPA, a business can be liable for failing to disclose information that a consumer would consider material to their transaction. This includes known defects, prior damage, hidden fees, or other facts that would influence a reasonable consumer's decision. The failure to disclose must be material, meaning it would likely affect the consumer's choice to purchase or the price they would pay."
+      directAnswer="Yes, if the business knew the information at the time of the transaction and withheld it to induce the consumer to buy. The consumer must also show that the consumer would not have entered the transaction had the information been disclosed. Common examples include known defects, prior damage, and hidden fees."
       rule={[
         "Tex. Bus. & Com. Code § 17.46(b)(24) prohibits failing to disclose information known at the time of the transaction.",
-        "The information must be known to the seller and intended to induce the consumer to enter a transaction.",
+        "The seller must have known the information and withheld it to induce the consumer to enter the transaction.",
         "Non-disclosure is actionable when the consumer would not have entered the transaction if they had known.",
-        "There is no general duty to disclose; the duty arises when information is material and the seller has superior knowledge.",
+        "A seller is not liable under this provision for failing to disclose what it did not know.",
       ]}
       elements={[
         "The defendant knew material information at the time of the transaction.",

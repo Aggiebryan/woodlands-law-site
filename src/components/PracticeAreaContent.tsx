@@ -121,7 +121,7 @@ const PracticeAreaContent = ({
         <section className="bg-law-purple p-8 rounded-lg text-center">
           <h2 className="text-3xl font-serif text-white mb-4">Ready to Discuss Your Case?</h2>
           <p className="text-white/80 mb-6 max-w-2xl mx-auto">
-            Request a consultation with one of our experienced attorneys to discuss your specific legal needs
+            Request a consultation with one of our attorneys to discuss your legal needs
             and how we can help protect your interests.
           </p>
           <Link

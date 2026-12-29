@@ -23,15 +23,15 @@ const BusinessPlanningPage = () => {
   const caseTypes = [
     { 
       title: "Entity Formation and Selection",
-      description: "Strategic guidance on choosing and establishing the optimal business structure for your goals."
+      description: "Choosing and forming the right type of entity for your business."
     },
     { 
       title: "Business Succession Planning",
-      description: "Comprehensive strategies for ownership transition that preserve business value and legacy."
+      description: "Plans for transferring ownership and control."
     },
     { 
       title: "Risk Management Strategies",
-      description: "Proactive legal approaches to identify and mitigate potential business liability concerns."
+      description: "Finding and reducing legal exposure before it becomes a claim."
     },
     { 
       title: "Business Acquisitions",
@@ -39,7 +39,7 @@ const BusinessPlanningPage = () => {
     },
     { 
       title: "Contract Drafting and Review",
-      description: "Customized agreements that protect your interests and create clarity in business relationships."
+      description: "Agreements that say who does what, when, and for how much."
     },
     { 
       title: "Buy-Sell Agreements",
@@ -51,7 +51,7 @@ const BusinessPlanningPage = () => {
     },
     { 
       title: "Regulatory Compliance",
-      description: "Navigation of industry-specific regulations to ensure your business operates within legal requirements."
+      description: "Guidance on the regulations that apply to your industry."
     }
   ];
 
@@ -64,10 +64,10 @@ const BusinessPlanningPage = () => {
   ];
 
   const process = {
-    title: "Our Strategic Business Planning Process",
+    title: "Our Business Planning Process",
     steps: [
-      "Initial Business Strategy Consultation",
-      "Comprehensive Risk & Opportunity Analysis",
+      "Initial Consultation",
+      "Review of Risks and Goals",
       "Legal Structure & Protection Recommendations",
       "Documentation Preparation & Review",
       "Implementation & Filing with Proper Authorities",
@@ -78,7 +78,7 @@ const BusinessPlanningPage = () => {
   const faq = [
     {
       question: "What business entity structure is best for my company?",
-      answer: "The ideal structure depends on various factors including liability concerns, tax considerations, management preferences, and growth plans. Common options include LLCs, corporations (C-corps and S-corps), partnerships, and sole proprietorships. Our attorneys analyze your specific situation including ownership plans, liability exposure, tax implications, and capital needs to recommend the most advantageous structure for your business goals both short and long-term."
+      answer: "The right structure depends on liability concerns, tax considerations, management preferences, and growth plans. Common options include LLCs, corporations (C-corps and S-corps), partnerships, and sole proprietorships. Our attorneys analyze your specific situation including ownership plans, liability exposure, tax implications, and capital needs before recommending a structure."
     },
     {
       question: "When should I start planning for business succession?",
@@ -86,7 +86,7 @@ const BusinessPlanningPage = () => {
     },
     {
       question: "What key contracts should every business have?",
-      answer: "Essential contracts vary by industry, but most businesses benefit from having: clear operating agreements or bylaws, employment agreements, client/customer contracts, vendor agreements, confidentiality/non-disclosure agreements, and if applicable, commercial leases and intellectual property assignments. We help identify and develop the specific contracts your business needs with provisions tailored to your operations and industry requirements."
+      answer: "Essential contracts vary by industry, but most businesses benefit from having: clear operating agreements or bylaws, employment agreements, client/customer contracts, vendor agreements, confidentiality/non-disclosure agreements, and if applicable, commercial leases and intellectual property assignments. We help identify and develop the specific contracts your business needs and draft them to fit how you operate."
     },
     {
       question: "How can I protect my personal assets from business liabilities?",
@@ -94,7 +94,7 @@ const BusinessPlanningPage = () => {
     },
     {
       question: "What should I consider when buying or selling a business?",
-      answer: "Key considerations include proper valuation, deal structure (asset vs. stock sale), tax implications, due diligence on operations/financials/legal issues, treatment of existing employees, handling of accounts receivable/payable, assignability of contracts and leases, non-compete provisions, and transition planning. Our attorneys guide buyers and sellers through each step to ensure thorough evaluation and protection throughout the transaction."
+      answer: "Key considerations include proper valuation, deal structure (asset vs. stock sale), tax implications, due diligence on operations/financials/legal issues, treatment of existing employees, handling of accounts receivable/payable, assignability of contracts and leases, non-compete provisions, and transition planning. Our attorneys represent buyers and sellers from the letter of intent through closing."
     }
   ];
 
@@ -114,7 +114,7 @@ const BusinessPlanningPage = () => {
       />
       
       <PracticeAreaContent
-        overview="Woodlands Law delivers strategic legal planning for businesses at all stages, from startups to established companies preparing for succession. Our business planning attorneys help entrepreneurs and business owners navigate legal complexities while focusing on sustainable growth and success. We take the time to understand your business model, industry challenges, and long-term goals, allowing us to provide tailored legal solutions that align with your specific needs rather than one-size-fits-all approaches. Our practical, business-minded counsel helps you make informed decisions that protect your interests while supporting your commercial objectives."
+        overview="Woodlands Law works with Texas businesses at every stage, from startups to established companies preparing for succession. We learn how your business operates, who owns it, and where you want it to go. Then we draft the formation documents, contracts, and owner agreements that fit."
         whyChooseUs={whyChooseUs}
         caseTypes={caseTypes}
         process={process}
@@ -126,8 +126,8 @@ const BusinessPlanningPage = () => {
       <BusinessLifecycle />
       
       <CallToAction 
-        title="Ready to Strengthen Your Business Legally?"
-        description="Request a consultation with our business planning attorneys to identify and address potential legal issues before they impact your operations or growth."
+        title="Ready to Put Your Business Agreements in Writing?"
+        description="Request a consultation with our business planning attorneys to find legal problems before they cost you money."
         primaryButtonText="Schedule a Business Strategy Session"
         primaryButtonOnClick={handleOpenForm}
         secondaryButtonText="View Business Formation Guide"
