@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import IntakeSchedulerDialog from "@/components/schedule/IntakeSchedulerDialog";
+import type { BookingCalendar } from "@/config/scheduling";
 
 interface AttorneyInfo {
   id: string;
@@ -14,8 +15,7 @@ interface AttorneyInfo {
   awards?: string[];
   metaTitle?: string;
   metaDescription?: string;
-  calLink?: string;
-  calNamespace?: string;
+  calendar?: BookingCalendar;
 }
 
 const AttorneyProfilePage = () => {
@@ -35,8 +35,7 @@ const AttorneyProfilePage = () => {
       image: "/gwen600800flag.webp",
       metaTitle: "Gwendolyn A. Rees | Managing Attorney | Woodlands Law",
       metaDescription: "Gwendolyn A. Rees is a Baylor Law graduate and managing attorney with decades of experience in civil litigation, probate, and personal injury in Montgomery County, TX.",
-      calLink: "gwensimpson",
-      calNamespace: "gwendolyn-simpson",
+      calendar: "gwendolynRees",
       bio: <>
           <p className="mb-4 text-justify">
             Gwendolyn A. Rees is a native Houstonian and a graduate of Baylor Law School. Experienced in the legal field since 1998, and licensed in 2007, Ms. Rees founded a general practice civil firm and has been assisting clients with legal matters involving civil litigation, transactions, probate, and personal injury ever since. In addition to her private practice, Ms. Rees was the staff attorney to the Honorable Kathleen Hamilton in the 359th Judicial District Court in Montgomery County, Texas.
@@ -65,8 +64,7 @@ const AttorneyProfilePage = () => {
       image: "/bryanflag600800.webp",
       metaTitle: "Bryan Holman | Associate Attorney | Woodlands Law",
       metaDescription: "Bryan Holman is a Texas attorney and South Texas College of Law graduate with unique experience as a former insurance adjuster and entrepreneur serving clients in The Woodlands.",
-      calLink: "bryanholman",
-      calNamespace: "bryan-holman",
+      calendar: "bryanHolman",
       bio: <>
           <p className="mb-4 text-justify">
             Born and raised in Texas, Bryan Holman has dedicated his life to professional excellence and unwavering service. A proud graduate of Texas A&M University, Bryan earned a Bachelor of Science degree, laying a solid foundation for his future academic endeavors. He continued his education by earning a Juris Doctor from the South Texas College of Law.
@@ -202,7 +200,7 @@ const AttorneyProfilePage = () => {
                   </ul>
                 </div>}
               
-              {attorney.calLink ? (
+              {attorney.calendar ? (
                 <button
                   onClick={() => setShowIntakeDialog(true)}
                   className="btn-gold-metallic py-3 px-6 rounded inline-block w-full text-center"
@@ -232,12 +230,11 @@ const AttorneyProfilePage = () => {
         </div>
       </section>
 
-      {attorney.calLink && attorney.calNamespace && (
+      {attorney.calendar && (
         <IntakeSchedulerDialog
           open={showIntakeDialog}
           onOpenChange={setShowIntakeDialog}
-          calLink={attorney.calLink}
-          calNamespace={attorney.calNamespace}
+          calendar={attorney.calendar}
         />
       )}
     </div>;

@@ -10,7 +10,6 @@ import InsuranceResourcesSection from "@/components/InsuranceResourcesSection";
 import { Helmet } from "react-helmet-async";
 import IntakeSchedulerDialog from "@/components/schedule/IntakeSchedulerDialog";
 import InsuranceClaimReviewForm from "@/components/insurance/InsuranceClaimReviewForm";
-import { getCalApi } from "@calcom/embed-react";
 import { Link } from "react-router-dom";
 
 const showCaseResults = false;
@@ -21,13 +20,6 @@ const InsuranceLitigationPage = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
-
-  useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "insurance-claim" });
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
-    })();
   }, []);
 
   const caseTypes = [
@@ -188,8 +180,7 @@ const InsuranceLitigationPage = () => {
       <IntakeSchedulerDialog
         open={showIntakeDialog}
         onOpenChange={setShowIntakeDialog}
-        calLink="team/the-woodlands-law-firm/insurance-claim"
-        calNamespace="insurance-claim"
+        calendar="insurance"
       />
       {/* Insurance Claim Review Form */}
       <InsuranceClaimReviewForm open={showClaimReviewForm} onOpenChange={setShowClaimReviewForm} />

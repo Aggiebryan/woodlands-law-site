@@ -139,8 +139,6 @@ const EstatePlanningPage = () => {
       <IntakeSchedulerDialog
         open={isFormOpen}
         onOpenChange={setIsFormOpen}
-        calLink="team/the-woodlands-law-firm"
-        calNamespace="estate-planning"
       />
     </>
   );
