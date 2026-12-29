@@ -52,6 +52,11 @@ assert.equal((await (await call('/api/blog/posts')).json()).find(p => p.slug ===
 assert.equal((await save('unpublish', 1, seed)).status, 200);
 assert.ok(!(await (await call('/api/blog/posts')).json()).some(p => p.slug === seed.slug));
 assert.equal((await save('publish', 2, seed)).status, 200);
+// Formatting from the editor survives saving. Styles that the editor does not offer do not.
+const styled = { ...post, slug: 'isolated-format-test', content: { rendered: '<h2 style="text-align: center">Title</h2><p><span style="font-size: 24px; color: rgb(140, 28, 43); background-color: #fff1a8; font-family: &quot;Times New Roman&quot;, serif">Big</span> <u>under</u> <s>gone</s> <strong>bold</strong></p><p style="position:fixed;background-image:url(https://evil.invalid/x);font-size:900px">x</p><img src="/api/blog/media/a" alt="Desk" class="photo photo-small photo-left"><table><tbody><tr><td colspan="2"><p>Cell</p></td></tr></tbody></table><iframe src="https://www.youtube.com/embed/abcdefghijk"></iframe><iframe src="https://evil.invalid/"></iframe>' } };
+const formatted = (await (await save('draft', 0, styled)).json()).post.content.rendered;
+for (const kept of ['text-align:center', 'font-size:24px', 'color:rgb(140, 28, 43)', 'background-color:#fff1a8', 'Times New Roman', '<u>', '<s>', '<strong>', 'photo-left', 'colspan="2"', 'youtube.com/embed/abcdefghijk']) assert.ok(formatted.includes(kept), kept + ' in ' + formatted);
+for (const dropped of ['position', 'background-image', '900px', 'evil.invalid']) assert.ok(!formatted.includes(dropped), dropped);
 const png = new Uint8Array(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jewoAAAAASUVORK5CYII=', 'base64'));
 response = await call('/api/blog/admin/media', { method: 'POST', type: 'image/png', body: png }); assert.equal(response.status, 201); const image = await response.json();
 response = await call(image.url, { jwt: null }); assert.equal(response.status, 200); assert.equal(response.headers.get('content-type'), 'image/png'); assert.deepEqual(new Uint8Array(await response.arrayBuffer()), png);
@@ -92,12 +97,24 @@ assert.equal((await saveEvent('draft', 0, { ...seeds[0], title: { rendered: 'Arc
 assert.equal((await (await call('/api/blog/events', { jwt: null })).json()).find(e => e.slug === seeds[0].slug).title.rendered, seeds[0].title.rendered);
 assert.equal((await saveEvent('unpublish', 1, seeds[0])).status, 200);
 assert.ok(!(await (await call('/api/blog/events', { jwt: null })).json()).some(e => e.slug === seeds[0].slug));
+// Events can last several days, and the start time can be left open.
+const longEvent = { ...event, slug: 'isolated-long-event', event_end_date: '2099-10-17', event_time: '18:30', event_end_time: '09:00' };
+assert.equal((await saveEvent('publish', 0, { ...longEvent, event_end_date: '2099-10-14' })).status, 400);
+assert.equal((await saveEvent('publish', 0, { ...longEvent, event_end_date: '2099-02-30' })).status, 400);
+assert.equal((await saveEvent('publish', 0, { ...longEvent, event_time: '' })).status, 400);
+assert.equal((await saveEvent('publish', 0, longEvent)).status, 200);
+assert.ok((await (await call('/events/' + longEvent.slug, { jwt: null })).text()).includes('October 15 to 17, 2099'));
+assert.equal((await saveEvent('publish', 1, { ...longEvent, event_time: '', event_end_time: '' })).status, 200);
+assert.ok((await (await call('/events/' + longEvent.slug, { jwt: null })).text()).includes('Time TBA'));
 const dateModule = await transform(fs.readFileSync('src/lib/event-date.ts', 'utf8'), { loader: 'ts', format: 'esm' });
 const dates = await import('data:text/javascript;base64,' + Buffer.from(dateModule.code).toString('base64'));
 assert.equal(dates.centralDate(new Date('2026-10-03T02:00:00Z')), '2026-10-02');
 assert.equal(dates.centralDate(new Date('2026-01-03T02:00:00Z')), '2026-01-02');
 assert.equal(dates.isPastEvent({ ...event, event_date: '2026-10-02' }, '2026-10-02'), false);
 assert.equal(dates.formatEventDate({ ...event, event_date: '2026-10-02' }), 'October 2, 2026');
+assert.equal(dates.isPastEvent({ ...event, event_date: '2026-10-01', event_end_date: '2026-10-02' }, '2026-10-02'), false);
+assert.equal(dates.formatEventDate({ ...event, event_date: '2026-10-30', event_end_date: '2026-11-02' }), 'October 30 to November 2, 2026');
+assert.equal(dates.formatEventDate({ ...event, event_date: '2026-12-31', event_end_date: '2027-01-01' }), 'December 31, 2026 to January 1, 2027');
 const datedEvents = [{ ...event, slug: 'later', event_date: '2026-10-04' }, { ...event, slug: 'past', event_date: '2026-10-01' }, { ...event, slug: 'today', event_date: '2026-10-02' }];
 assert.deepEqual(dates.selectEvents(datedEvents, true, '2026-10-02').map(e => e.slug), ['today', 'later']);
 assert.deepEqual(dates.selectEvents(datedEvents, false, '2026-10-02').map(e => e.slug), ['past']);

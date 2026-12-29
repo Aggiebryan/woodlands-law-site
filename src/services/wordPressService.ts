@@ -60,6 +60,7 @@ interface WordPressEvent {
   };
   // Custom fields are now directly on the object (thanks to register_rest_field)
   event_date?: string;
+  event_end_date?: string;
   event_time?: string;
   event_end_time?: string;
   event_location?: string;

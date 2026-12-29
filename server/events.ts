@@ -8,13 +8,16 @@ type Entry = { slug: string; draft: string; published: string | null; revision: 
 const json = (data: unknown, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 const text = (value: unknown) => sanitizeHtml(String(value || ''), { allowedTags: [], allowedAttributes: {} }).trim();
 const validTime = (value: unknown) => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+const validDay = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value + 'T12:00:00Z')) && new Date(value + 'T12:00:00Z').toISOString().slice(0, 10) === value;
 function cleanEvent(input: WordPressEvent, slug: string, id: number, publishing: boolean): WordPressEvent {
   const title = text(input.title?.rendered);
   if (!title || title.length > 250) throw new Error('Enter an event title of 250 characters or fewer.');
   const day = input.event_date;
-  if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !Number.isFinite(Date.parse(day + 'T12:00:00Z')) || new Date(day + 'T12:00:00Z').toISOString().slice(0, 10) !== day) throw new Error('Choose a valid event date.');
-  if (!validTime(input.event_time)) throw new Error('Choose a valid event time.');
-  if (input.event_end_time && (!validTime(input.event_end_time) || input.event_end_time <= input.event_time!)) throw new Error('End time must be later than the start time on the same day.');
+  if (!validDay(day)) throw new Error('Choose a valid event date.');
+  const lastDay = input.event_end_date && input.event_end_date !== day ? input.event_end_date : '';
+  if (lastDay && (!validDay(lastDay) || lastDay < day)) throw new Error('The last day must be on or after the first day.');
+  if (input.event_time && !validTime(input.event_time)) throw new Error('Choose a valid start time.');
+  if (input.event_end_time && (!validTime(input.event_end_time) || !input.event_time || (!lastDay && input.event_end_time <= input.event_time))) throw new Error('The end time must be later than the start time.');
   if (typeof input.content?.rendered !== 'string' || input.content.rendered.length > 50000) throw new Error('Event description is too long.');
   const content = cleanArticle(input.content.rendered);
   if (publishing && !text(content)) throw new Error('Add a description before publishing the event.');
@@ -26,7 +29,7 @@ function cleanEvent(input: WordPressEvent, slug: string, id: number, publishing:
   }
   const registration = input.registration_link || '';
   if (registration && !/^https:\/\//.test(registration) && !/^\/(?!\/)/.test(registration)) throw new Error('Registration link must use HTTPS or a website path.');
-  return { id, slug, title: { rendered: title }, excerpt: { rendered: text(content.replace(/<\/(?:p|div|h[1-6])>/gi, '\n\n').replace(/<br\s*\/?>/gi, '\n')).slice(0, 500) }, content: { rendered: content }, date: input.date && Number.isFinite(Date.parse(input.date)) ? input.date : new Date().toISOString(), event_date: day, event_time: input.event_time, event_end_time: input.event_end_time || '', event_location: text(input.event_location).slice(0, 300), registration_link: registration, _embedded: embedded };
+  return { id, slug, title: { rendered: title }, excerpt: { rendered: text(content.replace(/<\/(?:p|div|h[1-6])>/gi, '\n\n').replace(/<br\s*\/?>/gi, '\n')).slice(0, 500) }, content: { rendered: content }, date: input.date && Number.isFinite(Date.parse(input.date)) ? input.date : new Date().toISOString(), event_date: day, ...(lastDay ? { event_end_date: lastDay } : {}), event_time: input.event_time || '', event_end_time: input.event_end_time || '', event_location: text(input.event_location).slice(0, 300), registration_link: registration, _embedded: embedded };
 }
 async function entries(env: Env) {
   return env.DB ? (await env.DB.prepare('SELECT slug, draft, published, revision, updated_at FROM event_entries').all<Entry>()).results : [];

@@ -1,0 +1,17 @@
+/* Formatting chosen in the staff editor. Used by the public articles and events, and by the editor itself. */
+.article-content::after { content:''; display:block; clear:both }
+.article-content img.photo { height:auto; border-radius:3px; margin:1.75rem auto }
+.article-content img.photo-small { width:33% }
+.article-content img.photo-medium { width:50% }
+.article-content img.photo-large { width:75% }
+.article-content img.photo-full { width:100% }
+.article-content img.photo-left { margin-left:0 }
+.article-content img.photo-right { margin-right:0 }
+.article-content img:is(.photo-small,.photo-medium).photo-left { float:left; margin:.5rem 1.75rem 1rem 0 }
+.article-content img:is(.photo-small,.photo-medium).photo-right { float:right; margin:.5rem 0 1rem 1.75rem }
+.article-content iframe.article-video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; margin:1.75rem 0 }
+.article-content :is(td,th) > p { margin:0 }
+.article-content table { display:block; overflow-x:auto }
+@media (max-width:640px) {
+  .article-content img:is(.photo-small,.photo-medium,.photo-large) { width:100%; float:none!important; margin:1.5rem 0!important }
+}

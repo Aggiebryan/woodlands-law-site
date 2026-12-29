@@ -1,4 +1,88 @@
-.blog-editor-page{padding:8rem 2rem 4rem;max-width:1500px;margin:auto;color:#112136;background:#faf9f7;font-family:Georgia,serif}.editor-heading{display:flex;justify-content:space-between;align-items:center;gap:1rem}.editor-heading h1{font-size:2.5rem;font-weight:bold}.editor-kicker{color:#423242;letter-spacing:.12em;font:600 .8rem system-ui}.editor-status{min-height:2rem;margin:1rem 0;font-family:system-ui}.editor-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:2rem}.editor-articles,.editor-document{background:white;border:1px solid #ddd6d0;border-radius:8px;padding:1.5rem}.article-list{max-height:75vh;overflow:auto;margin-top:1rem}.article-list button{display:block;width:100%;text-align:left;padding:1rem .7rem;border-bottom:1px solid #e6e1dc}.article-list button.selected{background:#f0eaf0;border-left:3px solid #423242}.article-list strong{display:block;font-size:.95rem}.article-list span{display:block;font: .8rem system-ui;margin-top:.5rem;color:#666}.editor-document>label,.editor-articles>label{display:block;font:600 .9rem system-ui;margin:1.3rem 0 .5rem}.editor-document-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:system-ui}.editor-document-actions>div{display:flex;gap:.5rem}.editor-help{font:.8rem system-ui;color:#666;margin:.5rem 0 1rem}.editor-categories{margin:1.5rem 0;padding:1rem;border:1px solid #ddd}.editor-categories legend{font:600 .9rem system-ui}.editor-categories label{display:inline-flex;align-items:center;gap:.5rem;margin:.5rem 1rem .5rem 0;font: .85rem system-ui}.editor-toolbar,.editor-preview-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.article-body{min-height:420px;border:1px solid #ddd;padding:1.5rem;border-radius:4px;overflow-wrap:anywhere}.article-body:focus{outline:2px solid #423242}.article-body[hidden]{display:none}.editor-image{max-height:200px;max-width:100%;margin:1rem 0}.editor-bottom{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem}.editor-empty{padding:4rem 1rem;text-align:center}.editor-empty h2{font-size:1.4rem;margin-bottom:1rem}.blog-editor-page button,.blog-editor-page input,.blog-editor-page textarea{font-family:system-ui}.blog-editor-page button:focus-visible{outline:2px solid #423242;outline-offset:2px}@media(max-width:850px){.blog-editor-page{padding:7rem 1rem 2rem}.editor-layout{grid-template-columns:1fr}.article-list{max-height:240px}.editor-heading,.editor-document-actions{align-items:flex-start;flex-direction:column}.editor-document{padding:1rem}}
-.editor-confirm{padding:1rem;border:1px solid #423242;background:#f0eaf0;margin:1rem 0}.editor-confirm p{margin-bottom:.7rem}.editor-confirm button{margin-right:.5rem}
-.editor-tabs{display:flex;gap:.75rem;margin:1.5rem 0}.event-fields>label,.event-date-time label{display:block;font:600 .9rem system-ui;margin:1.3rem 0 .5rem}.event-date-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.event-preview{border:1px solid #ddd6d0;border-radius:6px;padding:1.5rem;margin-top:1rem}.event-preview h2{font-size:1.5rem;color:#423242;margin-bottom:.7rem}.event-preview p{margin:.6rem 0}.event-description{white-space:pre-wrap}.blog-editor-page [hidden]{display:none!important}@media(max-width:600px){.event-date-time{grid-template-columns:1fr}}
-.event-fields{min-width:0}.editor-document-actions,.editor-document-actions>div{flex-wrap:wrap}.event-fields input[type=file]{max-width:100%}
+/* Private staff editor. The writing area uses the public article styles, so it looks like the finished page. */
+.blog-editor-page { --line:#ded7d0; --soft:#f3f0ec; --quiet:#625a62; max-width:1480px; margin:auto; padding:calc(var(--bar) + 24px) 32px 64px; color:#242124; font:1rem/1.5 "Source Sans 3",Arial,sans-serif }
+.blog-editor-page :is(button,input,textarea,select) { font-family:inherit }
+.blog-editor-page [hidden] { display:none!important }
+.blog-editor-page :is(button,select,a,input,textarea):focus-visible { outline:2px solid #423242; outline-offset:2px }
+.editor-heading { display:flex; flex-wrap:wrap; align-items:center; gap:12px 32px; margin-bottom:24px }
+.editor-heading h1 { font-size:1.75rem; color:#423242 }
+.editor-heading > a { margin-left:auto; text-decoration:underline; text-underline-offset:4px }
+.editor-tabs { display:flex; gap:4px }
+.editor-tabs button { height:40px; padding:0 16px; border-radius:4px; font-weight:600; color:var(--quiet) }
+.editor-tabs button:hover { background:#e9e4dd }
+.editor-tabs button[aria-pressed=true] { background:#423242; color:#fff }
+.editor-layout { display:grid; grid-template-columns:280px minmax(0,1fr); gap:24px; align-items:start }
+.editor-articles,.editor-document { background:#fff; border:1px solid var(--line); border-radius:6px; padding:24px }
+.editor-articles { position:sticky; top:calc(var(--bar) + 16px); padding:16px }
+.editor-articles > button { width:100% }
+.blog-editor-page label { display:block; font-weight:600; font-size:.9375rem; margin:20px 0 6px }
+.article-list { max-height:calc(100vh - var(--bar) - 240px); min-height:200px; overflow:auto; margin:12px -8px -8px }
+.article-list button { display:block; width:100%; text-align:left; padding:10px 8px; border-radius:4px; line-height:1.35 }
+.article-list button:hover { background:var(--soft) }
+.article-list button:focus-visible { outline-offset:-2px }
+.article-list button[aria-current=true] { background:#eae4ea }
+.article-list strong { display:block; font-weight:600; font-size:.9375rem }
+.article-list span { display:block; font-size:.875rem; color:var(--quiet) }
+.editor-help { font-size:.875rem; color:var(--quiet); margin:8px 0 }
+.editor-status { min-height:24px; margin:8px 0 }
+.editor-empty { padding:64px 16px; text-align:center }
+.editor-empty h2 { font-size:1.5rem; margin-bottom:8px }
+.editor-document-actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px }
+.editor-document-actions > div,.editor-buttons { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.editor-document-actions > p { flex:1 1 220px; font-weight:600 }
+.editor-document-actions div > a:not([class]) { text-decoration:underline; text-underline-offset:4px; margin-right:8px }
+.editor-bar { position:sticky; top:var(--bar); z-index:6; margin:-24px -24px 0; padding:12px 24px; background:#fff; border-bottom:1px solid var(--line); border-radius:6px 6px 0 0 }
+.editor-takedown { margin-right:8px; color:var(--quiet); text-decoration:underline; text-underline-offset:3px }
+.editor-confirm { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 0; padding:12px 16px; background:#eae4ea; border-radius:4px }
+.editor-document > .editor-confirm { margin:0 0 36px }
+.editor-confirm p { margin-right:8px }
+.editor-title { height:52px; font-size:1.375rem }
+.editor-plain { min-width:0 }
+.field-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0 16px }
+.photo-field { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin:20px 0; padding:16px; border:1px dashed #b9aeb4; border-radius:4px }
+.photo-field.is-over { background:#eae4ea }
+.photo-field img { width:200px; max-height:160px; object-fit:contain }
+.photo-field > div { flex:1 1 260px }
+.photo-field label { margin-top:0 }
+.photo-field .editor-buttons { margin-top:8px }
+.rich-text { border:1px solid #b9aeb4; border-radius:4px }
+.toolbar { position:sticky; top:calc(var(--bar) + var(--editor-bar,65px)); z-index:5; min-width:0; padding:8px; background:var(--soft); border-bottom:1px solid var(--line); border-radius:4px 4px 0 0 }
+.toolbar-row { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px }
+.toolbar-row + .toolbar-row { margin-top:4px }
+.toolbar select { height:36px; padding:0 8px; background:#fff; border:1px solid #b9aeb4; border-radius:4px; font-size:.9375rem }
+.tool-group { display:flex; flex-wrap:wrap; gap:2px }
+.tool { position:relative; display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:36px; height:36px; padding:0 8px; border-radius:4px; font-size:.9375rem }
+.tool svg { width:18px; height:18px; stroke-width:1.75 }
+.tool:hover { background:#e2dbd4 }
+.tool[aria-pressed=true] { background:#423242; color:#fff }
+.tool:disabled { opacity:.35; pointer-events:none }
+.tool i { position:absolute; left:8px; right:8px; bottom:4px; height:3px }
+.tool-context { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:1px solid var(--line) }
+.tool-context input { flex:1 1 220px; width:auto; height:36px }
+.color-menu { display:flex; flex-wrap:wrap; gap:8px; width:auto; max-width:260px; padding:12px }
+.color-menu > button:not([class]) { width:32px; height:32px; border-radius:4px; border:1px solid #0002 }
+.blog-editor-page .article-content { font-family:var(--copy) }
+.rich-text .tiptap { min-height:420px; padding:8px 28px 28px; outline:0; background:#fff; border-radius:0 0 4px 4px; overflow-wrap:anywhere }
+.rich-text:focus-within { border-color:#423242 }
+.rich-text .tiptap .is-editor-empty:first-child::before { content:attr(data-placeholder); float:left; height:0; color:#736a72; pointer-events:none }
+.rich-text .tiptap .ProseMirror-selectednode { outline:3px solid #b9963a; outline-offset:3px }
+.rich-text .tiptap iframe { pointer-events:none }
+.rich-text .tiptap :is(td,th) { border:1px dashed #b9aeb4; padding:8px!important; min-width:80px }
+.editor-details { margin-top:24px; min-width:0; padding:4px 20px 16px; border:1px solid var(--line); border-radius:4px }
+.editor-details legend { padding:0 8px; margin-left:-8px; font-weight:600; font-size:1.125rem }
+.editor-categories { margin-top:20px }
+.editor-categories > p { font-weight:600; font-size:.9375rem }
+.editor-categories label { display:inline-flex; align-items:center; gap:8px; margin:8px 20px 0 0; font-weight:400 }
+.editor-preview { max-width:820px; margin:32px auto 0 }
+.editor-preview h1 { font-size:2.5rem; margin-bottom:24px }
+.editor-preview > p { margin-bottom:24px }
+.editor-preview > img { width:100%; margin-bottom:32px }
+@media (max-width:900px) {
+  .blog-editor-page { padding-inline:16px }
+  .editor-layout { grid-template-columns:minmax(0,1fr) }
+  .editor-articles { position:static }
+  .article-list { max-height:240px; min-height:0 }
+  .editor-document { padding:16px }
+  .editor-bar { position:static; margin:-16px -16px 0; padding:12px 16px }
+  .toolbar { position:static }
+  .rich-text .tiptap { padding-inline:16px }
+}

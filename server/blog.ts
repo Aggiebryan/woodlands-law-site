@@ -13,7 +13,10 @@ export async function publishedPosts(env:Env) {
  for(const entry of await entries(env)) {if(entry.published)merged.set(entry.slug,JSON.parse(entry.published));else merged.delete(entry.slug);}
  return [...merged.values()].sort((a,b)=>b.date.localeCompare(a.date));
 }
-export const cleanArticle=(html:string)=>sanitizeHtml(html,{allowedTags:[...sanitizeHtml.defaults.allowedTags,'img','figure','figcaption','h1','h2','span','iframe'],allowedAttributes:{a:['href','title','target','rel'],img:['src','alt','width','height','loading'],iframe:['src','title','width','height','loading','allowfullscreen'], '*':['class'], td:['colspan','rowspan'],th:['colspan','rowspan']},allowedIframeHostnames:['www.youtube.com','www.youtube-nocookie.com'],allowedSchemes:['http','https','mailto','tel'],allowProtocolRelative:false,transformTags:{a:sanitizeHtml.simpleTransform('a',{rel:'noopener noreferrer'})}});
+// Only the formatting that the editor offers. Everything else in a style attribute is dropped.
+const color=[/^#[0-9a-f]{3,8}$/i,/^rgba?\([\d\s.,%/]+\)$/i];
+const articleStyles={'font-size':[/^\d{1,2}(?:\.\d+)?(?:px|pt)$/],'font-family':[/^[\w\s"',-]{1,120}$/],'color':color,'background-color':color,'text-align':[/^(?:left|right|center|justify)$/]};
+export const cleanArticle=(html:string)=>sanitizeHtml(html,{allowedTags:[...sanitizeHtml.defaults.allowedTags,'img','figure','figcaption','h1','h2','span','iframe'],allowedAttributes:{a:['href','title','target','rel'],img:['src','alt','width','height','loading'],iframe:['src','title','width','height','loading','allowfullscreen'], '*':['class','style'], td:['colspan','rowspan'],th:['colspan','rowspan']},allowedStyles:{'*':articleStyles},allowedIframeHostnames:['www.youtube.com','www.youtube-nocookie.com'],allowedSchemes:['http','https','mailto','tel'],allowProtocolRelative:false,transformTags:{a:sanitizeHtml.simpleTransform('a',{rel:'noopener noreferrer'})}});
 function cleanPost(input:any,slug:string,id:number) {
  if(typeof input?.title?.rendered!=='string'||!input.title.rendered.trim())throw new Error('Enter a title.');
  if(typeof input?.content?.rendered!=='string'||input.content.rendered.length>500000)throw new Error('Article content is invalid or too long.');
