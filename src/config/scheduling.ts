@@ -2,7 +2,7 @@
 // Settings > Calendar & appointments > Copy link.
 // Only `firm` is required. Any blank link falls back to the firm booking page.
 const CLIO_BOOKING_LINKS = {
-  firm: "",
+  firm: "https://woodlandslaw.cliogrow.com/book",
   gwendolynRees: "",
   bryanHolman: "",
   personalInjury: "",
