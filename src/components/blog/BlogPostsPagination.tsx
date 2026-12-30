@@ -1,5 +1,6 @@
 
 import React from "react";
+import { pageHref } from "@/lib/page-number";
 import {
   Pagination,
   PaginationContent,
@@ -12,13 +13,11 @@ import {
 interface BlogPostsPaginationProps {
   currentPage: number;
   totalPages: number;
-  onPageChange: (page: number) => void;
 }
 
 const BlogPostsPagination: React.FC<BlogPostsPaginationProps> = ({ 
   currentPage, 
-  totalPages, 
-  onPageChange 
+  totalPages
 }) => {
   if (totalPages <= 1) return null;
 
@@ -48,7 +47,7 @@ const BlogPostsPagination: React.FC<BlogPostsPaginationProps> = ({
           <PaginationItem>
             <PaginationPrevious 
               className="bg-white text-gray-600 hover:bg-law-gray-light"
-              onClick={() => onPageChange(currentPage - 1)} 
+              href={pageHref(currentPage - 1)} 
             />
           </PaginationItem>
         )}
@@ -56,7 +55,7 @@ const BlogPostsPagination: React.FC<BlogPostsPaginationProps> = ({
         {pageRange.map(page => (
           <PaginationItem key={page}>
             <PaginationLink
-              onClick={() => onPageChange(page)}
+              href={pageHref(page)}
               isActive={page === currentPage}
               className={
                 page === currentPage
@@ -73,7 +72,7 @@ const BlogPostsPagination: React.FC<BlogPostsPaginationProps> = ({
           <PaginationItem>
             <PaginationNext 
               className="bg-white text-gray-600 hover:bg-law-gray-light"
-              onClick={() => onPageChange(currentPage + 1)} 
+              href={pageHref(currentPage + 1)} 
             />
           </PaginationItem>
         )}

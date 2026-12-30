@@ -5,6 +5,7 @@ import BlogPostsLoading from "./blog/BlogPostsLoading";
 import BlogPostsError from "./blog/BlogPostsError";
 import BlogPostsPagination from "./blog/BlogPostsPagination";
 import { fetchPosts, type WordPressPost } from "@/services/wordPressService";
+import { usePageNumber } from '@/lib/page-number';
 import { useInitialPosts } from '@/components/blog/BlogDataContext';
 
 interface BlogPostsGridProps {
@@ -14,10 +15,10 @@ interface BlogPostsGridProps {
 
 const BlogPostsGrid = ({ categories, limit = 6 }: BlogPostsGridProps) => {
   const initialPosts = useInitialPosts().filter(p => !categories?.length || p.categories.some(id => categories.includes(id)));
-  const [posts, setPosts] = useState<WordPressPost[]>(initialPosts.slice(0, limit));
+  const currentPage = usePageNumber();
+  const [posts, setPosts] = useState<WordPressPost[]>(initialPosts.slice((currentPage - 1) * limit, currentPage * limit));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(Math.max(1, Math.ceil(initialPosts.length / limit)));
 
   const loadPosts = async () => {
@@ -73,7 +74,6 @@ const BlogPostsGrid = ({ categories, limit = 6 }: BlogPostsGridProps) => {
         <BlogPostsPagination 
           currentPage={currentPage}
           totalPages={totalPages}
-          onPageChange={(page) => setCurrentPage(page)}
         />
       )}
     </>

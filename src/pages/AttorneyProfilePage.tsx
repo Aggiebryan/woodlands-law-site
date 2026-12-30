@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { origin, personId } from "@/components/StructuredData";
 import IntakeSchedulerDialog from "@/components/schedule/IntakeSchedulerDialog";
 import type { BookingCalendar } from "@/config/scheduling";
 
@@ -16,6 +17,7 @@ interface AttorneyInfo {
   metaTitle?: string;
   metaDescription?: string;
   calendar?: BookingCalendar;
+  sameAs?: string[];
 }
 
 const AttorneyProfilePage = () => {
@@ -65,6 +67,7 @@ const AttorneyProfilePage = () => {
       metaTitle: "Bryan Holman | Associate Attorney | Woodlands Law",
       metaDescription: "Bryan Holman is a Texas attorney and South Texas College of Law graduate who worked as an insurance adjuster and entrepreneur serving clients in The Woodlands.",
       calendar: "bryanHolman",
+      sameAs: ["https://www.avvo.com/attorneys/77380-tx-bryan-holman-5325264.html"],
       bio: <>
           <p className="mb-4 text-justify">
             Born and raised in Texas, Bryan Holman has dedicated his life to professional excellence and unwavering service. A proud graduate of Texas A&M University, Bryan earned a Bachelor of Science degree, laying a solid foundation for his future academic endeavors. He continued his education by earning a Juris Doctor from the South Texas College of Law.
@@ -165,8 +168,26 @@ const AttorneyProfilePage = () => {
     );
   }
 
+  const person = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": personId(attorney.id),
+    name: attorney.name,
+    jobTitle: attorney.title,
+    url: `${origin}/team/${attorney.id}/`,
+    image: origin + encodeURI(attorney.image),
+    description: attorney.metaDescription,
+    worksFor: { "@id": `${origin}/#firm` },
+    // Education entries read "Degree, School" with an optional honor after the school.
+    alumniOf: attorney.education?.map(item => ({ "@type": "EducationalOrganization", name: item.split(", ")[1] })),
+    hasCredential: attorney.admissions?.map(name => ({ "@type": "EducationalOccupationalCredential", credentialCategory: "Bar admission", name })),
+    award: attorney.awards,
+    sameAs: attorney.sameAs,
+  };
+
   return <div className="pt-20">
       <Helmet>
+        <script type="application/ld+json">{JSON.stringify(person)}</script>
         <link rel="canonical" href={`https://woodlands.law/team/${id}/`} />
         <title>{attorney.metaTitle || `${attorney.name} | ${attorney.title} | Woodlands Law`}</title>
         <meta name="description" content={attorney.metaDescription || `Learn about ${attorney.name}, ${attorney.title} at Woodlands Law.`} />

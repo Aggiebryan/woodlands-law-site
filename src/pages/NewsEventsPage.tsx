@@ -4,12 +4,14 @@ import { Calendar } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import BlogPostsGrid from "@/components/BlogPostsGrid";
 import { fetchCategories, fetchEvents, initialCategories, type WordPressEvent } from "@/services/wordPressService";
+import { pageHref, usePageNumber } from '@/lib/page-number';
 import { useInitialEvents } from '@/components/blog/BlogDataContext';
 import { selectEvents, formatEventDate as eventDateLabel, formatEventTime } from '@/lib/event-date';
 import { blogText } from '@/lib/blog-text';
 import NewsletterSignup from "@/components/blog/NewsletterSignup";
 
 const NewsEventsPage = () => {
+  const page = usePageNumber();
   const initialEvents = useInitialEvents();
   const [categories, setCategories] = useState<Record<number, string>>(initialCategories);
   const [loadingCategories, setLoadingCategories] = useState(false);
@@ -62,6 +64,7 @@ const NewsEventsPage = () => {
       <Helmet>
         <title>Legal News & Updates | Woodlands Law</title>
         <meta name="description" content="Stay informed with the latest legal news, firm updates, and Texas law insights from the attorneys at Woodlands Law." />
+        {page > 1 && <link rel="canonical" href={`https://woodlands.law/news-events/${pageHref(page)}`} />}
       </Helmet>
       {/* Page Header */}
       <div className="relative bg-law-purple py-16">
@@ -97,7 +100,7 @@ const NewsEventsPage = () => {
                     {Object.entries(categories).map(([id, name]) => (
                       <Link 
                         key={id} 
-                        to={`/blog/category/${id}`} 
+                        to={`/wp/category/${id}`} 
                         className="inline-block px-4 py-1 rounded-full bg-law-gray-light hover:bg-law-purple hover:text-white transition-colors text-law-purple font-medium"
                       >
                         {name}

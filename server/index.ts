@@ -3,6 +3,8 @@ import { isEditor } from './auth';
 import { handleEventsApi, publishedEvents } from './events';
 import { handleNewsletter } from './newsletter';
 import { render } from '../src/entry-server';
+import routes from '../content/routes.json';
+import { buildSitemap } from '../scripts/sitemap.js';
 import template from '../dist/template.html';
 const htmlResponse = (html: string, status = 200) => new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 export default {
@@ -16,6 +18,7 @@ export default {
       const newsletter = await handleNewsletter(request, env);
       if (newsletter) return newsletter;
       if (url.pathname.startsWith('/api/blog/')) return await handleApi(request, env);
+      if (url.pathname === '/sitemap.xml') return new Response(buildSitemap(routes, await publishedPosts(env), await publishedEvents(env)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
       if (url.pathname.startsWith('/admin')) {
         if (!await isEditor(request, env)) return htmlResponse('<h1>Blog editor sign-in</h1><p>Sign in through Cloudflare Access with your @woodlands.law email address.</p><p>If sign-in is not available yet, the private editor is awaiting activation.</p>', 403);
       }
@@ -28,7 +31,7 @@ export default {
         const eventSlug = /^\/events\/(.+)$/.exec(path)?.[1];
         const exists = (!slug || !!article) && (!eventSlug || events.some(event => event.slug === eventSlug));
         const initialPosts = slug ? article ? [article, ...posts.filter(p => p.id !== article.id && p.categories.some(id => article.categories.includes(id))).slice(0, 3)] : [] : posts;
-        const { html, helmet } = render(path, initialPosts, events);
+        const { html, helmet } = render(path + url.search, initialPosts, events);
         const tags = [helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()].join('\n');
         const data = JSON.stringify(initialPosts).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
         const eventData = JSON.stringify(events).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');

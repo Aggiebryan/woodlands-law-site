@@ -4,12 +4,15 @@ import { useInitialPosts } from '@/components/blog/BlogDataContext';
 import { blogText as stripHtml } from '@/lib/blog-text';
 import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { origin, personId } from "@/components/StructuredData";
 import ServicesPageHeader from "@/components/ServicesPageHeader";
 import BlogPostLoading from "@/components/blog/BlogPostLoading";
 import BlogPostError from "@/components/blog/BlogPostError";
 import BlogPostContent from "@/components/blog/BlogPostContent";
 import BlogPostSidebar from "@/components/blog/BlogPostSidebar";
 import { fetchPostBySlug, fetchRelatedPosts, type WordPressPost } from "@/services/wordPressService";
+
+const staffIds: Record<string, string> = { "Gwendolyn Rees": "gwendolyn-rees", "Bryan Holman": "bryan-holman", "Bonny Creed": "bonny-creed", "Julie Dunlap": "julie-dunlap", "Courtney Fields": "courtney-fields" };
 
 const BlogPostPage = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -66,9 +69,23 @@ const BlogPostPage = () => {
   const metaDescription = stripHtml(post.excerpt.rendered).slice(0, 160);
   const featuredImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
+  const author = post._embedded?.author?.[0]?.name;
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: stripHtml(post.title.rendered),
+    description: metaDescription,
+    datePublished: post.date.slice(0, 10),
+    mainEntityOfPage: `${origin}/wp/${slug}`,
+    image: featuredImage && new URL(featuredImage, origin).href,
+    author: author && { "@type": "Person", name: author, ...(staffIds[author] && { "@id": personId(staffIds[author]), url: `${origin}/team/${staffIds[author]}/` }) },
+    publisher: { "@id": `${origin}/#firm` },
+  };
+
   return (
     <div className="pt-20 font-serif">
       <Helmet>
+        <script type="application/ld+json">{JSON.stringify(article).replace(/</g, "\\u003c")}</script>
         <title>{stripHtml(post.title.rendered)} | Woodlands Law Blog</title>
         <meta name="description" content={metaDescription} />
         <meta property="og:title" content={stripHtml(post.title.rendered)} />
