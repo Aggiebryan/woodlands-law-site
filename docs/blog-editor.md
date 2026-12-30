@@ -1,6 +1,6 @@
 # Blog editor
 
-Open https://woodlands.law/admin/blog and sign in with your firm email address. Cloudflare Access verifies the email; the Worker also verifies the signed session and allows only addresses ending in @woodlands.law.
+Open https://woodlands.law/admin/blog and choose **Microsoft Entra ID** to sign in with your firm Microsoft account. The emailed one-time code still works as a backup. Cloudflare Access verifies the email; the Worker also verifies the signed session and allows only addresses ending in @woodlands.law.
 
 Choose **New article**, enter the title, and write. The toolbar has paragraph styles, fonts, font sizes, bold, italic, underline, strikethrough, text color, highlight, alignment, lists, quotations, links, photos, YouTube videos, and tables. Text pasted from Word or a web page keeps its bold, lists, links, and headings, and takes on the website's own font and size.
 
@@ -14,11 +14,11 @@ The recovered WordPress export contains 83 posts and 81 locally stored media fil
 
 The repository build produces the static site and the Worker. `wrangler.jsonc` binds static assets and the D1 database. The additive SQL migration is in `migrations/0001_blog.sql`; it must run once against production before editing is enabled.
 
-Cloudflare Access must protect both `woodlands.law/admin/*` and `www.woodlands.law/admin/*`, along with the matching `/api/blog/admin*` paths. Use an Allow policy with **Emails ending in** `woodlands.law`, email one-time PIN sign-in, and a six-hour session. Set `ACCESS_TEAM_DOMAIN` to the account's actual `TEAM.cloudflareaccess.com` hostname and `ACCESS_AUD` to that application's audience. These identifiers are not passwords. If either identifier is absent, editor requests are denied. Public posts and other website pages continue to work. Direct Worker URLs also require a verified Access assertion to edit.
+Cloudflare Access must protect both `woodlands.law/admin/*` and `www.woodlands.law/admin/*`, along with the matching `/api/blog/admin*` paths. Use an Allow policy with **Emails ending in** `woodlands.law`, Microsoft Entra ID sign-in with the email one-time PIN as a backup, and a six-hour session. Set `ACCESS_TEAM_DOMAIN` to the account's actual `TEAM.cloudflareaccess.com` hostname and `ACCESS_AUD` to that application's audience. These identifiers are not passwords. If either identifier is absent, editor requests are denied. Public posts and other website pages continue to work. Direct Worker URLs also require a verified Access assertion to edit.
 
 Run `npm run build`, `npm run test:blog`, and `npx tsc --noEmit -p tsconfig.app.json` before publishing code. The tests use isolated SQLite storage and temporary signing keys, never the production database. Cloudflare's D1 Time Travel provides recovery within the account's retention period; the original content and media export remains tracked in GitHub.
 
-The production Access application is **Woodlands Law Blog Editor**, ID `ad1a823a-be07-41ad-89ca-0b23099d9af6`. Its Allow policy is **Woodlands Law staff**, restricted to `@woodlands.law` addresses, and its sole identity provider is **One-time PIN**. The actual team hostname and application audience are recorded in `wrangler.jsonc` and in the Worker's production runtime variables. If the Access application is replaced, update both values before deploying.
+The production Access application is **Woodlands Law Blog Editor**, ID `ad1a823a-be07-41ad-89ca-0b23099d9af6`. Its Allow policy is **Woodlands Law staff**, restricted to `@woodlands.law` addresses, and its login methods are **Microsoft Entra ID** and **One-time PIN**. Entra uses the single-tenant app registration **Woodlands Law Blog Editor (Cloudflare)**, client ID `b9a197a6-842d-4f82-ad0c-6491791dcfa2`. Its client secret expires on the date shown under **Certificates & secrets** in Entra. Before then, create a new secret there and paste it into Cloudflare under **Zero Trust > Integrations > Identity providers > Microsoft Entra ID**, or Entra sign-in will stop working. The older Entra app named **Cloudflare Access** belongs to a different Cloudflare team and is not used here. The actual team hostname and application audience are recorded in `wrangler.jsonc` and in the Worker's production runtime variables. If the Access application is replaced, update both values before deploying.
 
 ## Events
 
