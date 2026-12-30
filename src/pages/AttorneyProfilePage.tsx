@@ -91,11 +91,11 @@ const AttorneyProfilePage = () => {
     },
     "bonny-creed": {
       id: "bonny-creed",
-      name: "Bonny Creed",
+      name: "Bonny M. Creed",
       title: "Associate Attorney",
       image: "/2027/bonny-creed-portrait.webp",
-      metaTitle: "Bonny Creed | Associate Attorney | Woodlands Law",
-      metaDescription: "Bonny Creed is a Texas attorney, Army combat veteran, and former Killeen police officer who practices personal injury, DTPA, and estate law in The Woodlands.",
+      metaTitle: "Bonny M. Creed | Associate Attorney | Woodlands Law",
+      metaDescription: "Bonny M. Creed is a Texas attorney, Army combat veteran, and former Killeen police officer who practices personal injury, DTPA, and estate law in The Woodlands.",
       bio: <>
           <p className="mb-4 text-justify">
             Bonny is an Associate Attorney at Woodlands Law, where she focuses her practice on personal injury, DTPA, and estate law. Her career has been about service, first in uniform, then on patrol, and now in the practice of law.

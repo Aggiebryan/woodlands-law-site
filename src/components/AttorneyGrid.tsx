@@ -10,7 +10,7 @@ export const attorneys = [
     bio: "Bryan spent nearly 14 years adjusting insurance claims before practicing law. He represents clients in insurance, consumer and business disputes.",
   },
   {
-    name: "Bonny Creed", role: "Attorney", image: "/2027/bonny-creed-portrait.webp", path: "/team/bonny-creed",
+    name: "Bonny M. Creed", role: "Attorney", image: "/2027/bonny-creed-portrait.webp", path: "/team/bonny-creed",
     bio: "Bonny is an Army combat veteran and former Killeen police officer. She represents clients in personal injury, DTPA and estate matters.",
   },
 ];
