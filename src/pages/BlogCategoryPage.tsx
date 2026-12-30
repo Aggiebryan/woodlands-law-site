@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { pageHref, usePageNumber } from '@/lib/page-number';
 import { useInitialPosts } from '@/components/blog/BlogDataContext';
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -12,11 +13,11 @@ const BlogCategoryPage = () => {
   const { categoryId } = useParams<{ categoryId: string }>();
   const navigate = useNavigate();
   const initialPosts = useInitialPosts().filter(p => p.categories.includes(Number(categoryId)));
-  const [posts, setPosts] = useState<WordPressPost[]>(initialPosts.slice(0, 10));
+  const currentPage = usePageNumber();
+  const [posts, setPosts] = useState<WordPressPost[]>(initialPosts.slice((currentPage - 1) * 10, currentPage * 10));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [categoryName, setCategoryName] = useState<string>(initialCategories[Number(categoryId)] || '');
-  const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(Math.max(1, Math.ceil(initialPosts.length / 10)));
   const [allCategories, setAllCategories] = useState<Record<number, string>>(initialCategories);
 
@@ -72,10 +73,6 @@ const BlogCategoryPage = () => {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   };
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-
   return (
     <div className="pt-20 font-serif">
       <Helmet>
@@ -83,7 +80,7 @@ const BlogCategoryPage = () => {
         <meta name="description" content={`Read ${categoryName || 'legal'} articles and insights from Woodlands Law. Trusted legal guidance for Texas residents.`} />
         <meta property="og:title" content={`${categoryName || 'Blog'} | Woodlands Law`} />
         <meta property="og:description" content={`Read ${categoryName || 'legal'} articles and insights from Woodlands Law.`} />
-        <link rel="canonical" href={`https://woodlands.law/wp/category/${categoryId}`} />
+        <link rel="canonical" href={`https://woodlands.law/wp/category/${categoryId}${currentPage > 1 ? pageHref(currentPage) : ''}`} />
       </Helmet>
       <ServicesPageHeader
         title={categoryName || "Category"}
@@ -202,24 +199,13 @@ const BlogCategoryPage = () => {
                 {totalPages > 1 && (
                   <div className="flex justify-center mt-12">
                     <div className="flex items-center gap-2">
-                      {/* Previous page button */}
-                      <button
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        disabled={currentPage === 1}
-                        className={`px-3 py-1 rounded ${
-                          currentPage === 1
-                            ? 'text-gray-400 cursor-not-allowed'
-                            : 'text-law-purple hover:bg-law-purple hover:text-white'
-                        }`}
-                      >
-                        ←
-                      </button>
-                      
-                      {/* Page numbers */}
+                      {currentPage > 1 && <Link to={pageHref(currentPage - 1)} aria-label="Previous page" className="px-3 py-1 rounded text-law-purple hover:bg-law-purple hover:text-white">←</Link>}
                       {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                        <button
+                        <Link
                           key={page}
-                          onClick={() => handlePageChange(page)}
+                          to={pageHref(page)}
+                          aria-label={`Page ${page}`}
+                          aria-current={currentPage === page ? 'page' : undefined}
                           className={`px-3 py-1 rounded ${
                             currentPage === page
                               ? 'bg-law-purple text-white'
@@ -227,21 +213,9 @@ const BlogCategoryPage = () => {
                           }`}
                         >
                           {page}
-                        </button>
+                        </Link>
                       ))}
-                      
-                      {/* Next page button */}
-                      <button
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                        className={`px-3 py-1 rounded ${
-                          currentPage === totalPages
-                            ? 'text-gray-400 cursor-not-allowed'
-                            : 'text-law-purple hover:bg-law-purple hover:text-white'
-                        }`}
-                      >
-                        →
-                      </button>
+                      {currentPage < totalPages && <Link to={pageHref(currentPage + 1)} aria-label="Next page" className="px-3 py-1 rounded text-law-purple hover:bg-law-purple hover:text-white">→</Link>}
                     </div>
                   </div>
                 )}

@@ -145,4 +145,28 @@ const csv = await response.text(); assert.ok(csv.includes('"second@example.com"'
 assert.ok((await subscribers()).find(s => s.email === 'reader@example.com').unsubscribed_at);
 assert.equal((await join('reader@example.com')).status, 200);
 assert.equal((await subscribers()).find(s => s.email === 'reader@example.com').unsubscribed_at, null);
+// Search engines: the live sitemap follows publishing, every post is linked, and each profile and article describes itself.
+const sitemap = async () => (await call('/sitemap.xml', { jwt: null })).text();
+const live = await (await call('/api/blog/posts', { jwt: null })).json();
+let map = await sitemap();
+for (const { slug } of live) assert.ok(map.includes('<loc>https://woodlands.law/wp/' + slug + '</loc>'), slug);
+assert.ok(map.includes('<loc>https://woodlands.law/our-team/</loc>')); assert.ok(!map.includes(post.slug)); assert.ok(!map.includes('/admin'));
+const found = { ...post, slug: 'isolated-sitemap-test' };
+await save('draft', 0, found); assert.ok(!(await sitemap()).includes(found.slug));
+await save('publish', 1, found); assert.ok((await sitemap()).includes(found.slug));
+await save('unpublish', 2, found); assert.ok(!(await sitemap()).includes(found.slug));
+const linked = new Set();
+for (let page = 1, seen = 1; page <= seen; page++) {
+ const html = await (await call('/news-events?page=' + page, { jwt: null })).text();
+ for (const [, slug] of html.matchAll(/href="\/wp\/([a-z0-9-]+)"/g)) linked.add(slug);
+ for (const [, next] of html.matchAll(/href="[^"]*\?page=(\d+)"/g)) seen = Math.max(seen, Number(next));
+ if (page === 2) assert.ok(html.includes('rel="canonical" href="https://woodlands.law/news-events/?page=2"'));
+}
+assert.deepEqual(live.map(p => p.slug).filter(slug => !linked.has(slug)), []);
+const schema = html => [...html.matchAll(/<script[^>]*ld\+json[^>]*>(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
+const article = schema(await (await call('/wp/' + live[1].slug, { jwt: null })).text()).find(s => s['@type'] === 'BlogPosting');
+assert.equal(article.datePublished, live[1].date.slice(0, 10)); assert.equal(article.author.name, live[1]._embedded.author[0].name);
+const profile = schema(fs.readFileSync('dist/client/team/bryan-holman/index.html', 'utf8')).find(s => s['@type'] === 'Person');
+assert.deepEqual(profile.alumniOf.map(s => s.name), ['South Texas College of Law', 'Texas A&M University', 'Blinn College']);
+assert.equal(article.author['@id']?.endsWith('/#person'), true);
 console.log('PASS: 83 recovered posts and media; verified domain-wide JWT sign-in; rejected forged, expired, wrong-audience and outsider tokens; private article and event drafts; publishing and unpublishing; event photos, descriptions and SSR routes; valid Central dates and times; safe HTML; concurrent-edit protection; image persistence; legacy routes; newsletter sign-ups saved, staff-only list, removal and download.');

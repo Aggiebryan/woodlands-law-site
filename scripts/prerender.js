@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import { getAllRoutes } from './routes.js';
+import { buildSitemap } from './sitemap.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -16,6 +17,9 @@ async function prerender() {
   // 2. Read the client HTML template
   const template = fs.readFileSync(path.join(clientDir, 'index.html'), 'utf-8');
   fs.writeFileSync(path.join(rootDir, 'dist', 'template.html'), template);
+
+  const content = name => JSON.parse(fs.readFileSync(path.join(rootDir, 'content', name)));
+  fs.writeFileSync(path.join(clientDir, 'sitemap.xml'), buildSitemap(content('routes.json'), content('posts.json'), content('events.json')));
 
   // 3. Get all routes to pre-render
   const routes = await getAllRoutes();

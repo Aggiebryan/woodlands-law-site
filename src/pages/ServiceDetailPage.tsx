@@ -240,7 +240,7 @@ const ServiceDetailPage = () => {
         <meta name="description" content={`${service.description} Woodlands Law serves clients in Montgomery County and Harris County, Texas.`} />
         <meta property="og:title" content={`${service.title} | Woodlands Law`} />
         <meta property="og:description" content={service.description} />
-        <link rel="canonical" href={`https://woodlands.law/service/${id}`} />
+        <link rel="canonical" href={`https://woodlands.law/service/${id}/`} />
       </Helmet>
       {/* Page Header */}
       <div className="relative bg-law-purple py-16">

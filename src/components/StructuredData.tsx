@@ -4,13 +4,15 @@ import { attorneys } from "./AttorneyGrid";
 import { practices } from "./PracticeDirectory";
 import { streetAddress } from "@/data/office";
 
-const origin = "https://woodlands.law";
+export const origin = "https://woodlands.law";
 export const description = "Woodlands Law attorneys in The Woodlands, Texas, handle insurance claims, consumer and contract disputes, personal injury, estate planning and business formation.";
+export const personId = (id: string) => `${origin}/team/${id}/#person`;
 const firm = {
   "@context": "https://schema.org",
   "@type": "LegalService",
   "@id": origin + "/#firm",
   name: "Woodlands Law",
+  legalName: "Woodlands Law Group, PLLC",
   url: origin + "/",
   description,
   slogan: "Rooted in Justice",
@@ -23,6 +25,7 @@ const firm = {
     addressRegion: "TX", postalCode: "77380", addressCountry: "US",
   },
   areaServed: ["The Woodlands", "Greater Houston", "Montgomery County", "Harris County", "Texas"],
+  sameAs: ["https://www.facebook.com/woodlandslaw/", "https://www.instagram.com/woodlandslaw/", "https://linkedin.com/company/woodlandslaw"],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -33,12 +36,12 @@ const firm = {
 const homepageFirm = {
   ...firm,
   employee: attorneys.map(({ name, role, path, image }) => ({
-    "@type": "Person", name, jobTitle: role, url: origin + path, image: origin + image,
+    "@type": "Person", "@id": personId(path.slice(6)), name, jobTitle: role, url: origin + path + "/", image: origin + image,
   })),
   hasOfferCatalog: {
     "@type": "OfferCatalog", name: "Practice Areas",
     itemListElement: practices.map(({ name, slug }) => ({
-      "@type": "Offer", itemOffered: { "@type": "Service", name, url: origin + "/practice-areas/" + slug },
+      "@type": "Offer", itemOffered: { "@type": "Service", name, url: origin + "/practice-areas/" + slug + "/" },
     })),
   },
 };

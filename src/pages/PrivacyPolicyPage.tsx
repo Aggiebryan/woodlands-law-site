@@ -13,7 +13,7 @@ const PrivacyPolicyPage = () => {
     <div className="pt-20">
       <Helmet>
         <title>Privacy Policy | Woodlands Law</title>
-        <meta name="description" content="Read the privacy policy for woodlands.law to understand how The Woodlands Law Firm collects, uses, and protects your personal information when you visit our website." />
+        <meta name="description" content="Read the privacy policy for woodlands.law to understand how Woodlands Law collects, uses, and protects your personal information when you visit our website." />
       </Helmet>
       {/* Page Header */}
       <div className="relative bg-law-purple py-12">
@@ -30,7 +30,7 @@ const PrivacyPolicyPage = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto prose prose-lg">
             <p>
-              This Privacy Policy describes how The Woodlands Law Firm ("we," "us," or "our") collects, uses, and discloses your personal information when you visit our website, use our services, or otherwise interact with us. By using our website or services, you consent to the practices described in this policy.
+              This Privacy Policy describes how Woodlands Law Group, PLLC, doing business as Woodlands Law ("we," "us," or "our") collects, uses, and discloses your personal information when you visit our website, use our services, or otherwise interact with us. By using our website or services, you consent to the practices described in this policy.
             </p>
             
             <h2>Information We Collect</h2>
@@ -105,7 +105,7 @@ const PrivacyPolicyPage = () => {
             </p>
             
             <address>
-              The Woodlands Law Firm<br />
+              Woodlands Law<br />
               {streetAddress}<br />
               The Woodlands, TX 77380<br />
               Phone: (832) 626-0116<br />

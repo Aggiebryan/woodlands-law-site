@@ -11,7 +11,7 @@ const AttorneyAdvertisingPage = () => {
     <div className="pt-20">
       <Helmet>
         <title>Attorney Advertising Notice | Woodlands Law</title>
-        <meta name="description" content="This page contains the attorney advertising disclosure for The Woodlands Law Firm, in compliance with the Texas Disciplinary Rules of Professional Conduct." />
+        <meta name="description" content="This page contains the attorney advertising disclosure for Woodlands Law, in compliance with the Texas Disciplinary Rules of Professional Conduct." />
       </Helmet>
       {/* Page Header */}
       <div className="relative bg-law-purple py-12">
@@ -29,7 +29,7 @@ const AttorneyAdvertisingPage = () => {
               This website provides general information about legal matters. It does not constitute legal advice and
               does not create an attorney–client relationship. An attorney–client relationship is formed only through a
               written agreement signed by the firm and the client in accordance with Texas law. The principal office of
-              The Woodlands Law Firm, PLLC is located in The Woodlands, Texas. Attorneys Gwendolyn Rees and Bryan C.
+              Woodlands Law Group, PLLC, doing business as Woodlands Law, is located in The Woodlands, Texas. Attorneys Gwendolyn Rees and Bryan C.
               Holman are responsible for the content of this website.
             </p>
 
@@ -54,7 +54,7 @@ const AttorneyAdvertisingPage = () => {
             <div className="gold-underline mb-6"></div>
 
             <p>
-              Communication with The Woodlands Law Firm through this website does not create an attorney-client
+              Communication with Woodlands Law through this website does not create an attorney-client
               relationship. Please do not send confidential information to us until an attorney-client relationship has
               been established.
             </p>
@@ -63,8 +63,8 @@ const AttorneyAdvertisingPage = () => {
             <div className="gold-underline mb-6"></div>
 
             <p>
-              The Woodlands Law Firm practices law only in jurisdictions where its attorneys are admitted to practice.
-              Attorneys at The Woodlands Law Firm are admitted to practice law in the State of Texas. The materials on
+              Woodlands Law practices law only in jurisdictions where its attorneys are admitted to practice.
+              Attorneys at Woodlands Law are admitted to practice law in the State of Texas. The materials on
               this website have been prepared for informational purposes only and are not legal advice.
             </p>
           </div>

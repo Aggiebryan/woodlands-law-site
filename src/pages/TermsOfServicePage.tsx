@@ -30,11 +30,11 @@ const TermsOfServicePage = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto prose prose-lg">
             <p className="text-sm text-gray-600 mb-6">
-              Last Updated: {new Date().toLocaleDateString()}
+              Last Updated: December 29, 2026
             </p>
             
             <p>
-              Welcome to The Woodlands Law Firm website. These Terms of Service ("Terms") govern your use of our website located at woodlands.law and any related services provided by The Woodlands Law Firm ("we," "us," or "our").
+              Welcome to the Woodlands Law website. These Terms of Service ("Terms") govern your use of our website located at woodlands.law and any related services provided by Woodlands Law Group, PLLC, doing business as Woodlands Law ("we," "us," or "our").
             </p>
             
             <h2>Acceptance of Terms</h2>
@@ -49,7 +49,7 @@ const TermsOfServicePage = () => {
             
             <h2>Use License</h2>
             <p>
-              Permission is granted to temporarily download one copy of the materials on The Woodlands Law Firm's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:
+              Permission is granted to temporarily download one copy of the materials on Woodlands Law's website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:
             </p>
             <ul>
               <li>modify or copy the materials</li>
@@ -60,7 +60,7 @@ const TermsOfServicePage = () => {
             
             <h2>Attorney-Client Relationship</h2>
             <p>
-              Use of this website does not create an attorney-client relationship between you and The Woodlands Law Firm. An attorney-client relationship is formed only when you have signed a written retainer agreement with our firm.
+              Use of this website does not create an attorney-client relationship between you and Woodlands Law. An attorney-client relationship is formed only when you have signed a written retainer agreement with our firm.
             </p>
             
             <h2>Confidentiality</h2>
@@ -112,7 +112,7 @@ const TermsOfServicePage = () => {
             
             <h2>Limitation of Liability</h2>
             <p>
-              In no event shall The Woodlands Law Firm, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, punitive, consequential, or similar damages arising out of your use of our website.
+              In no event shall Woodlands Law, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, punitive, consequential, or similar damages arising out of your use of our website.
             </p>
             
             <h2>Governing Law</h2>
@@ -131,7 +131,7 @@ const TermsOfServicePage = () => {
             </p>
             
             <address>
-              The Woodlands Law Firm<br />
+              Woodlands Law<br />
               {streetAddress}<br />
               The Woodlands, TX 77380<br />
               Phone: (832) 626-0116<br />
