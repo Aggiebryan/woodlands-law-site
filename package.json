@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "build:worker": "node scripts/build-worker.mjs",
-    "test:blog": "node scripts/test-blog.mjs"
+    "test:blog": "node scripts/test-blog.mjs",
+    "test:intake": "node scripts/test-intake.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

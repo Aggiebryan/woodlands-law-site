@@ -131,6 +131,13 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
       });
 
       if (!res.ok) throw new Error("Server error");
+      // Also add the intake to Clio Grow. The firm already has it by email, so a failure here never stops the visitor.
+      fetch("/api/intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(() => undefined);
       // Track form submission in GTM/GA4
       (window as any).dataLayer = (window as any).dataLayer || [];
       (window as any).dataLayer.push({

@@ -2,6 +2,7 @@ import { handleApi, publishedPosts, type Env } from './blog';
 import { isEditor } from './auth';
 import { handleEventsApi, publishedEvents } from './events';
 import { handleNewsletter } from './newsletter';
+import { handleIntake } from './intake';
 import { render } from '../src/entry-server';
 import routes from '../content/routes.json';
 import { buildSitemap } from '../scripts/sitemap.js';
@@ -17,6 +18,8 @@ export default {
       if (url.pathname === '/api/blog/events' || url.pathname === '/api/blog/admin/events') return await handleEventsApi(request, env);
       const newsletter = await handleNewsletter(request, env);
       if (newsletter) return newsletter;
+      const intake = await handleIntake(request, env);
+      if (intake) return intake;
       if (url.pathname.startsWith('/api/blog/')) return await handleApi(request, env);
       if (url.pathname === '/sitemap.xml') return new Response(buildSitemap(routes, await publishedPosts(env), await publishedEvents(env)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
       if (url.pathname.startsWith('/admin')) {
