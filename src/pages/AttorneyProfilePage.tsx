@@ -38,6 +38,7 @@ const AttorneyProfilePage = () => {
       metaTitle: "Gwendolyn A. Rees | Managing Attorney | Woodlands Law",
       metaDescription: "Gwendolyn A. Rees is a Baylor Law graduate and the firm's managing attorney. She has practiced since 2007 in civil litigation, probate, and personal injury in Montgomery County, TX.",
       calendar: "gwendolynRees",
+      sameAs: ["https://www.avvo.com/attorneys/77380-tx-gwendolyn-simpson-1425610.html", "https://lawyers.justia.com/lawyer/gwendolyn-simpson-1672248"],
       bio: <>
           <p className="mb-4 text-justify">
             Gwendolyn A. Rees is a native Houstonian and a graduate of Baylor Law School. Experienced in the legal field since 1998, and licensed in 2007, Ms. Rees founded a general practice civil firm and has been assisting clients with legal matters involving civil litigation, transactions, probate, and personal injury ever since. In addition to her private practice, Ms. Rees was the staff attorney to the Honorable Kathleen Hamilton in the 359th Judicial District Court in Montgomery County, Texas.
