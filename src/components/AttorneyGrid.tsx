@@ -11,7 +11,7 @@ export const attorneys = [
   },
   {
     name: "Bonny Creed", role: "Attorney", image: "/2027/bonny-creed-portrait.webp", path: "/team/bonny-creed",
-    bio: "Bonny is an attorney with Woodlands Law in The Woodlands, Texas.",
+    bio: "Bonny is an Army combat veteran and former Killeen police officer. She represents clients in personal injury, DTPA and estate matters.",
   },
 ];
 
