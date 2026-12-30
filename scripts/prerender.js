@@ -31,20 +31,12 @@ async function prerender() {
 
   for (const route of routes) {
     try {
-      const { html: appHtml, helmet } = render(route);
-
-      // Build head tags from helmet
-      const headTags = [
-        helmet.title.toString(),
-        helmet.meta.toString(),
-        helmet.link.toString(),
-        helmet.script.toString(),
-      ].filter(Boolean).join('\n    ');
+      const { html: appHtml, head } = render(route);
 
       // Inject into template
       let pageHtml = template
         .replace('<!--app-html-->', appHtml)
-        .replace('<!--head-tags-->', headTags);
+        .replace('<!--head-tags-->', () => head);
 
       // Determine output file path
       const filePath = route === '/'
