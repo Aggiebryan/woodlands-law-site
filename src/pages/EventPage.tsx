@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Calendar, Clock, MapPin, Users } from "lucide-react";
+import { origin } from "@/components/StructuredData";
 import ServicesPageHeader from "@/components/ServicesPageHeader";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -103,6 +104,7 @@ const EventPage = () => {
 
   const stripHtml = (html: string) => html.replace(/<[^>]*>/g, '').trim();
   const eventDescription = stripHtml(event.excerpt.rendered).slice(0, 160);
+  const imagePath = event._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
 
   return (
     <div className="pt-20 font-serif">
@@ -112,6 +114,7 @@ const EventPage = () => {
         <meta property="og:title" content={stripHtml(event.title.rendered)} />
         <meta property="og:description" content={eventDescription} />
         <meta property="og:type" content="article" />
+        {imagePath && <meta property="og:image" content={new URL(imagePath, origin).href} />}
         <link rel="canonical" href={`https://woodlands.law/events/${slug}`} />
       </Helmet>
       <ServicesPageHeader

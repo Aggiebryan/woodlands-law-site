@@ -1,5 +1,8 @@
 import { Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
+import { origin } from "@/components/StructuredData";
+import { blogText } from "@/lib/blog-text";
+import ShareButtons from "./ShareButtons";
 import { articleProse } from "@/lib/article-prose";
 import { WordPressPost } from "@/services/wordPressService";
 
@@ -50,6 +53,8 @@ const BlogPostContent = ({ post, formatDate }: BlogPostContentProps) => {
         </div>
       )}
       
+      <ShareButtons url={`${origin}/wp/${post.slug}`} title={blogText(post.title.rendered)} />
+
       <div className="mt-8 border-t border-gray-200 pt-8">
         <Link 
           to="/news-events" 

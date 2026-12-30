@@ -67,7 +67,8 @@ const BlogPostPage = () => {
 
   // Strip HTML tags for meta description
   const metaDescription = stripHtml(post.excerpt.rendered).slice(0, 160);
-  const featuredImage = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+  const imagePath = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+  const featuredImage = imagePath && new URL(imagePath, origin).href;
 
   const author = post._embedded?.author?.[0]?.name;
   const article = {
@@ -77,7 +78,7 @@ const BlogPostPage = () => {
     description: metaDescription,
     datePublished: post.date.slice(0, 10),
     mainEntityOfPage: `${origin}/wp/${slug}`,
-    image: featuredImage && new URL(featuredImage, origin).href,
+    image: featuredImage,
     author: author && { "@type": "Person", name: author, ...(staffIds[author] && { "@id": personId(staffIds[author]), url: `${origin}/team/${staffIds[author]}/` }) },
     publisher: { "@id": `${origin}/#firm` },
   };
@@ -93,9 +94,6 @@ const BlogPostPage = () => {
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://woodlands.law/wp/${slug}`} />
         {featuredImage && <meta property="og:image" content={featuredImage} />}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={stripHtml(post.title.rendered)} />
-        <meta name="twitter:description" content={metaDescription} />
         <link rel="canonical" href={`https://woodlands.law/wp/${slug}`} />
       </Helmet>
       <ServicesPageHeader

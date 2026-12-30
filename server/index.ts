@@ -33,11 +33,10 @@ export default {
         const eventSlug = /^\/events\/(.+)$/.exec(path)?.[1];
         const exists = (!slug || !!article) && (!eventSlug || events.some(event => event.slug === eventSlug));
         const initialPosts = slug ? article ? [article, ...posts.filter(p => p.id !== article.id && p.categories.some(id => article.categories.includes(id))).slice(0, 3)] : [] : posts;
-        const { html, helmet } = render(path + url.search, initialPosts, events);
-        const tags = [helmet.title.toString(), helmet.meta.toString(), helmet.link.toString(), helmet.script.toString()].join('\n');
+        const { html, head } = render(path + url.search, initialPosts, events);
         const data = JSON.stringify(initialPosts).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
         const eventData = JSON.stringify(events).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-        return htmlResponse(template.replace('<!--app-html-->', html).replace('<!--head-tags-->', tags).replace('</head>', `<script>window.__BLOG_POSTS__=${data};window.__BLOG_EVENTS__=${eventData}</script></head>`), exists ? 200 : 404);
+        return htmlResponse(template.replace('<!--app-html-->', html).replace('<!--head-tags-->', () => head).replace('</head>', `<script>window.__BLOG_POSTS__=${data};window.__BLOG_EVENTS__=${eventData}</script></head>`), exists ? 200 : 404);
       }
       return env.ASSETS.fetch(request);
     } catch (error) {

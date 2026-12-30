@@ -164,6 +164,17 @@ for (let page = 1, seen = 1; page <= seen; page++) {
  if (page === 2) assert.ok(html.includes('rel="canonical" href="https://woodlands.law/news-events/?page=2"'));
 }
 assert.deepEqual(live.map(p => p.slug).filter(slug => !linked.has(slug)), []);
+// Link previews: every social tag appears once and describes the page being shared, never the homepage.
+const social = html => { const tags = [...html.matchAll(/<meta[^>]*(?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)"/g)].map(m => [m[1], m[2]]); assert.equal(new Set(tags.map(([name]) => name)).size, tags.length, 'repeated social tag'); return Object.fromEntries(tags); };
+for (const { slug, _embedded } of live) {
+ const html = await (await call('/wp/' + slug, { jwt: null })).text(); const tags = social(html); const photo = _embedded?.['wp:featuredmedia']?.[0]?.source_url;
+ assert.equal(tags['og:type'], 'article', slug); assert.equal(tags['og:url'], 'https://woodlands.law/wp/' + slug); assert.ok(html.includes('>' + tags['og:title'] + ' | Woodlands Law Blog</title>'), slug); assert.ok(tags['og:description'], slug);
+ assert.equal(tags['og:image'], new URL(photo || '/2027/waterway-twilight.webp', 'https://woodlands.law').href);
+ assert.ok(html.includes('sharer.php?u=' + encodeURIComponent('https://woodlands.law/wp/' + slug)), slug);
+}
+for (const path of ['/news-events', '/events', '/events/' + longEvent.slug, '/wp/missing-article']) assert.ok(social(await (await call(path, { jwt: null })).text())['og:title'], path);
+assert.ok(social(await (await call('/events/' + longEvent.slug, { jwt: null })).text())['og:image'].endsWith(image.url));
+for (const page of ['index.html', 'about/index.html', 'practice-areas/insurance-litigation/index.html']) { const html = fs.readFileSync('dist/client/' + page, 'utf8'); assert.ok(html.includes('>' + social(html)['og:title'] + '</title>'), page); }
 const schema = html => [...html.matchAll(/<script[^>]*ld\+json[^>]*>(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
 const article = schema(await (await call('/wp/' + live[1].slug, { jwt: null })).text()).find(s => s['@type'] === 'BlogPosting');
 assert.equal(article.datePublished, live[1].date.slice(0, 10)); assert.equal(article.author.name, live[1]._embedded.author[0].name);
