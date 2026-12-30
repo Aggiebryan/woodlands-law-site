@@ -92,12 +92,35 @@ const AttorneyProfilePage = () => {
     "bonny-creed": {
       id: "bonny-creed",
       name: "Bonny Creed",
-      title: "Attorney",
+      title: "Associate Attorney",
       image: "/2027/bonny-creed-portrait.webp",
+      metaTitle: "Bonny Creed | Associate Attorney | Woodlands Law",
+      metaDescription: "Bonny Creed is a Texas attorney, Army combat veteran, and former Killeen police officer who practices personal injury, DTPA, and estate law in The Woodlands.",
       bio: <>
-        <p>Bonny Creed is an attorney with Woodlands Law in The Woodlands, Texas.</p>
-        <p>To reach Bonny, call the firm at <a href="tel:+18326260116">(832) 626-0116</a>.</p>
-      </>,
+          <p className="mb-4 text-justify">
+            Bonny is an Associate Attorney at Woodlands Law, where she focuses her practice on personal injury, DTPA, and estate law. Her career has been about service, first in uniform, then on patrol, and now in the practice of law.
+          </p>
+          <p className="mb-4 text-justify">
+            Bonny is a combat veteran of the United States Army. She served from 2005 to 2012 in the Military Police Corps and in Army Aviation. A dual military couple, she and her husband, Charles, came to Fort Hood in 2010 and chose to make Texas their permanent home.
+          </p>
+          <p className="mb-4 text-justify">
+            After the Army, Bonny served for six years as a patrol officer with the Killeen Police Department. That work gave her a first-hand view of the justice system and a practical understanding of how cases begin long before they reach a courtroom.
+          </p>
+          <p className="mb-4 text-justify">
+            Bonny developed an interest in personal injury law after her husband was struck by a company vehicle, which forced his medical retirement from the Army. She redirected her career and attended South Texas College of Law Houston, where she graduated cum laude. While a student, she was a member of Phi Delta Phi and the Veterans Law Society, and spent several semesters on the Dean's List.
+          </p>
+          <p className="mb-4 text-justify">
+            Before joining Woodlands Law, Bonny served as an Assistant City Attorney for the City of Houston, Municipal Division, where she gained significant experience as a trial attorney prosecuting traffic and ordinance offenses. Bonny is comfortable vehemently advocating for her clients inside and outside of the courtroom.
+          </p>
+          <p className="mb-4 text-justify">
+            Further, Bonny holds a Master of Science in Criminal Justice from Texas A&M University–Central Texas, which she earned with honors in 2013. She also holds a Bachelor of Science in Criminal Justice Sciences from Illinois State University (2008). She is licensed to practice in Texas courts. She also keeps her TCOLE license active and in good standing.
+          </p>
+          <p className="mb-4">
+            Outside the office, Bonny's greatest passion is her family. She and her husband have been married since 2008 and are proud parents of four children, two by birth and two through adoption. In her spare time, you can catch her at her daughter's softball tournaments or her son's soccer games.
+          </p>
+        </>,
+      education: ["J.D., South Texas College of Law Houston, cum laude", "M.S. in Criminal Justice, Texas A&M University–Central Texas, with honors, 2013", "B.S. in Criminal Justice Sciences, Illinois State University, 2008"],
+      admissions: ["State Bar of Texas"]
     },
     "courtney-fields": {
       id: "courtney-fields",
