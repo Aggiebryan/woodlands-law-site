@@ -12,7 +12,6 @@ const firm = {
   "@type": "LegalService",
   "@id": origin + "/#firm",
   name: "Woodlands Law",
-  legalName: "The Woodlands Law Firm, PLLC",
   url: origin + "/",
   description,
   slogan: "Rooted in Justice",
