@@ -21,6 +21,8 @@ export default {
       if (url.pathname === '/sitemap.xml') return new Response(buildSitemap(routes, await publishedPosts(env), await publishedEvents(env)), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
       if (url.pathname.startsWith('/admin')) {
         if (!await isEditor(request, env)) return htmlResponse('<h1>Blog editor sign-in</h1><p>Sign in through Cloudflare Access with your @woodlands.law email address.</p><p>If sign-in is not available yet, the private editor is awaiting activation.</p>', 403);
+        // Cloudflare Access can return people to its own wildcard path (/admin/*) after sign-in.
+        if (url.pathname.replace(/\/$/, '') !== '/admin/blog') return Response.redirect(new URL('/admin/blog', url.origin).toString(), 302);
       }
       const path = url.pathname.replace(/\/$/, '');
       if (path === '/blog' || path.startsWith('/blog/') || path.startsWith('/wp/') || path === '/news-events' || path === '/admin/blog' || path === '/events' || path.startsWith('/events/')) {
