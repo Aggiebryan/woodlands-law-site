@@ -12,7 +12,7 @@ import BlogPostContent from "@/components/blog/BlogPostContent";
 import BlogPostSidebar from "@/components/blog/BlogPostSidebar";
 import { fetchPostBySlug, fetchRelatedPosts, type WordPressPost } from "@/services/wordPressService";
 
-const staffIds: Record<string, string> = { "Gwendolyn Rees": "gwendolyn-rees", "Bryan Holman": "bryan-holman", "Bonny Creed": "bonny-creed", "Julie Dunlap": "julie-dunlap", "Courtney Fields": "courtney-fields" };
+const staffIds: Record<string, string> = { "Gwendolyn Rees": "gwendolyn-rees", "Bryan Holman": "bryan-holman", "Bonny Creed": "bonny-creed", "Bonny M. Creed": "bonny-creed", "Julie Dunlap": "julie-dunlap", "Courtney Fields": "courtney-fields" };
 
 const BlogPostPage = () => {
   const { slug } = useParams<{ slug: string }>();
