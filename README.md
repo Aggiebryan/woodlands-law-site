@@ -1,6 +1,6 @@
-# The Woodlands Law Firm Website
+# Woodlands Law Website
 
-The official website for The Woodlands Law Firm — a civil litigation and estate planning firm serving Montgomery County and Harris County, Texas.
+The official website for Woodlands Law — a civil litigation and estate planning firm serving Montgomery County and Harris County, Texas.
 
 **URL:** [https://woodlands.law](https://woodlands.law)
 
