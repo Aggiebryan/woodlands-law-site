@@ -6,7 +6,7 @@ import { practices } from "./PracticeDirectory";
 const groups = [
   { title: "The Firm", links: [
     ["Home", "/"], ["About Us", "/about"], ["Attorneys & Staff", "/our-team"],
-    ["News & Events", "/news-events"], ["Contact", "/contact"], ["Request a Consultation", "/schedule"],
+    ["Articles & Events", "/news-events"], ["Contact", "/contact"], ["Request a Consultation", "/schedule"],
   ] },
   { title: "Practice Areas", links: practices.map(area => [area.label ?? area.name, "/practice-areas/" + area.slug]) },
   { title: "Resources", links: [
@@ -60,6 +60,7 @@ export default function Navbar() {
       <nav aria-label="Primary" className="wl-nav">
         <NavLink to="/services">Practice Areas</NavLink>
         <NavLink to="/our-team">Attorneys</NavLink>
+        <NavLink to="/news-events">Articles</NavLink>
         <NavLink to="/contact">Contact</NavLink>
         <button type="button" ref={toggle} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}
           aria-controls="wl-menu" onClick={() => setOpen(!open)}>

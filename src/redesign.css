@@ -212,9 +212,11 @@
   .wl-articles h3 { margin-bottom:.7rem }
   .wl-articles .wl-role { margin-bottom:.75rem }
 }
-@media(max-width:900px) {
+@media(max-width:1000px) {
   .wl-nav > a { display:none }
   .wl-nav button span { display:inline }
+}
+@media(max-width:900px) {
   .wl-mark { width:min(58vw,254px) }
   .wl-prepare .wl-wrap { grid-template-columns:1fr; gap:2.6rem }
   .wl-approach { grid-template-columns:38% 1fr }
