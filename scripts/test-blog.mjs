@@ -22,6 +22,7 @@ assert.equal((await call('/api/blog/posts', { jwt: null })).status, 200);
 assert.equal((await (await call('/api/blog/posts', { jwt: null })).json()).length, 83);
 for (const jwt of [null, 'forged', await token('outsider@example.com'), await token('bryan@woodlands.law.evil'), await token('bryan@woodlands.law', 'wrong-audience'), await token('bryan@woodlands.law', env.ACCESS_AUD, '-1h')]) assert.equal((await call('/api/blog/admin', { jwt })).status, 403);
 assert.equal((await call('/admin/blog', { jwt: null })).status, 403);
+for (const path of ['/admin', '/admin/', '/admin/*']) { assert.equal((await call(path, { jwt: null })).status, 403); const landed = await call(path); assert.equal(landed.status, 302); assert.equal(landed.headers.get('Location'), 'https://test.invalid/admin/blog'); }
 assert.equal((await call('/api/blog/admin', { jwt: await token('staff@woodlands.law') })).status, 200);
 assert.equal((await call('/api/blog/admin', { jwt: await token('BRYAN@WOODLANDS.LAW') })).status, 200);
 let response = await call('/wp/' + posts[0].slug); assert.equal(response.status, 200); assert.ok((await response.text()).includes(posts[0].title.rendered));
