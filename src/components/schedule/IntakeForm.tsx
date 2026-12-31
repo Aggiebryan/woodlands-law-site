@@ -1,113 +1,129 @@
-import ConsultationFees from "@/components/schedule/ConsultationFees";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { PhoneInput } from "@/components/ui/phone-input";
-import { toast } from "@/hooks/use-toast";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Check, Loader2, Shield } from "lucide-react";
+import ConsultationFees from "@/components/schedule/ConsultationFees";
+import CurrentClientForm from "@/components/schedule/CurrentClientForm";
+import { IntakeField, toOptions } from "@/components/schedule/intakeFields";
+import {
+  amountRanges, companyLabels, incidentDateLabels, matterQuestions, matterTypes,
+} from "@/components/schedule/intakeQuestions";
+import { Button } from "@/components/ui/button";
+import { Form } from "@/components/ui/form";
+import { toast } from "@/hooks/use-toast";
 
 const WEBHOOK_URL = "https://n8n.twlf.app/webhook/intake-web";
 
+// Every rule is in one check, because zod skips cross-field checks while any single field still fails.
 const formSchema = z.object({
-  firstName: z.string().min(1, "Please enter your first name."),
-  lastName: z.string().min(1, "Please enter your last name."),
-  phone: z.string().min(10, "Please enter a valid phone number."),
-  email: z.string().email("Please enter a valid email.").or(z.literal("")),
-  preferredContact: z.enum(["phone", "email", "text"]).default("phone"),
-  language: z.string().default("English"),
-  referralSource: z.string().optional(),
-  matterType: z.string().min(1, "Please select a matter type."),
-  county: z.string().optional(),
-  incidentDate: z.string().optional(),
-  companyName: z.string().optional(),
-  opposingParties: z.string().optional(),
-  summaryOfIssue: z.string().min(10, "Please describe your matter."),
-  damagesDescription: z.string().optional(),
-  urgencyLevel: z.enum(["low", "normal", "high", "urgent"]).default("normal"),
+  firstName: z.string(),
+  lastName: z.string(),
+  phone: z.string(),
+  email: z.string(),
+  preferredContact: z.string(),
+  language: z.string(),
+  referralSource: z.string(),
+  matterType: z.string(),
+  county: z.string(),
+  opposingParties: z.string(),
+  otherPeople: z.string(),
+  incidentDate: z.string(),
+  companyName: z.string(),
+  hasDeadline: z.string(),
+  deadlineDate: z.string(),
+  hasLawyer: z.string(),
+  lawyerName: z.string(),
+  amount: z.string(),
+  summaryOfIssue: z.string(),
+  details: z.record(z.string()),
+}).superRefine((v, ctx) => {
+  const need = (ok: unknown, path: string[], message: string) => {
+    if (!ok) ctx.addIssue({ code: z.ZodIssueCode.custom, path, message });
+  };
+  need(v.firstName.trim(), ["firstName"], "Please enter your first name.");
+  need(v.lastName.trim(), ["lastName"], "Please enter your last name.");
+  need(v.phone.length >= 10, ["phone"], "Please enter a 10-digit phone number.");
+  need(z.string().email().safeParse(v.email).success, ["email"], "Please enter a valid email.");
+  need(v.matterType, ["matterType"], "Please choose a matter type.");
+  need(v.county, ["county"], "Please choose a county.");
+  need(v.opposingParties.trim(), ["opposingParties"], "Please enter a name, “None,” or “I don't know.”");
+  need(v.otherPeople.trim(), ["otherPeople"], "Please enter a name or “None.”");
+  need(v.hasDeadline, ["hasDeadline"], "Please choose Yes or No.");
+  need(v.hasDeadline !== "Yes" || v.deadlineDate, ["deadlineDate"], "Please enter the date.");
+  need(v.hasLawyer, ["hasLawyer"], "Please choose Yes or No.");
+  need(v.hasLawyer !== "Yes" || v.lawyerName.trim(), ["lawyerName"], "Please enter the lawyer's name.");
+  need(!incidentDateLabels[v.matterType] || v.incidentDate, ["incidentDate"], "Please enter the date. Your best estimate is fine.");
+  need(!companyLabels[v.matterType] || v.companyName.trim(), ["companyName"], "Please enter the name.");
+  need(v.amount, ["amount"], "Please choose a range or “Not sure.”");
+  need(v.summaryOfIssue.trim().length >= 10, ["summaryOfIssue"], "Please describe your matter.");
+  for (const q of matterQuestions[v.matterType] || []) {
+    need(q.optional || v.details[q.key]?.trim(), ["details", q.key], q.options ? "Please choose one." : "Please answer this question.");
+  }
 });
 
-type FormValues = z.infer<typeof formSchema>;
+export type IntakeValues = z.infer<typeof formSchema>;
 
-interface IntakeFormProps {
-  onSubmitSuccess: (data: FormValues) => void;
-}
-
-const steps = [
-  { num: 1, label: "Your Info" },
-  { num: 2, label: "Your Matter" },
-  { num: 3, label: "Review" },
+// The answers that have no field of their own in Clio, labeled and in order.
+const extraAnswers = (v: IntakeValues): [string, string][] => [
+  ["Other people involved", v.otherPeople],
+  ["Court date, deadline or papers served", v.hasDeadline === "Yes" ? v.deadlineDate : "No"],
+  ["Another lawyer now or before", v.hasLawyer === "Yes" ? v.lawyerName : "No"],
+  ["Amount at stake", v.amount],
+  ...(matterQuestions[v.matterType] || [])
+    .filter((q) => v.details[q.key]?.trim())
+    .map((q): [string, string] => [q.label.replace("?", ""), v.details[q.key]]),
 ];
 
-const urgencyOptions = [
-  { value: "low", label: "Low (No Deadline)", color: "border-green-600 text-green-700 bg-green-50" },
-  { value: "normal", label: "Normal", color: "border-blue-500 text-blue-600 bg-blue-50" },
-  { value: "high", label: "High (Deadline Soon)", color: "border-orange-500 text-orange-600 bg-orange-50" },
-  { value: "urgent", label: "Urgent (Imminent)", color: "border-red-600 text-red-700 bg-red-50" },
-];
+// Answers typed for one matter type are dropped if the visitor switches to another.
+const incidentDateFor = (v: IntakeValues) => (incidentDateLabels[v.matterType] ? v.incidentDate : "");
+const companyFor = (v: IntakeValues) => (companyLabels[v.matterType] ? v.companyName : "");
 
-const matterTypeLabels: Record<string, string> = {
-  dtpa: "DTPA / Consumer Protection",
-  insurance: "Insurance Dispute",
-  personal_injury: "Personal Injury",
-  estate_planning: "Estate Planning",
-  probate: "Probate",
-  business_litigation: "Business Litigation",
-  other: "Other",
+const urgencyFor = (v: IntakeValues) => {
+  if (v.hasDeadline !== "Yes") return "normal";
+  const days = (new Date(`${v.deadlineDate}T23:59:59`).getTime() - Date.now()) / 86400000;
+  return days >= 0 && days <= 8 ? "urgent" : "high";
 };
 
-const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
-  const [step, setStep] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+const stepFields: Record<number, (keyof IntakeValues)[]> = {
+  1: ["firstName", "lastName", "phone", "email"],
+  2: ["matterType", "county", "opposingParties", "otherPeople", "hasDeadline", "deadlineDate", "hasLawyer", "lawyerName"],
+  3: ["incidentDate", "companyName", "details", "amount", "summaryOfIssue"],
+};
+const steps = ["You", "Matter", "Details", "Review"];
 
-  const form = useForm<FormValues>({
+interface IntakeFormProps {
+  onSubmitSuccess: (data: IntakeValues) => void;
+}
+
+const NewClientForm = ({ onSubmitSuccess, onBack }: IntakeFormProps & { onBack: () => void }) => {
+  const [step, setStep] = useState(1);
+  const form = useForm<IntakeValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      phone: "",
-      email: "",
-      preferredContact: "phone",
-      language: "English",
-      referralSource: "",
-      matterType: "",
-      county: "",
-      incidentDate: "",
-      companyName: "",
-      opposingParties: "",
+      firstName: "", lastName: "", phone: "", email: "", preferredContact: "phone", language: "English",
+      referralSource: "", matterType: "", county: "", opposingParties: "", otherPeople: "", incidentDate: "",
+      companyName: "", hasDeadline: "", deadlineDate: "", hasLawyer: "", lawyerName: "", amount: "",
       summaryOfIssue: "",
-      damagesDescription: "",
-      urgencyLevel: "normal",
+      details: Object.fromEntries(Object.values(matterQuestions).flat().map((q) => [q.key, ""])),
     },
   });
+  const { control } = form;
+  const { isSubmitting } = form.formState;
+  const [matterType, hasDeadline, hasLawyer] = form.watch(["matterType", "hasDeadline", "hasLawyer"]);
 
-  const validateAndNext = async (nextStep: number) => {
-    const fieldsPerStep: Record<number, (keyof FormValues)[]> = {
-      1: ["firstName", "lastName", "phone"],
-      2: ["matterType", "summaryOfIssue"],
-    };
-    const fields = fieldsPerStep[step];
-    if (fields) {
-      const valid = await form.trigger(fields);
-      if (!valid) return;
-    }
-    setStep(nextStep);
+  const next = async () => {
+    if (!(await form.trigger(stepFields[step], { shouldFocus: true }))) return;
+    setStep(step + 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const onSubmit = async (data: FormValues) => {
-    setIsSubmitting(true);
+  const onSubmit = form.handleSubmit(async (data) => {
     try {
       const payload = {
         source_platform: "website_react_intake",
-        first_name: data.firstName,
-        last_name: data.lastName,
+        first_name: data.firstName.trim(),
+        last_name: data.lastName.trim(),
         phone: data.phone,
         email: data.email,
         preferred_contact_method: data.preferredContact,
@@ -115,12 +131,12 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
         referral_source: data.referralSource,
         matter_type: data.matterType,
         county: data.county,
-        incident_date: data.incidentDate,
-        company_name: data.companyName,
+        incident_date: incidentDateFor(data),
+        company_name: companyFor(data),
         opposing_parties: data.opposingParties,
-        summary_of_issue: data.summaryOfIssue,
-        damages_description: data.damagesDescription,
-        urgency_level: data.urgencyLevel,
+        summary_of_issue: [data.summaryOfIssue.trim(), "", ...extraAnswers(data).map(([k, a]) => `${k}: ${a}`)].join("\n"),
+        damages_description: "",
+        urgency_level: urgencyFor(data),
         submittedAt: new Date().toISOString(),
       };
 
@@ -129,7 +145,6 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-
       if (!res.ok) throw new Error("Server error");
       // Also add the intake to Clio Grow. The firm already has it by email, so a failure here never stops the visitor.
       fetch("/api/intake", {
@@ -139,491 +154,218 @@ const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
         keepalive: true,
       }).catch(() => undefined);
       // Track form submission in GTM/GA4
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({
-        event: 'form_submission',
-        form_name: 'intake_form',
-        matter_type: data.matterType,
-      });
+      const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+      w.dataLayer = w.dataLayer || [];
+      w.dataLayer.push({ event: "form_submission", form_name: "intake_form", matter_type: data.matterType });
       onSubmitSuccess(data);
     } catch {
       toast({
-        title: "Submission Error",
-        description: "We couldn't submit your intake. Please call 832-626-0116.",
+        title: "Your form was not sent",
+        description: "Please call +1 (832) 626-0116.",
         variant: "destructive",
       });
-    } finally {
-      setIsSubmitting(false);
     }
-  };
+  });
 
-  const values = form.getValues();
+  const v = form.getValues();
+  const review: [string, string][] = [
+    ["Name", `${v.firstName} ${v.lastName}`],
+    ["Phone", v.phone],
+    ["Email", v.email],
+    ["Contact by", v.preferredContact],
+    ["Matter type", matterTypes[v.matterType]],
+    ["County", v.county],
+    ["Other side", v.opposingParties],
+    [incidentDateLabels[v.matterType], incidentDateFor(v)],
+    [companyLabels[v.matterType], companyFor(v)],
+    ...extraAnswers(v),
+    ["What happened", v.summaryOfIssue],
+  ];
 
   return (
-    <div className="max-w-3xl mx-auto">
-
-      {/* Progress Steps */}
-      <div className="flex items-center justify-center mb-4 px-1">
-        {steps.map((s, i) => (
-          <div key={s.num} className="flex items-center">
-            <div className="flex items-center gap-1 sm:gap-2.5">
+    <>
+      <ol className="flex items-center justify-center mb-4 px-1" aria-label="Form steps">
+        {steps.map((label, i) => {
+          const num = i + 1;
+          return (
+            <li key={label} aria-current={step === num ? "step" : undefined} className="flex items-center">
+              {i > 0 && <div className="w-2 sm:w-10 h-px bg-muted-foreground/20 mx-1 sm:mx-3" />}
               <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium border-[1.5px] transition-all ${
-                  step === s.num
+                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-medium border-[1.5px] ${
+                  step === num
                     ? "border-law-gold bg-law-gold text-white"
-                    : step > s.num
+                    : step > num
                       ? "border-green-600 bg-green-600 text-white"
                       : "border-muted-foreground/30 text-muted-foreground bg-background"
                 }`}
               >
-                {step > s.num ? <Check className="w-3.5 h-3.5" /> : s.num}
+                {step > num ? <Check className="w-3.5 h-3.5" /> : num}
               </div>
-              <span
-                className={`text-sm font-medium whitespace-nowrap ${
-                  step === s.num ? "text-foreground" : "text-muted-foreground"
-                }`}
-              >
-                {s.label}
+              <span className={`ml-1 sm:ml-2.5 text-sm font-medium ${step === num ? "text-foreground" : "text-muted-foreground"}`}>
+                {label}
               </span>
-            </div>
-            {i < steps.length - 1 && <div className="w-2 sm:w-12 h-px bg-muted-foreground/20 mx-1 sm:mx-3" />}
-          </div>
-        ))}
-      </div>
+            </li>
+          );
+        })}
+      </ol>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)}>
-          {/* STEP 1: Contact Info */}
+        <form onSubmit={onSubmit} noValidate className="bg-background border border-border rounded p-5 md:p-8 mb-8">
           {step === 1 && (
-            <div className="bg-background border border-border rounded p-5 md:p-8 animate-in fade-in slide-in-from-bottom-2">
-              <h2 className="font-serif text-[22px] text-foreground mb-1">Contact Information</h2>
-              <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                We need a few details to identify you and follow up about your matter.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                <FormField
-                  control={form.control}
-                  name="firstName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        First Name <span className="text-law-gold">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <Input placeholder="Jane" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="lastName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Last Name <span className="text-law-gold">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <Input placeholder="Smith" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-serif text-[22px] text-foreground mb-1">Contact Information</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">How we reach you about your request.</p>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                <FormField
-                  control={form.control}
-                  name="phone"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Phone Number <span className="text-law-gold">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <PhoneInput value={field.value} onChange={field.onChange} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="email"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Email Address
-                      </FormLabel>
-                      <FormControl>
-                        <Input type="email" placeholder="jane@example.com" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-
-              <FormField
-                control={form.control}
-                name="preferredContact"
-                render={({ field }) => (
-                  <FormItem className="mb-5">
-                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                      Preferred Contact Method
-                    </FormLabel>
-                    <FormControl>
-                      <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="flex gap-2 mt-1">
-                        {["phone", "email", "text"].map((m) => (
-                          <label
-                            key={m}
-                            className={`inline-flex items-center px-4 py-2 border rounded-sm text-xs uppercase tracking-wider font-medium cursor-pointer transition-all ${
-                              field.value === m
-                                ? "border-law-gold text-law-gold bg-law-gold/5"
-                                : "border-border text-muted-foreground hover:border-foreground/30"
-                            }`}
-                          >
-                            <RadioGroupItem value={m} className="sr-only" />
-                            {m}
-                          </label>
-                        ))}
-                      </RadioGroup>
-                    </FormControl>
-                  </FormItem>
-                )}
-              />
-
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <FormField
-                  control={form.control}
-                  name="language"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Language Preference
-                      </FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="English">English</SelectItem>
-                          <SelectItem value="Spanish">Spanish / Español</SelectItem>
-                          <SelectItem value="Other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="referralSource"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        How Did You Hear About Us?
-                      </FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="google">Google Search</SelectItem>
-                          <SelectItem value="referral_attorney">Attorney Referral</SelectItem>
-                          <SelectItem value="referral_client">Client Referral</SelectItem>
-                          <SelectItem value="facebook">Facebook</SelectItem>
-                          <SelectItem value="instagram">Instagram</SelectItem>
-                          <SelectItem value="website">Website / Blog</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
+                <IntakeField control={control} name="firstName" label="First Name" autoComplete="given-name" />
+                <IntakeField control={control} name="lastName" label="Last Name" autoComplete="family-name" />
+                <IntakeField control={control} name="phone" label="Phone Number" kind="tel" />
+                <IntakeField control={control} name="email" label="Email Address" kind="email" autoComplete="email" />
               </div>
-
-              {/* Nav */}
-              <div className="flex justify-end mt-9 pt-7 border-t border-border">
-                <Button type="button" className="btn-gold-metallic px-8" onClick={() => validateAndNext(2)}>
-                  Continue →
-                </Button>
+              <IntakeField control={control} name="preferredContact" label="Best Way to Reach You" kind="choice"
+                options={[{ value: "phone", label: "Phone" }, { value: "email", label: "Email" }, { value: "text", label: "Text" }]} />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <IntakeField control={control} name="language" label="Language" kind="select"
+                  options={[{ value: "English", label: "English" }, { value: "Spanish", label: "Spanish / Español" }, { value: "Other", label: "Other" }]} />
+                <IntakeField control={control} name="referralSource" label="How Did You Hear About Us?" kind="select" optional
+                  options={[
+                    { value: "google", label: "Google Search" },
+                    { value: "referral_attorney", label: "Attorney Referral" },
+                    { value: "referral_client", label: "Client Referral" },
+                    { value: "facebook", label: "Facebook" },
+                    { value: "instagram", label: "Instagram" },
+                    { value: "website", label: "Website / Blog" },
+                    { value: "other", label: "Other" },
+                  ]} />
               </div>
             </div>
           )}
 
-          {/* STEP 2: Matter Details */}
           {step === 2 && (
-            <div className="bg-background border border-border rounded p-5 md:p-8 animate-in fade-in slide-in-from-bottom-2">
-              <h2 className="font-serif text-[22px] text-foreground mb-1">Matter Details</h2>
-              <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
-                Tell us about your legal matter. More detail helps us evaluate your case faster.
-              </p>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                <FormField
-                  control={form.control}
-                  name="matterType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Type of Matter <span className="text-law-gold">*</span>
-                      </FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="dtpa">DTPA / Consumer Protection</SelectItem>
-                          <SelectItem value="insurance">Insurance Dispute</SelectItem>
-                          <SelectItem value="personal_injury">Personal Injury</SelectItem>
-                          <SelectItem value="estate_planning">Estate Planning</SelectItem>
-                          <SelectItem value="probate">Probate</SelectItem>
-                          <SelectItem value="business_litigation">Business Litigation</SelectItem>
-                          <SelectItem value="other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="county"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        County
-                      </FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="Montgomery">Montgomery County</SelectItem>
-                          <SelectItem value="Harris">Harris County</SelectItem>
-                          <SelectItem value="Fort Bend">Fort Bend County</SelectItem>
-                          <SelectItem value="Walker">Walker County</SelectItem>
-                          <SelectItem value="Other">Other Texas County</SelectItem>
-                          <SelectItem value="Federal">Federal / Southern District of Texas</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormItem>
-                  )}
-                />
+            <div className="space-y-5">
+              <div>
+                <h2 className="font-serif text-[22px] text-foreground mb-1">Your Matter</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  We check these names for conflicts of interest before we speak with you.
+                </p>
               </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
-                <FormField
-                  control={form.control}
-                  name="incidentDate"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Date of Incident / Issue
-                      </FormLabel>
-                      <FormControl>
-                        <Input type="date" {...field} />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="companyName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                        Business / Company Involved
-                      </FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., ABC Insurance Co." {...field} />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <IntakeField control={control} name="matterType" label="Type of Matter" kind="select"
+                  options={Object.entries(matterTypes).map(([value, label]) => ({ value, label }))} />
+                <IntakeField control={control} name="county" label="County" kind="select"
+                  options={[
+                    { value: "Montgomery", label: "Montgomery County" },
+                    { value: "Harris", label: "Harris County" },
+                    { value: "Fort Bend", label: "Fort Bend County" },
+                    { value: "Walker", label: "Walker County" },
+                    { value: "Other", label: "Other Texas County" },
+                    { value: "Federal", label: "Federal / Southern District of Texas" },
+                    { value: "Outside Texas", label: "Outside Texas" },
+                  ]} />
               </div>
-
-              <FormField
-                control={form.control}
-                name="opposingParties"
-                render={({ field }) => (
-                  <FormItem className="mb-5">
-                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                      Opposing Party / Defendant
-                    </FormLabel>
-                    <FormControl>
-                      <Input placeholder="Name of person, business, or insurer" {...field} />
-                    </FormControl>
-                    <FormDescription className="text-sm">Used for preliminary conflict checking.</FormDescription>
-                  </FormItem>
-                )}
-              />
-
-              <div className="border-t border-border my-7" />
-
-              <FormField
-                control={form.control}
-                name="summaryOfIssue"
-                render={({ field }) => (
-                  <FormItem className="mb-5">
-                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                      Summary of Your Matter <span className="text-law-gold">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        className="min-h-[110px]"
-                        placeholder="Describe what happened, what the other party did or failed to do, and what outcome you are seeking…"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="damagesDescription"
-                render={({ field }) => (
-                  <FormItem className="mb-5">
-                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                      Damages / Losses
-                    </FormLabel>
-                    <FormControl>
-                      <Textarea
-                        className="min-h-[88px]"
-                        placeholder="Describe any financial losses, property damage, personal injuries, or other harm…"
-                        {...field}
-                      />
-                    </FormControl>
-                  </FormItem>
-                )}
-              />
-
-              <div className="border-t border-border my-7" />
-
-              <FormField
-                control={form.control}
-                name="urgencyLevel"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
-                      Urgency Level <span className="text-law-gold">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="flex flex-wrap gap-2 mt-1"
-                      >
-                        {urgencyOptions.map((opt) => (
-                          <label
-                            key={opt.value}
-                            className={`inline-flex items-center px-4 py-2 border rounded-sm text-xs uppercase tracking-wider font-medium cursor-pointer transition-all ${
-                              field.value === opt.value
-                                ? opt.color
-                                : "border-border text-muted-foreground hover:border-foreground/30"
-                            }`}
-                          >
-                            <RadioGroupItem value={opt.value} className="sr-only" />
-                            {opt.label}
-                          </label>
-                        ))}
-                      </RadioGroup>
-                    </FormControl>
-                  </FormItem>
-                )}
-              />
-
-              <div className="flex justify-between mt-9 pt-7 border-t border-border">
-                <Button type="button" variant="outline" onClick={() => setStep(1)}>
-                  ← Back
-                </Button>
-                <Button type="button" className="btn-gold-metallic px-8" onClick={() => validateAndNext(3)}>
-                  Review →
-                </Button>
-              </div>
+              <IntakeField control={control} name="opposingParties" label="Everyone on the Other Side"
+                hint="Full names of people and businesses. Enter “None” or “I don't know” if that is the case." />
+              <IntakeField control={control} name="otherPeople" label="Anyone Else Involved"
+                hint="A spouse, co-owner, or insurance company, for example. Enter “None” if there is no one." />
+              <IntakeField control={control} name="hasDeadline" label="Do You Have a Court Date or Deadline, or Have You Been Served With Papers?"
+                kind="choice" options={toOptions(["Yes", "No"])} />
+              {hasDeadline === "Yes" && (
+                <IntakeField control={control} name="deadlineDate" label="Date" kind="date" className="md:w-1/2"
+                  hint="The court date or deadline. If you know only when you were served, enter that." />
+              )}
+              <IntakeField control={control} name="hasLawyer" label="Has Another Lawyer Worked on This, Now or Before?"
+                kind="choice" options={toOptions(["Yes", "No"])} />
+              {hasLawyer === "Yes" && <IntakeField control={control} name="lawyerName" label="Lawyer's Name" className="md:w-1/2" />}
             </div>
           )}
 
-          {/* STEP 3: Review */}
           {step === 3 && (
-            <div className="bg-background border border-border rounded p-5 md:p-8 animate-in fade-in slide-in-from-bottom-2">
-              <h2 className="font-serif text-[22px] text-foreground mb-1">Review &amp; Submit</h2>
-              <p className="text-sm text-muted-foreground font-light mb-6 leading-relaxed">
-                Please confirm the information below before submitting.
-              </p>
-
-              {/* Confidentiality Notice */}
-              <div className="bg-law-gold/5 border border-law-gold/25 border-l-[3px] border-l-law-gold rounded-sm p-4 mb-7 text-xs text-muted-foreground leading-relaxed">
-                <div className="flex items-start gap-2">
-                  <Shield className="w-4 h-4 text-law-gold mt-0.5 flex-shrink-0" />
-                  <p>
-                    <strong className="text-foreground font-medium">Confidentiality Notice.</strong> The information you
-                    submit is protected by attorney-client privilege to the extent permitted by Texas law. Submission
-                    does not create an attorney-client relationship, but all information will be treated as
-                    confidential.
-                  </p>
-                </div>
+            <div className="space-y-5">
+              <h2 className="font-serif text-[22px] text-foreground">{matterTypes[matterType]} Details</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {incidentDateLabels[matterType] && (
+                  <IntakeField control={control} name="incidentDate" label={incidentDateLabels[matterType]} kind="date" hint="Your best estimate is fine." />
+                )}
+                {companyLabels[matterType] && <IntakeField control={control} name="companyName" label={companyLabels[matterType]} />}
+                {(matterQuestions[matterType] || []).map((q) => (
+                  <IntakeField key={q.key} control={control} name={`details.${q.key}`} label={q.label} hint={q.hint} optional={q.optional}
+                    kind={q.options ? "choice" : q.type || "text"} options={toOptions(q.options || [])} />
+                ))}
+                <IntakeField control={control} name="amount" label="Amount at Stake" kind="select" options={toOptions(amountRanges)} />
               </div>
+              <IntakeField control={control} name="summaryOfIssue" label="What Happened, and What Do You Want Done?" kind="textarea" />
+            </div>
+          )}
 
-              {/* Review Grid */}
-              <div className="text-sm mb-7">
-                {[
-                  ["Name", `${values.firstName} ${values.lastName}`],
-                  ["Phone", values.phone],
-                  ["Email", values.email || "Not provided"],
-                  ["Contact Method", values.preferredContact],
-                  ["Language", values.language],
-                  ["Referral", values.referralSource || "Not provided"],
-                  ["Matter Type", matterTypeLabels[values.matterType] || values.matterType],
-                  ["County", values.county || "Not provided"],
-                  ["Incident Date", values.incidentDate || "Not provided"],
-                  ["Business", values.companyName || "Not provided"],
-                  ["Opposing Party", values.opposingParties || "Not provided"],
-                  ["Urgency", values.urgencyLevel],
-                  ["Summary", values.summaryOfIssue],
-                  ["Damages", values.damagesDescription || "Not provided"],
-                ].map(([label, value]) => (
-                  <div key={label} className="grid grid-cols-[160px_1fr] gap-2 py-2 border-b border-border">
-                    <span className="text-sm uppercase tracking-wider text-muted-foreground font-medium pt-0.5">
-                      {label}
-                    </span>
-                    <span className="text-foreground break-words">{value}</span>
+          {step === 4 && (
+            <div>
+              <h2 className="font-serif text-[22px] text-foreground mb-1">Review &amp; Submit</h2>
+              <p className="text-sm text-muted-foreground mb-6 leading-relaxed">Check your answers before you submit.</p>
+              <div className="bg-law-gold/5 border border-law-gold/25 border-l-[3px] border-l-law-gold rounded-sm p-4 mb-7 text-xs text-muted-foreground leading-relaxed flex items-start gap-2">
+                <Shield className="w-4 h-4 text-law-gold mt-0.5 flex-shrink-0" />
+                <p>
+                  <strong className="text-foreground font-medium">Confidentiality Notice.</strong> The information you
+                  submit is protected by attorney-client privilege to the extent permitted by Texas law. Submission
+                  does not create an attorney-client relationship, but all information will be treated as
+                  confidential.
+                </p>
+              </div>
+              <dl className="text-sm">
+                {review.filter(([label, value]) => label && value).map(([label, value]) => (
+                  <div key={label} className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-x-4 py-2 border-b border-border">
+                    <dt className="text-muted-foreground font-medium">{label}</dt>
+                    <dd className="text-foreground break-words whitespace-pre-line">{value}</dd>
                   </div>
                 ))}
-              </div>
-
-              <div className="flex justify-between mt-9 pt-7 border-t border-border">
-                <Button type="button" variant="outline" onClick={() => setStep(2)}>
-                  ← Edit
-                </Button>
-                <Button type="submit" disabled={isSubmitting} className="btn-gold-metallic px-10 py-3 text-sm">
-                  {isSubmitting ? (
-                    <span className="flex items-center gap-2">
-                      <Loader2 className="w-4 h-4 animate-spin" /> Submitting…
-                    </span>
-                  ) : (
-                    "Schedule Appointment"
-                  )}
-                </Button>
-              </div>
+              </dl>
             </div>
           )}
+
+          <div className="flex justify-between mt-9 pt-7 border-t border-border">
+            <Button type="button" variant="outline" onClick={() => (step === 1 ? onBack() : setStep(step - 1))}>← Back</Button>
+            {step < 4 ? (
+              <Button key="next" type="button" className="btn-gold-metallic px-8" onClick={next}>Continue →</Button>
+            ) : (
+              <Button key="submit" type="submit" disabled={isSubmitting} className="btn-gold-metallic px-8">
+                {isSubmitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Submitting…</> : "Submit and Choose a Time"}
+              </Button>
+            )}
+          </div>
         </form>
       </Form>
       <ConsultationFees />
+    </>
+  );
+};
+
+const IntakeForm = ({ onSubmitSuccess }: IntakeFormProps) => {
+  const [visitor, setVisitor] = useState<"new" | "client" | null>(null);
+
+  return (
+    <div className="max-w-3xl mx-auto">
+      {visitor === null && (
+        <>
+          <div className="bg-background border border-border rounded p-5 md:p-8 mb-8">
+            <h2 className="font-serif text-[22px] text-foreground mb-5">Are you a current client of the firm?</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {([
+                ["new", "No, I need a lawyer", "Tell us about your matter and choose a consultation time."],
+                ["client", "Yes, I am a client", "Ask a question or get an update on your matter."],
+              ] as const).map(([value, title, text]) => (
+                <button key={value} type="button" onClick={() => setVisitor(value)}
+                  className="flex flex-col items-start text-left border border-border rounded p-5 hover:border-law-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-law-gold">
+                  <span className="block font-semibold text-law-purple mb-1">{title}</span>
+                  <span className="block text-sm text-muted-foreground">{text}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <ConsultationFees />
+        </>
+      )}
+      {visitor === "new" && <NewClientForm onSubmitSuccess={onSubmitSuccess} onBack={() => setVisitor(null)} />}
+      {visitor === "client" && <CurrentClientForm onBack={() => setVisitor(null)} />}
     </div>
   );
 };
